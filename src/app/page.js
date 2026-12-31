@@ -2,11 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Play } from "lucide-react";
+import Tip from "@/components/Tip";
 import TopBar from "@/components/TopBar";
 import BottomNav from "@/components/BottomNav";
 import Camino from "@/components/Camino";
 import Practica from "@/components/Practica";
 import Ranking from "@/components/Ranking";
+import RuletaBonus, { AvisoJuego } from "@/components/Juego";
+import Portafolio from "@/components/Portafolio";
 import Perfil from "@/components/Perfil";
 import Onboarding from "@/components/Onboarding";
 import Certificado from "@/components/Certificado";
@@ -15,14 +19,19 @@ import NombreUsuario from "@/components/NombreUsuario";
 import InstalarApp, { useCapturaInstallPrompt, yaVistoOInstalado } from "@/components/InstalarApp";
 import SinCorazones from "@/components/SinCorazones";
 import Cargando from "@/components/Cargando";
+import Ayuda from "@/components/Ayuda";
+import AbrirEnNavegador from "@/components/AbrirEnNavegador";
 import MuerteSubita, { InvitacionMuerteSubita } from "@/components/MuerteSubita";
 import { UNIDADES, TODAS, LECCIONES_CON_CONTENIDO, BLOQUES } from "@/data/temario";
 import { useSesion } from "@/lib/useSesion";
+import { useJuego } from "@/lib/useJuego";
+import { patrimonio, quebro } from "@/lib/juego";
 import { cargarProgreso, cargarPerfil, regenerarCorazones } from "@/lib/progreso";
 import { registrarServiceWorker } from "@/lib/pwa";
 import { enviarPush } from "@/lib/push";
+import { dentroDeOtraApp } from "@/lib/dispositivo";
 
-const ID_CERT_BLOQUE1 = "tm_u6l4"; // "Repaso final + certificado" de la Unidad 6
+const ID_CERT_BLOQUE1 = "tm_u6l4"; // "Repaso final + certificado" de la Unidad 7
 const ID_CERT_CURSO = "tm_u15l4"; // "Repaso final + certificado" de la Unidad 15
 
 // Vista previa (?preview=1) — deja explorar la app sin login real mientras
@@ -54,8 +63,16 @@ export default function Home() {
   // que el primero y la pantalla de carga se quedaba esperando para
   // siempre. Bug real reportado.
   const [perfilCargado, setPerfilCargado] = useState(false);
+  const [sinRed, setSinRed] = useState(false); // no se pudo leer la cuenta al entrar
+  const [intento, setIntento] = useState(0);
+  const [ayuda, setAyuda] = useState(null); // id de la pregunta con la que abre ("" = ninguna)
+  const [editarPerfil, setEditarPerfil] = useState(false);
+  const [verInstalar, setVerInstalar] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const [otraApp, setOtraApp] = useState(false);
   const [leccionAbierta, setLeccionAbierta] = useState(null);
   const [modoRepaso, setModoRepaso] = useState(false);
+  const [ruleta, setRuleta] = useState(null); // { leccionId } mientras la ruleta está en pantalla
   const [onboardingOn, setOnboardingOn] = useState(false);
   const [instalarAppOn, setInstalarAppOn] = useState(false);
   const [certificado, setCertificado] = useState(null); // "bloque1" | "curso" | "preview" | null
@@ -70,32 +87,55 @@ export default function Home() {
 
   useEffect(() => {
     registrarServiceWorker();
+    setOtraApp(dentroDeOtraApp());
   }, []);
 
+  useEffect(() => {
+    if (!aviso) return;
+    const id = setTimeout(() => setAviso(""), 3500);
+    return () => clearTimeout(id);
+  }, [aviso]);
+
+  // Supabase manda un objeto nuevo cada vez que renueva la sesión: se depende
+  // del id para no volver a cargar todo (y tapar la lección) al volver a la app.
+  const usuarioId = usuarioReal?.id;
   const usuario = esPreview ? USUARIO_PREVIEW : usuarioReal;
+  const juego = useJuego(usuario?.id);
   // Se calcula aquí arriba (antes de los early-return de carga) para poder
   // usarlo en la secuencia de pantallas de abajo — un hook no puede
   // depender de algo definido después de un return condicional.
   const necesitaNombre = usuario && perfil && perfil.nombre === "Estudiante";
 
-  // Secuencia de pantallas de un solo uso: alias (si falta) → onboarding
-  // (si no se vio) → instalar app (si no se vio/ya está instalada) → recién
-  // ahí el Camino. Antes "instalar app" era un bannercito independiente
-  // que podía aparecer encima de cualquier cosa; ahora es un paso real.
+  // undefined = no se pudo leer (sin internet): se conserva lo que ya había.
+  // Antes eso se confundía con "la cuenta no existe" y cerraba la sesión.
+  const ponerPerfil = useCallback((p) => { if (p !== undefined) { setPerfil(p); setSinRed(false); setPerfilCargado(true); } }, []);
+
+  // Primer ingreso: nombre y foto → intro de tres pantallas → instalar → Camino.
   useEffect(() => {
-    if (esPreview || !usuario || necesitaNombre || onboardingOn || instalarAppOn) return;
+    if (esPreview || !perfil || necesitaNombre || onboardingOn || instalarAppOn) return;
     if (!yaVistoOInstalado()) setInstalarAppOn(true);
-  }, [esPreview, usuario, necesitaNombre, onboardingOn, instalarAppOn]);
+  }, [esPreview, perfil, necesitaNombre, onboardingOn, instalarAppOn]);
 
   useEffect(() => {
     if (!usuarioReal) return;
     setPerfilCargado(false); // por si quedó en true de una sesión anterior
-    cargarProgreso(usuarioReal.id).then(setProgreso);
-    cargarPerfil(usuarioReal.id).then((p) => {
+    setSinRed(false);
+    try { localStorage.setItem("cc_tuvo_cuenta", "1"); } catch {}
+    // Las dos hacen falta: sin el avance, el camino se vería vacío.
+    Promise.all([cargarProgreso(usuarioReal.id), cargarPerfil(usuarioReal.id)]).then(([avance, p]) => {
+      if (!avance || p === undefined) { setSinRed(true); return; }
+      setProgreso(avance);
       setPerfil(p);
       setPerfilCargado(true);
     });
-  }, [usuarioReal]);
+  }, [usuarioId, intento]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!sinRed) return;
+    const otra = () => setIntento((n) => n + 1);
+    window.addEventListener("online", otra);
+    return () => window.removeEventListener("online", otra);
+  }, [sinRed]);
 
   // La cuenta ya no existe de verdad (ej. un admin la borró) pero el
   // navegador todavía trae una sesión vieja guardada — cargarPerfil()
@@ -131,7 +171,7 @@ export default function Home() {
     }
 
     try {
-      if (!localStorage.getItem("cc_onboarding_visto")) setOnboardingOn(true);
+      if (localStorage.getItem("cc_onboarding_pendiente")) setOnboardingOn(true); // cerró a medio ver
     } catch {}
   }, []);
 
@@ -139,12 +179,12 @@ export default function Home() {
   // Si pasaron de <3 a 3, manda una notificación push real (llega aunque la
   // app esté cerrada en otro dispositivo con la suscripción activa).
   useEffect(() => {
-    if (!usuarioReal) return;
+    if (!usuarioReal || !perfilCargado) return;
     let corazonesAntes = null;
     async function tick() {
       await regenerarCorazones(usuarioReal.id, 5);
       const p = await cargarPerfil(usuarioReal.id);
-      setPerfil(p);
+      ponerPerfil(p);
       if (p && corazonesAntes !== null && corazonesAntes < 3 && p.corazones >= 3) {
         enviarPush(usuarioReal.id, { title: "¡Corazones llenos! ❤️", body: "Ya tienes tus 3 vidas de vuelta — a practicar.", url: "/" });
       }
@@ -153,17 +193,23 @@ export default function Home() {
     tick();
     const id = setInterval(tick, 30000);
     return () => clearInterval(id);
-  }, [usuarioReal]);
+  }, [usuarioId, perfilCargado, ponerPerfil]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const completadas = useMemo(
-    () => new Set([...progreso.values()].filter((f) => f.completada).map((f) => f.leccion_id)),
+    // Solo cuentan lecciones que siguen en el temario: quien terminó alguna que
+    // ya se quitó no debe ver más del 100%.
+    () => new Set(TODAS.filter((l) => progreso.get(l.id)?.completada).map((l) => l.id)),
     [progreso]
   );
 
+  // Hasta dónde llegó. Las lecciones que se agregan en medio del curso quedan
+  // abiertas para quien ya pasó por ahí, sin regresarle su avance.
+  const tope = useMemo(() => TODAS.reduce((m, l, i) => (completadas.has(l.id) ? i : m), -1), [completadas]);
   const siguienteGlobal = useMemo(
-    () => TODAS.find((l) => LECCIONES_CON_CONTENIDO.has(l.id) && !completadas.has(l.id)),
-    [completadas]
+    () => TODAS.find((l, i) => i > tope && !completadas.has(l.id)) || TODAS.find((l) => !completadas.has(l.id)),
+    [completadas, tope]
   );
+  const saltadas = tope + 1 - completadas.size;
 
   const bloqueActual = BLOQUES[siguienteGlobal?.unidad?.bloque ?? 1];
 
@@ -184,7 +230,7 @@ export default function Home() {
 
   // useCallback con identidad estable — sin esto, Camino.jsx recibía una
   // función "nueva" en cada render del padre (ej. cada 30s por el sondeo
-  // de corazones) y no había forma de saltarse el re-render de los 84
+  // de corazones) y no había forma de saltarse el re-render de los
   // nodos aunque nada visible hubiera cambiado en ellos. Parte del arreglo
   // de los "lags" periódicos reportados.
   const estadoDe = useCallback(
@@ -192,19 +238,16 @@ export default function Home() {
       if (completadas.has(leccion.id)) return "done";
       if (!LECCIONES_CON_CONTENIDO.has(leccion.id)) return "locked";
       if (siguienteGlobal && siguienteGlobal.id === leccion.id) return "active";
-      // Desbloqueo secuencial real: solo la lección siguiente a tu progreso
-      // está disponible — el resto queda bloqueada hasta llegar a ella
-      // (antes cualquier lección con contenido ya era clicable de una vez,
-      // sin importar el progreso; bug real, corregido).
-      return "locked";
+      return TODAS.findIndex((l) => l.id === leccion.id) < tope ? "default" : "locked";
     },
-    [completadas, siguienteGlobal]
+    [completadas, siguienteGlobal, tope]
   );
 
   const seleccionar = useCallback((leccion) => {
-    // El botón ya viene deshabilitado si está "locked" (Camino.jsx), pero
-    // esto lo blinda también a nivel de datos, no solo de UI.
-    if (estadoDe(leccion) === "locked") return;
+    if (estadoDe(leccion) === "locked") {
+      setAviso(`Primero termina “${siguienteGlobal.titulo}”`);
+      return;
+    }
     const esRepaso = completadas.has(leccion.id);
     // Repasar una lección ya completada no cuesta corazones ni vuelve a sumar
     // XP, así que sigue disponible sin corazones — solo se bloquea abrir una
@@ -215,7 +258,7 @@ export default function Home() {
     }
     setModoRepaso(esRepaso);
     setLeccionAbierta(leccion);
-  }, [estadoDe, completadas, esPreview, perfil]);
+  }, [estadoDe, completadas, esPreview, perfil, siguienteGlobal]);
 
   // Aplica de inmediato el conteo de corazones que Practica.jsx YA conoce
   // (se actualizó en vivo con cada respuesta) — así el header cambia en el
@@ -233,21 +276,34 @@ export default function Home() {
     aplicarCorazonesOptimista(datos);
     setLeccionAbierta(null);
     if (esPreview || !usuario) return;
-    cargarPerfil(usuario.id).then(setPerfil); // en segundo plano, para todo lo demás (racha, xp…)
+    cargarPerfil(usuario.id).then(ponerPerfil); // en segundo plano, para todo lo demás (racha, xp…)
   }
 
-  // Muerte Súbita gasta corazones reales — mismo patrón que cerrarLeccion:
-  // aplica de inmediato el conteo que el reto ya confirmó con el servidor,
-  // y refresca el perfil completo en segundo plano (el XP ganado).
-  async function cerrarMuerteSubita(datos) {
-    aplicarCorazonesOptimista(datos);
+  // Sin vidas: abre un repaso al azar de lo ya completado; al terminarlo vuelve una vida.
+  function repasarParaVida(datos) {
+    if (datos) aplicarCorazonesOptimista(datos);
+    const hechas = TODAS.filter((l) => completadas.has(l.id) && LECCIONES_CON_CONTENIDO.has(l.id));
+    if (!hechas.length) return;
+    setMostrarSinCorazones(false);
+    setModoRepaso(true);
+    setLeccionAbierta(hechas[Math.floor(Math.random() * hechas.length)]);
+  }
+
+  // Muerte Súbita tiene sus propias 3 vidas; aquí solo se refresca el XP ganado.
+  async function cerrarMuerteSubita() {
     setMuerteSubitaOn(false);
     if (esPreview || !usuario) return;
-    cargarPerfil(usuario.id).then(setPerfil);
+    cargarPerfil(usuario.id).then(ponerPerfil);
   }
 
   async function terminarLeccion(datos) {
     const idTerminada = leccionAbierta?.id;
+    // El curso mueve el portafolio (los repasos no, para que no se pueda farmear).
+    if (!modoRepaso && idTerminada && datos?.total) {
+      const antes = juego.e?.bonos ?? 0;
+      const n = juego.alTerminarLeccion({ leccionId: idTerminada, correctas: datos.correctas, total: datos.total });
+      if (n && n.bonos > antes && !quebro(n)) setRuleta({ leccionId: idTerminada });
+    }
     aplicarCorazonesOptimista(datos);
     setLeccionAbierta(null);
     if (esPreview) {
@@ -256,9 +312,11 @@ export default function Home() {
       return;
     }
     if (!usuario) return;
+    // Se marca de una vez; la base ya lo confirmó en Practica.
+    if (!modoRepaso && idTerminada) setProgreso((prev) => new Map(prev).set(idTerminada, { leccion_id: idTerminada, completada: true }));
     const nuevoProgreso = await cargarProgreso(usuario.id);
-    setProgreso(nuevoProgreso);
-    cargarPerfil(usuario.id).then(setPerfil);
+    if (nuevoProgreso) setProgreso(nuevoProgreso);
+    cargarPerfil(usuario.id).then(ponerPerfil);
 
     if (modoRepaso) return;
     if (idTerminada === ID_CERT_BLOQUE1 && !localStorage.getItem("cc_cert_bloque1")) {
@@ -271,7 +329,7 @@ export default function Home() {
   }
 
   function cerrarOnboarding() {
-    try { localStorage.setItem("cc_onboarding_visto", "1"); } catch {}
+    try { localStorage.removeItem("cc_onboarding_pendiente"); } catch {}
     setOnboardingOn(false);
   }
 
@@ -288,6 +346,7 @@ export default function Home() {
     return <Cargando texto="Conectando…" />;
   }
 
+  if (!usuario && otraApp) return <AbrirEnNavegador onSeguir={() => setOtraApp(false)} />;
   if (!usuario) {
     return <Login onGoogle={continuarConGoogle} onRegistrarCorreo={registrarConCorreo} onIniciarCorreo={iniciarConCorreo} />;
   }
@@ -308,6 +367,15 @@ export default function Home() {
   // `perfilCargado` (no `perfil === null`) para no quedarse esperando
   // para siempre si la cuenta ya no existe de verdad (ver el useEffect de
   // arriba, que cierra la sesión fantasma en ese caso).
+  if (!esPreview && !perfilCargado && sinRed) {
+    return (
+      <div className="fixed inset-0 z-50 bg-bg flex flex-col items-center justify-center text-center gap-5 px-8">
+        <h1 className="text-[24px] font-[800] leading-tight">No pudimos cargar tu avance</h1>
+        <p className="text-[16px] text-muted leading-relaxed max-w-[300px]">Revisa tu internet. No perdiste nada: tu cuenta sigue abierta.</p>
+        <button onClick={() => setIntento((n) => n + 1)} className="w-full max-w-[300px] min-h-12 rounded-chip bg-accent text-black font-bold">Intentar otra vez</button>
+      </div>
+    );
+  }
   if (!esPreview && !perfilCargado) {
     return <Cargando texto="Cargando tu perfil…" />;
   }
@@ -340,9 +408,9 @@ export default function Home() {
           VISTA PREVIA — datos de ejemplo, no se guarda nada
         </div>
       )}
-      <TopBar racha={perfil?.racha ?? 0} gemas={perfil?.xp ?? 0} vidas={perfil?.corazones ?? 3} />
+      <TopBar racha={perfil?.racha ?? 0} gemas={perfil?.xp ?? 0} vidas={perfil?.corazones ?? 3} saldo={juego.visible ? patrimonio(juego.visible) : null} onSaldo={() => setTab("juego")} onAyuda={setAyuda} />
 
-      <main className="flex-1 min-h-0 overflow-y-auto max-w-[480px] mx-auto px-5 pt-7 w-full">
+      <main key={tab} className="flex-1 min-h-0 overflow-y-auto max-w-[480px] mx-auto px-5 pt-7 w-full">
         {tab === "aprender" && (
           <>
             <div className="flex items-end justify-between px-1 mb-1.5">
@@ -367,9 +435,26 @@ export default function Home() {
               />
             </div>
 
+            {siguienteGlobal && (
+              <div className="sticky -top-7 z-20 -mx-5 px-5 py-2 mb-3 bg-bg">
+                <button onClick={() => seleccionar(siguienteGlobal)} className="w-full min-h-14 px-5 py-2.5 rounded-chip bg-accent text-black text-left flex items-center gap-3 transition-transform active:scale-[0.98]">
+                  <span className="flex-1 min-w-0">
+                    <span className="block text-[13px] font-semibold">{completadas.size ? "Continuar" : "Empieza aquí"}</span>
+                    <span className="block text-[16px] font-[800] leading-snug line-clamp-2">{siguienteGlobal.titulo}</span>
+                  </span>
+                  <Play size={20} fill="currentColor" className="shrink-0" />
+                </button>
+              </div>
+            )}
+            {saltadas > 0 && siguienteGlobal && (
+              <Tip id="nuevas" titulo={saltadas === 1 ? "Hay 1 lección nueva" : `Hay ${saltadas} lecciones nuevas`}>Las verás en el camino con borde claro. Tu avance sigue igual: hazlas cuando quieras.</Tip>
+            )}
+
             <Camino unidades={UNIDADES} estadoDe={estadoDe} onSeleccionar={seleccionar} />
           </>
         )}
+
+        {tab === "juego" && <Portafolio juego={juego} hechas={completadas} onGirar={() => setRuleta({ leccionId: null })} />}
 
         {tab === "ranking" && <Ranking userId={usuario?.id} />}
 
@@ -377,7 +462,9 @@ export default function Home() {
           <Perfil
             perfil={perfil}
             userId={usuario?.id}
-            onCambio={() => usuario && cargarPerfil(usuario.id).then(setPerfil)}
+            onEditar={() => setEditarPerfil(true)}
+            onAyuda={() => setAyuda("")}
+            onInstalar={() => setVerInstalar(true)}
             onVerCertificado={(tipo) => setCertificado(tipo)}
             onCerrarSesion={cerrarSesion}
             certificadosGanados={{
@@ -392,6 +479,7 @@ export default function Home() {
 
       {leccionAbierta && (
         <Practica
+          key={`${leccionAbierta.id}-${modoRepaso}`}
           leccion={leccionAbierta}
           userId={usuario?.id}
           repaso={modoRepaso}
@@ -399,11 +487,12 @@ export default function Home() {
           corazonPerdidoEn={perfil?.corazon_perdido_en}
           onCerrar={cerrarLeccion}
           onTerminada={terminarLeccion}
+          onRepasar={completadas.size ? repasarParaVida : undefined}
         />
       )}
 
       {mostrarSinCorazones && !leccionAbierta && (
-        <SinCorazones corazonPerdidoEn={perfil?.corazon_perdido_en} onCerrar={() => setMostrarSinCorazones(false)} />
+        <SinCorazones corazonPerdidoEn={perfil?.corazon_perdido_en} onCerrar={() => setMostrarSinCorazones(false)} onRepasar={completadas.size ? () => repasarParaVida() : undefined} />
       )}
 
       {muerteSubitaInvite && !leccionAbierta && (
@@ -418,8 +507,6 @@ export default function Home() {
         <MuerteSubita
           userId={usuario?.id}
           completadas={[...completadas]}
-          corazonesIniciales={perfil?.corazones ?? 3}
-          corazonPerdidoEnInicial={perfil?.corazon_perdido_en}
           onCerrar={cerrarMuerteSubita}
         />
       )}
@@ -429,7 +516,11 @@ export default function Home() {
           userId={usuario.id}
           email={usuario.email}
           sugerido={usuario.user_metadata?.full_name || usuario.user_metadata?.name || ""}
-          onGuardado={({ nombre, avatar }) => setPerfil((p) => ({ ...p, nombre, avatar }))}
+          onGuardado={({ nombre, avatar }) => {
+            try { localStorage.setItem("cc_onboarding_pendiente", "1"); } catch {}
+            setOnboardingOn(true);
+            setPerfil((p) => ({ ...p, nombre, avatar }));
+          }}
         />
       )}
 
@@ -438,6 +529,27 @@ export default function Home() {
       {!necesitaNombre && !onboardingOn && instalarAppOn && (
         <InstalarApp prompt={installPrompt} onTerminar={cerrarInstalarApp} />
       )}
+
+      {editarPerfil && (
+        <NombreUsuario
+          userId={usuario.id}
+          sugerido={perfil?.nombre}
+          avatarActual={perfil?.avatar}
+          onCerrar={() => setEditarPerfil(false)}
+          onGuardado={({ nombre, avatar }) => { setPerfil((p) => ({ ...p, nombre, avatar })); setEditarPerfil(false); }}
+        />
+      )}
+      {verInstalar && <InstalarApp prompt={installPrompt} onTerminar={() => setVerInstalar(false)} onCerrar={() => setVerInstalar(false)} />}
+      {ayuda !== null && <Ayuda abrir={ayuda} onCerrar={() => setAyuda(null)} onIntro={() => { setAyuda(null); setOnboardingOn(true); }} />}
+      {aviso && (
+        <div role="status" className="fade-in fixed left-4 right-4 bottom-24 z-40 mx-auto max-w-[400px] rounded-chip bg-white text-black text-[15px] font-bold text-center px-4 py-3">{aviso}</div>
+      )}
+
+      {/* La ruleta sale de repente cada 3 lecciones perfectas. */}
+      {ruleta && juego.e && !leccionAbierta && !certificado && !muerteSubitaOn && !muerteSubitaInvite && (
+        <RuletaBonus juego={juego} hechas={completadas} leccionId={ruleta.leccionId} onCerrar={() => setRuleta(null)} />
+      )}
+      {juego.toast && !leccionAbierta && <AvisoJuego aviso={juego.toast} />}
 
       {certificado && (
         <Certificado

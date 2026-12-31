@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Mcq from "./Mcq";
 import DosCartas from "./DosCartas";
 import Fill from "./Fill";
@@ -15,13 +15,22 @@ const ETIQUETAS = {
   tf: "Verdadero o falso",
   fill: "Completa el espacio",
   case: "Caso práctico",
-  slider: "Estima con el slider",
-  multi: "Selecciona todas las que apliquen",
+  slider: "Calcula más o menos",
+  multi: "Marca todas las correctas",
   order: "Ordena los pasos",
   match: "Relaciona cada pareja",
   classify: "Clasifica cada afirmación",
   duelo: "Elige la opción correcta",
   versus: "Elige la opción correcta",
+};
+
+const COMO = {
+  fill: "Toca la palabra que falta.",
+  slider: "Mueve el punto hasta tu respuesta y toca Comprobar. No tiene que ser exacta.",
+  multi: "Puede haber más de una. Márcalas y toca Confirmar.",
+  order: "Usa las flechas para subir o bajar cada paso. El primero va arriba.",
+  match: "Toca una de la izquierda y luego su pareja de la derecha.",
+  classify: "Toca A o B en cada frase.",
 };
 
 const COMPONENTES = {
@@ -40,7 +49,9 @@ const COMPONENTES = {
 
 // Dispatcher de los 10 estilos de ejercicio + pie de retroalimentación
 // (mismo patrón que resolver()/lecPie en curso-inversiones.html, en React).
-export default function Ejercicio({ pregunta, onContinuar }) {
+// `nota`: qué pasa si fallas (vuelve al final, o cuesta una vida).
+export default function Ejercicio({ pregunta, onContinuar, onRespondido, nota }) {
+  const enviado = useRef(false); // dos toques en "Continuar" cuentan como uno
   const [ok, setOk] = useState(null); // null = sin responder, true/false = resultado
 
   const Comp = COMPONENTES[pregunta.tipo] || Mcq;
@@ -49,21 +60,25 @@ export default function Ejercicio({ pregunta, onContinuar }) {
   function resolver(resultado) {
     if (ok !== null) return;
     setOk(resultado);
+    onRespondido?.(resultado);
   }
 
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <div className="text-[11px] font-bold tracking-[0.14em] text-accent uppercase mb-2">
+        <div className="text-[14px] font-bold text-accent mb-2">
           {ETIQUETAS[pregunta.tipo] || ""}
         </div>
+        {pregunta.ctx && <p className="text-[15px] leading-relaxed text-muted mb-2">{pregunta.ctx}</p>}
         {mostrarQ && <h2 className="text-[19px] font-bold leading-snug">{pregunta.q}</h2>}
+        {COMO[pregunta.tipo] && ok === null && <p className="text-[14px] text-muted leading-relaxed mt-1.5">{COMO[pregunta.tipo]}</p>}
       </div>
 
       <Comp pregunta={pregunta} onResuelto={resolver} />
 
       {ok !== null && (
         <div
+          role="status"
           className={`rounded-card border-2 px-5 py-4 flex items-start gap-3 ${
             ok ? "bg-[#4ADE80]/10 border-[#4ADE80]" : "bg-[#FF3B5C]/10 border-[#FF3B5C]"
           }`}
@@ -71,14 +86,15 @@ export default function Ejercicio({ pregunta, onContinuar }) {
           <span className="text-xl leading-none">{ok ? "✓" : "✕"}</span>
           <div>
             <b className="block text-[14px] mb-1">{ok ? "¡Correcto!" : "No es esa"}</b>
-            <p className="text-[13px] text-muted leading-relaxed">{pregunta.expl}</p>
+            <p className="text-[14px] text-white/85 leading-relaxed">{pregunta.expl}</p>
+            {!ok && nota && <p className="text-[13px] font-bold mt-2">{nota}</p>}
           </div>
         </div>
       )}
 
       {ok !== null && (
         <button
-          onClick={() => onContinuar(ok)}
+          onClick={() => { if (enviado.current) return; enviado.current = true; onContinuar(ok); }}
           className={`w-full py-3.5 rounded-chip font-bold ${ok ? "bg-[#4ADE80] text-black" : "bg-[#FF3B5C] text-white"}`}
         >
           Continuar

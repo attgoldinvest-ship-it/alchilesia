@@ -51,7 +51,7 @@ export default function Match({ pregunta, onResuelto }) {
             key={i}
             disabled={resueltas.has(i)}
             onClick={() => tocarIzq(i)}
-            className={`px-3 py-3 rounded-2xl border-2 text-[13px] font-semibold text-left transition-all active:scale-95 ${
+            className={`px-3 py-3 rounded-2xl border-2 min-h-12 text-[14px] font-semibold text-left transition-all active:scale-95 ${
               resueltas.has(i)
                 ? "bg-[#4ADE80]/10 border-[#4ADE80] opacity-70"
                 : selIzq === i
@@ -71,7 +71,7 @@ export default function Match({ pregunta, onResuelto }) {
               key={i}
               disabled={yaUsada}
               onClick={() => tocarDer(texto)}
-              className={`px-3 py-3 rounded-2xl border-2 text-[12px] text-left transition-all active:scale-95 ${
+              className={`px-3 py-3 rounded-2xl border-2 min-h-12 text-[14px] text-left transition-all active:scale-95 ${
                 yaUsada
                   ? "bg-[#4ADE80]/10 border-[#4ADE80] opacity-70"
                   : error === texto

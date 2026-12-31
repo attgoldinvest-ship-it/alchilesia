@@ -24,11 +24,11 @@ export default function Classify({ pregunta, onResuelto }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-2 text-center">
-        <div className="rounded-chip bg-surface border border-border py-2 text-xs font-bold tracking-wide">
-          {pregunta.grupoA}
+        <div className="rounded-chip bg-surface border border-border px-2 py-2.5 text-[14px] font-bold">
+          <span className="text-accent">A</span> · {pregunta.grupoA}
         </div>
-        <div className="rounded-chip bg-surface border border-border py-2 text-xs font-bold tracking-wide">
-          {pregunta.grupoB}
+        <div className="rounded-chip bg-surface border border-border px-2 py-2.5 text-[14px] font-bold">
+          <span className="text-accent">B</span> · {pregunta.grupoB}
         </div>
       </div>
       <div className="flex flex-col gap-2.5">
@@ -42,12 +42,13 @@ export default function Classify({ pregunta, onResuelto }) {
           }
           return (
             <div key={i} className={`rounded-2xl border-2 px-4 py-3 flex items-center justify-between gap-3 ${marco}`}>
-              <span className="text-[13px] flex-1">{it.texto}</span>
+              <span className="text-[15px] leading-snug flex-1">{it.texto}</span>
               <div className="flex gap-1.5 shrink-0">
                 <button
                   disabled={confirmado}
                   onClick={() => asignar(i, "A")}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border-2 transition-all active:scale-90 ${
+                  aria-label={`${pregunta.grupoA}: ${it.texto}`}
+                  className={`w-11 h-11 rounded-xl text-[14px] font-bold border-2 transition-all active:scale-90 ${
                     elegido === "A" ? "bg-accent text-black border-accent" : "bg-bg border-border text-muted"
                   }`}
                 >
@@ -56,7 +57,8 @@ export default function Classify({ pregunta, onResuelto }) {
                 <button
                   disabled={confirmado}
                   onClick={() => asignar(i, "B")}
-                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold border-2 transition-all active:scale-90 ${
+                  aria-label={`${pregunta.grupoB}: ${it.texto}`}
+                  className={`w-11 h-11 rounded-xl text-[14px] font-bold border-2 transition-all active:scale-90 ${
                     elegido === "B" ? "bg-accent text-black border-accent" : "bg-bg border-border text-muted"
                   }`}
                 >
@@ -72,7 +74,7 @@ export default function Classify({ pregunta, onResuelto }) {
         disabled={confirmado || !listos}
         className="w-full py-3.5 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100"
       >
-        Confirmar clasificación
+        Confirmar
       </button>
     </div>
   );

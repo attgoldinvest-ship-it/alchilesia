@@ -40,7 +40,7 @@ export default function Fill({ pregunta, onResuelto }) {
               key={i}
               disabled={elegida !== null}
               onClick={() => elegir(i)}
-              className={`rounded-chip border-2 px-3 py-2.5 text-sm font-semibold transition-all active:scale-95 ${clase}`}
+              className={`rounded-chip border-2 px-3 min-h-12 text-[15px] font-semibold transition-all active:scale-95 ${clase}`}
             >
               {op}
             </button>

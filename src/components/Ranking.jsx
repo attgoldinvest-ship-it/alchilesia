@@ -18,11 +18,15 @@ export default function Ranking({ userId }) {
   const mostrarPreview = cargando || sinDatos;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 pb-8">
+      <div className="mb-1">
+        <h1 className="text-[24px] font-[800] tracking-[-0.03em] leading-none">Ranking</h1>
+        <p className="text-[14px] text-muted mt-2">Las 10 personas con más XP. Cada lección te da 10, o 15 si es perfecta.</p>
+      </div>
       {mostrarPreview && (
         <div className="rounded-card bg-surface border border-border px-4 py-3 text-center mb-1">
-          <p className="text-[12px] text-muted">
-            {cargando ? "Cargando ranking…" : "Vista previa — todavía no hay usuarios reales, así se va a ver"}
+          <p className="text-[14px] text-muted">
+            {cargando ? "Cargando ranking…" : "Todavía no hay nadie aquí. Termina una lección y aparece en la lista."}
           </p>
         </div>
       )}
@@ -34,7 +38,7 @@ export default function Ranking({ userId }) {
               <Fila
                 key={f.id}
                 posicion={i + 1}
-                nombre={f.id === userId ? "Tú" : f.nombre || "Estudiante"}
+                nombre={f.id === userId ? `${f.nombre} (tú)` : f.nombre || "Estudiante"}
                 avatar={f.avatar}
                 xp={f.xp}
                 racha={f.racha}

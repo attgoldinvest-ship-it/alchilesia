@@ -2,7 +2,7 @@
 // Versión del caché subida a propósito — fuerza a los dispositivos ya
 // instalados a tomar esta versión nueva del SW (y de este archivo) en su
 // próxima apertura, en vez de seguir sirviendo una copia vieja cacheada.
-const CACHE = "cc-v2";
+const CACHE = "cc-v4";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -26,6 +26,9 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
+  // En la computadora de desarrollo los archivos cambian sin cambiar de nombre:
+  // guardarlos dejaba viendo la versión vieja. Ahí no se guarda nada.
+  if (self.location.hostname === "localhost") return;
 
   if (request.mode === "navigate") {
     event.respondWith(

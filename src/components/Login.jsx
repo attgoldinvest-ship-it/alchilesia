@@ -1,110 +1,91 @@
 "use client";
-import { useState } from "react";
-import { Mail, Lock } from "lucide-react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
+import { esStandalone } from "@/lib/dispositivo";
 
-// Se muestra solo cuando NO hay ninguna sesión. Google sigue siendo la
-// opción principal (como ya estaba) — se agregó correo/contraseña como
-// alternativa debajo, sin quitar nada de lo que ya había. Validación a
-// propósito mínima (solo que el correo tenga @) — el registro queda
-// confirmado de inmediato (autoconfirm activado en Supabase), sin correo
-// de verificación de por medio.
+const ERRORES = [
+  [/invalid login credentials/i, "El correo o la contraseña no coinciden. Si la primera vez entraste con Google, usa ese botón."],
+  [/already registered/i, "Ya hay una cuenta con ese correo. Toca “Ya tengo cuenta”."],
+  [/rate limit|too many/i, "Van muchos intentos seguidos. Espera unos minutos."],
+  [/failed to fetch|network|load failed/i, "No hay conexión. Revisa tu internet e intenta otra vez."],
+  [/password/i, "Esa contraseña es muy fácil. Prueba con una más larga."],
+  [/email/i, "Revisa tu correo: algo está mal escrito."],
+];
+const explicar = (m = "") => ERRORES.find(([re]) => re.test(m))?.[1] || "No se pudo entrar. Intenta otra vez en un momento.";
+
+// Se muestra solo cuando no hay sesión. La cuenta con correo queda lista al
+// instante (autoconfirm en Supabase), sin correo de verificación.
 export default function Login({ onGoogle, onRegistrarCorreo, onIniciarCorreo }) {
-  const [modo, setModo] = useState("entrar"); // "entrar" | "crear"
+  const [modo, setModo] = useState("crear"); // "crear" | "entrar"
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [ver, setVer] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
+  const crear = modo === "crear";
 
-  const correoValido = email.includes("@");
+  // Quien ya entró antes en este aparato, o abre la app instalada, casi seguro ya tiene cuenta.
+  useEffect(() => {
+    try { if (esStandalone() || localStorage.getItem("cc_tuvo_cuenta")) setModo("entrar"); } catch {}
+  }, []);
+
+  async function google() {
+    setError("");
+    const r = await onGoogle();
+    if (r && !r.ok) setError(explicar(r.motivo));
+  }
 
   async function enviar(e) {
     e.preventDefault();
-    if (!correoValido) { setError("Escribe un correo válido."); return; }
-    if (password.length < 6) { setError("La contraseña necesita al menos 6 caracteres."); return; }
+    const correo = email.trim();
+    if (!/^\S+@\S+\.\S+$/.test(correo)) { setError("Escribe tu correo completo, por ejemplo: ana@correo.com"); return; }
+    if (password.length < 6) { setError("La contraseña lleva al menos 6 letras o números."); return; }
     setEnviando(true);
     setError("");
-    const r = modo === "crear" ? await onRegistrarCorreo(email, password) : await onIniciarCorreo(email, password);
+    const r = crear ? await onRegistrarCorreo(correo, password) : await onIniciarCorreo(correo, password);
     setEnviando(false);
-    if (!r.ok) {
-      setError(
-        r.motivo === "Invalid login credentials"
-          ? "Correo o contraseña incorrectos."
-          : r.motivo === "User already registered"
-          ? "Ya existe una cuenta con ese correo — intenta iniciar sesión."
-          : r.motivo || "No se pudo completar, intenta de nuevo."
-      );
-    }
+    if (!r.ok) setError(explicar(r.motivo));
   }
 
+  const campo = "w-full min-h-12 px-4 rounded-chip bg-surface border-2 border-border focus:border-accent outline-none text-[16px]";
   return (
-    <div className="fixed inset-0 z-50 bg-bg flex flex-col items-center justify-center px-8 gap-7 text-center overflow-y-auto py-10">
-      <img src="/icon-512.png" alt="NiroAcademy" className="w-24 h-24 object-contain shrink-0" />
+    <div className="fixed inset-0 z-50 bg-bg overflow-y-auto" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+      <div className="min-h-full max-w-[380px] mx-auto px-6 py-8 flex flex-col justify-center gap-5">
+        <div>
+          <img src="/icon-192.png" alt="" className="w-16 h-16 mb-3" />
+          <h1 className="text-[32px] font-[800] tracking-[-0.03em] leading-tight">NiroAcademy</h1>
+          <p className="text-[16px] text-muted leading-relaxed mt-1">Aprende a cuidar e invertir tu dinero en lecciones de 3 minutos. No necesitas saber nada antes.</p>
+        </div>
 
-      <div>
-        <h1 className="text-[26px] font-[800] tracking-[-0.03em]">NiroAcademy</h1>
-        <p className="text-[13px] text-muted mt-1">Inversión y cripto, explicado sin choro — Dasus</p>
-      </div>
-
-      <div className="w-full max-w-[320px] flex flex-col gap-3">
-        <button
-          onClick={onGoogle}
-          className="w-full py-3.5 rounded-chip bg-white text-black font-bold flex items-center justify-center gap-2.5 transition-transform active:scale-[0.98]"
-        >
+        <button onClick={google} className="w-full min-h-12 rounded-chip bg-white text-black font-bold flex items-center justify-center gap-2.5 transition-transform active:scale-[0.98]">
           <GoogleIcon />
           Continuar con Google
         </button>
-      </div>
 
-      <div className="w-full max-w-[320px] flex items-center gap-3">
-        <div className="h-px bg-border flex-1" />
-        <span className="text-[11px] text-muted font-bold uppercase tracking-wide">o</span>
-        <div className="h-px bg-border flex-1" />
-      </div>
-
-      <form onSubmit={enviar} className="w-full max-w-[320px] flex flex-col gap-3">
-        <div className="relative">
-          <Mail size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => { setEmail(e.target.value); setError(""); }}
-            placeholder="tu@correo.com"
-            className="w-full py-3.5 pl-11 pr-4 rounded-chip bg-surface border-2 border-border focus:border-accent outline-none text-[14px]"
-          />
-        </div>
-        <div className="relative">
-          <Lock size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" />
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => { setPassword(e.target.value); setError(""); }}
-            placeholder="Contraseña"
-            className="w-full py-3.5 pl-11 pr-4 rounded-chip bg-surface border-2 border-border focus:border-accent outline-none text-[14px]"
-          />
+        <div className="flex items-center gap-3 text-[13px] text-muted">
+          <div className="h-px bg-border flex-1" />o con tu correo<div className="h-px bg-border flex-1" />
         </div>
 
-        {error && <p className="text-[12px] text-[#FF3B5C] text-left -mt-1">{error}</p>}
+        <form onSubmit={enviar} noValidate className="flex flex-col gap-3">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-chip bg-surface border border-border">
+            {[["crear", "Crear cuenta"], ["entrar", "Ya tengo cuenta"]].map(([id, t]) => (
+              <button key={id} type="button" onClick={() => { setModo(id); setError(""); }} aria-pressed={modo === id} className={`min-h-11 rounded-[12px] text-[14px] font-bold ${modo === id ? "bg-white text-black" : "text-muted"}`}>{t}</button>
+            ))}
+          </div>
+          <input type="email" inputMode="email" autoComplete="email" autoCapitalize="none" aria-label="Correo" value={email} onChange={(e) => { setEmail(e.target.value); setError(""); }} placeholder="Tu correo" className={campo} />
+          <div className="relative">
+            <input type={ver ? "text" : "password"} autoComplete={crear ? "new-password" : "current-password"} autoCapitalize="none" aria-label="Contraseña" value={password} onChange={(e) => { setPassword(e.target.value); setError(""); }} placeholder={crear ? "Crea una contraseña (6 o más)" : "Tu contraseña"} className={`${campo} pr-13`} />
+            <button type="button" onClick={() => setVer(!ver)} aria-label={ver ? "Ocultar contraseña" : "Mostrar contraseña"} className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 flex items-center justify-center text-muted">{ver ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+          </div>
+          {error && <p role="alert" className="text-[14px] text-[#FF6B81] leading-snug">{error}</p>}
+          <button type="submit" disabled={enviando} className="w-full min-h-12 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98] disabled:opacity-50">{enviando ? "Un momento…" : crear ? "Crear mi cuenta" : "Entrar"}</button>
+        </form>
 
-        <button
-          type="submit"
-          disabled={enviando}
-          className="w-full py-3.5 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98] disabled:opacity-50"
-        >
-          {enviando ? "…" : modo === "crear" ? "Crear cuenta" : "Iniciar sesión"}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => { setModo((m) => (m === "crear" ? "entrar" : "crear")); setError(""); }}
-          className="text-[12px] text-muted font-semibold"
-        >
-          {modo === "crear" ? "¿Ya tienes cuenta? Inicia sesión" : "¿No tienes cuenta? Créala aquí"}
-        </button>
-      </form>
-
-      <p className="text-[11px] text-muted max-w-[280px]">
-        Necesitas una cuenta para guardar tu progreso, tu racha y aparecer en el Ranking.
-      </p>
+        <p className="text-[13px] text-muted leading-relaxed">
+          La cuenta guarda tu avance. Solo se ven tu apodo, foto y puntos. <Link href="/privacidad" className="underline underline-offset-2">Privacidad</Link>
+        </p>
+      </div>
     </div>
   );
 }

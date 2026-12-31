@@ -1,722 +1,1383 @@
-// Contenido de PRODUCCIÓN para temario-maestro.txt — Bloque 2, Unidades 8-15
-// (lecciones 34-71: "Tu primer contacto con la plataforma" → "Tu plan para operar con cabeza")
-// Mismo formato exacto que TEORIA / PREGUNTAS en curso-inversiones.html.
-//
-// FUENTES VERIFICADAS (regla #2 de reglas.txt) — cada dato de Dasus/Hyperliquid
-// citado aquí viene de una de estas dos fuentes, consultadas el 7 de sep. 2026:
-//   - dasus.gitbook.io/dasus-docs — páginas: platform/web-terminal.md, lite-mode.md,
-//     platform/sub-accounts.md, platform/guardian-mode.md, platform/fees.md,
-//     platform/funding-account.md, platform/copy-trading.md, platform/referrals.md,
-//     trading/order-types.md, trading/margining.md, trading/liquidation.md,
-//     trading/funding-rate.md, trading/entry-price-pnl.md, trading/grid-bots.md,
-//     earn/vaults.md, earn/staking.md, guides-and-faq/enable-trading.md,
-//     getting-started.md, legal/risk-disclosure.md
-//   - "Cómo funciona Dasus" (PDF, sep. 2026) — liquidez/HyperCore, no-custodia,
-//     llave de sesión, builder codes (tope 0.1% perps / 1% spot), Dasus LTD
-//     EN CONSTITUCIÓN (no registrada todavía), riesgos.
-// Donde la documentación no da un número exacto (ej. fórmula exacta de precio de
-// liquidación, que varía por mercado y margen de mantenimiento), se marca como
-// aproximado explícitamente — nunca se inventa una cifra exacta que no existe.
+// Contenido de PRODUCCIÓN — Bloque 2: mover, operar y cuidar cripto, sin plataforma específica.
+// Las comisiones y plazos son ejemplos, no tarifas de ninguna empresa.
+// El id de cada lección es fijo aunque cambie de unidad (ver src/data/temario.js).
 
 const TEORIA_TM_B2_U8_U15 = {
-  // ══ Unidad 8 — Tu primer contacto con la plataforma ══
-  tm_u8l1:{titulo:"Getting Started: conectar, fondear, primera operación",
-    texto:["El camino mínimo en Dasus son 6 pasos: 1) Conectar (wallet o correo/Google), 2) Aceptar Términos (firma sin gas), 3) Enable Trading (crea tu llave de sesión en Arbitrum), 4) Depositar USDC, 5) Colocar tu primera orden, 6) Dar seguimiento a tu posición.",
-           "Nada de esto mueve tu dinero por Dasus: tus fondos siempre están en tu propia cuenta del protocolo, nunca en una cuenta nuestra."],
-    dato:"Al colocar tu primera orden ya no hay ventana emergente de la wallet — tu llave de sesión firma al instante. Por eso conviene entender bien qué puede y qué no puede hacer esa llave ANTES de este paso.",
-    ejemplo:"Alguien sin wallet cripto todavía puede empezar: conecta con correo/Google, firma Términos y Enable Trading, deposita USDC en Arbitrum, y ya puede colocar su primera orden — sin haber tocado una wallet tradicional antes de ese momento.",
-    error:"Saltarse el paso de entender qué puede hacer la llave de sesión antes de Enable Trading — es el único momento antes de operar donde tienes tiempo de leer con calma, sin la presión de una posición abierta.",
-    contexto:"Ninguno de estos 6 pasos mueve tu dinero POR Dasus en ningún punto — tus fondos siempre están en tu propia cuenta del protocolo, nunca en una cuenta de la plataforma."},
-  tm_u8l2:{titulo:"Web Terminal vs. Lite Mode",
-    texto:["Web Terminal (Pro) junta en una sola pantalla gráfica, libro de órdenes, historial de operaciones y un formulario de orden avanzado — hecho para quien opera seguido y quiere control total.",
-           "Lite Mode reduce todo a lo esencial: gráfica, un panel de Comprar/Vender, y tus posiciones — pensado para quien empieza, opera desde el celular, o simplemente prefiere simple."],
-    dato:"Lite y Pro son dos vistas de la MISMA cuenta no-custodia — cambias de una a otra sin mover fondos ni reconfigurar nada.",
-    ejemplo:"Alguien empieza en Lite Mode desde el celular con lo básico, y meses después, ya con más experiencia, cambia a Web Terminal para usar órdenes Scale y ver el libro de órdenes completo — sin transferir un solo peso, porque es la misma cuenta.",
-    error:"Pensar que Web Terminal (Pro) es 'la versión seria' y Lite Mode 'la de principiantes que no sirve de verdad' — ambas operan sobre la misma cuenta y el mismo protocolo, solo cambia cuánta información y control ves en pantalla.",
-    contexto:"No hay una versión 'mejor' de forma absoluta — Lite Mode reduce el riesgo de sentirte abrumado si apenas empiezas, mientras que Pro da el control que alguien que opera seguido suele querer."},
-  tm_u8l3:{titulo:"Fondear tu cuenta",
-    texto:["Los depósitos en Dasus son estrictamente USDC en la red Arbitrum. Mandar otro token, o USDC desde otra red, no es compatible con el flujo de depósito.",
-           "Si ya tienes otros activos en Arbitrum, un 'Swap' (intercambiarlos por USDC en un exchange descentralizado de esa misma red) es el paso previo para conseguir el USDC que sí puedes depositar."],
-    dato:"La documentación es explícita: mandar el token equivocado o desde la red equivocada 'puede resultar en pérdida de fondos' y esos envíos pueden no ser recuperables.",
-    ejemplo:"Tienes USDC en la red Ethereum (no Arbitrum). Antes de depositar a Dasus, primero necesitas moverlo a Arbitrum (por un puente/bridge) — mandarlo directo desde Ethereum al depósito de Dasus no es un camino compatible.",
-    error:"Asumir que 'USDC es USDC en cualquier red' y que la plataforma lo va a reconocer sin importar de dónde venga — el token puede llamarse igual, pero cada red es un sistema distinto, y el depósito de Dasus solo reconoce Arbitrum.",
-    contexto:"Este mismo problema (confundir redes) existe en toda la industria cripto, no es exclusivo de Dasus — es la razón número uno por la que la gente pierde fondos sin poder recuperarlos, sin importar la plataforma."},
-  tm_u8l4:{titulo:"Redes y direcciones: el error que no tiene reversa",
-    texto:["A diferencia de otras plataformas que aceptan varias redes, Dasus solo acepta USDC específicamente en Arbitrum — no Ethereum, no Polygon, no ninguna otra.",
-           "Ese 'solo Arbitrum' no es una limitación menor: es justo la regla que evita el error más caro de cripto. Verificar la red ANTES de depositar es el hábito que te salva de perder el dinero sin remedio."],
-    dato:"También necesitas un poco de ETH en Arbitrum para el gas del depósito/retiro — pero una vez fondeada tu cuenta, operar dentro de Dasus no cuesta gas.",
-    ejemplo:"Antes de tu primer depósito, revisas dos veces en la pantalla de tu wallet: 1) que el token dice 'USDC', 2) que la red dice 'Arbitrum One'. Ese par de segundos de revisión es el único paso que evita el error sin reversa.",
-    error:"Depositar sin tener nada de ETH en Arbitrum para el gas, y quedarte sin forma de completar la transacción o de retirar después — vale la pena guardar un poco de ETH ahí desde el principio, no solo el USDC.",
-    contexto:"Una vez que tu cuenta ya está fondeada, colocar órdenes dentro de Dasus (comprar, vender, ajustar) no cuesta gas — el gas solo aplica al momento de depositar o retirar, no a cada operación diaria."},
-  tm_u8l5:{titulo:"Leer tu Portfolio sin que te dé pánico",
-    texto:["Ver un número en rojo en tu posición abierta es tu 'PnL no realizado' — la ganancia o pérdida marcada al precio actual, mientras la posición sigue abierta.",
-           "Con una posición larga: PnL = (precio actual − tu precio de entrada) × tamaño. Con corta, al revés. Ese número cambia todo el tiempo — solo se vuelve real (PnL 'realizado') cuando cierras."],
-    dato:"Ejemplo real de la documentación: compras 1 ETH a $3,000 y luego 1 ETH más a $3,100 → tu precio de entrada promedio queda en $3,050 para las 2 ETH juntas.",
-    ejemplo:"Ves tu posición marcando −$80 en PnL no realizado. Eso no significa que ya perdiste $80 de forma definitiva — significa que, si cerraras la posición justo en este momento al precio actual, perderías eso. Si el precio se recupera antes de que cierres, ese número también se recupera.",
-    error:"Cerrar una posición en pánico solo por ver un número en rojo, sin evaluar si tu razón original para entrar sigue siendo válida — el PnL no realizado es información del momento, no una sentencia final sobre tu decisión.",
-    contexto:"Este mismo concepto (ganancia/pérdida 'marcada al mercado' mientras no vendes) ya lo viste con acciones en el Bloque 1 — en perpetuos se ve reflejado en tiempo real y con más frecuencia, pero la idea de fondo es la misma."},
-  tm_u8l6:{titulo:"Seguridad básica: Sub-Accounts y Guardian Mode",
-    texto:["Las Sub-Accounts dividen tu capital en compartimentos independientes: lo que pasa en una (ganancias, pérdidas, liquidación) nunca toca a la cuenta principal ni a las otras sub-cuentas.",
-           "Guardian Mode es distinto: son reglas de riesgo que TÚ defines con calma (límite de apalancamiento, pérdida diaria máxima, etc.) y que se aplican solas después — incluso en el momento en que menos querrías que se apliquen."],
-    dato:"Guardian nunca te bloquea para cerrar una posición, cancelar una orden o retirar — solo frena las acciones que AUMENTAN tu riesgo, nunca las que lo reducen.",
-    ejemplo:"Alguien configura Guardian Mode con calma un domingo: apalancamiento máximo de 5x y pérdida diaria máxima de $500. Un jueves, con el mercado moviéndose fuerte y la tentación de subir el apalancamiento a 20x, Guardian bloquea ese cambio — la decisión ya la tomó su 'yo' tranquilo del domingo, no su 'yo' del jueves con adrenalina.",
-    error:"Confundir Sub-Accounts (aislar capital entre estrategias) con Guardian Mode (límites de riesgo que tú defines) — son dos herramientas de seguridad distintas que resuelven problemas diferentes, no una sustituye a la otra.",
-    contexto:"Guardian Mode es una herramienta de disciplina que tú configuras, no una garantía de que no vas a perder dinero — limita ciertas decisiones impulsivas, pero no elimina el riesgo de mercado en sí."},
-  tm_u8l7:{titulo:"INTERACCIÓN — Conecta tu wallet real a Dasus y haz tu primera orden",
-    texto:["Ejercicio funcional: conecta tu wallet (o correo) de la Unidad 7, completa Enable Trading revisando el tope de comisión, deposita un monto chico de prueba verificando que sea USDC en Arbitrum, y coloca UNA orden límite pequeña.",
-           "La orden límite (no de mercado) es a propósito: te da tiempo de revisar todo antes de que se ejecute, ideal para tu primera vez de verdad."],
-    dato:"Repaso obligado antes de soltarte: tu llave de sesión SÍ puede abrir/cerrar/modificar órdenes, pero NUNCA puede retirar fondos ni cambiar el dueño de la cuenta.",
-    ejemplo:"El monto de prueba recomendado es deliberadamente chico — la meta de este ejercicio no es ganar dinero, es ver con tus propios ojos el recorrido completo (conectar, depositar, verificar red, colocar una orden límite) al menos una vez, con lo mínimo en juego.",
-    error:"Saltarse el monto de prueba pequeño e ir directo con una cantidad importante en tu primera vez real — la primera operación es para familiarizarte con el flujo, no para maximizar resultado.",
-    contexto:"Usar una orden límite (no de mercado) para esta primera vez es intencional: te da la ventana de tiempo para revisar todo con calma antes de que se ejecute, en vez de que pase de inmediato."},
-
-  // ══ Unidad 9 — Spot vs. perpetuos ══
-  tm_u9l1:{titulo:"Spot: comprar y ya",
-    texto:["Comprar 'spot' es lo mismo que ya viste con acciones en el Bloque 1: compras el activo de verdad y lo tienes hasta que decidas venderlo. No hay vencimiento, no hay apalancamiento por default.",
-           "Es la forma más simple de exponerte a un precio: comprar 0.01 BTC en spot es tener 0.01 BTC, punto."],
-    dato:"Spot es el punto de partida más simple en cripto — antes de complicarte con perpetuos, apalancamiento o margen.",
-    ejemplo:"Compras 0.01 BTC en spot por $600. Si BTC sube 10%, tu 0.01 BTC ahora vale $660 — igual que si compraste una acción y su precio subió. No hay fecha límite, no hay margen que vigilar, no hay riesgo de liquidación.",
-    error:"Pensar que 'cripto' siempre implica apalancamiento y riesgo de liquidación — spot es exactamente igual de simple que comprar una acción en el Bloque 1, sin ninguna de esas complicaciones adicionales.",
-    contexto:"Empezar por spot antes de tocar perpetuos es un orden lógico, no una regla obligatoria — te deja familiarizarte con cómo se mueve el precio de un activo antes de añadir apalancamiento y margen a la ecuación."},
-  tm_u9l2:{titulo:"Qué es un perpetuo (perp)",
-    texto:["Un perpetuo es un contrato que apuesta al precio de un activo, sin comprarlo de verdad — y que nunca 'vence' como los futuros tradicionales.",
-           "Su precio se mantiene pegado al precio real gracias al funding rate (lo ves en la siguiente unidad): un pago periódico entre quienes apuestan a que sube y quienes apuestan a que baja."],
-    dato:"Igual que apostar con un amigo si el precio de la gasolina sube o baja este mes, sin comprar un tanque de gasolina para poder apostar.",
-    ejemplo:"Crees que un activo va a subir esta semana, pero no quieres pasar por el proceso de comprarlo y custodiarlo de verdad. Un perpetuo largo te da exposición a ese movimiento de precio sin necesidad de poseer el activo — como apostar al resultado sin comprar el producto.",
-    error:"Confundir un perpetuo con 'una versión más del mismo activo' — es un contrato distinto, cuyo precio se mantiene pegado al del activo real gracias al funding rate, no porque sea el mismo instrumento.",
-    contexto:"A diferencia de los futuros tradicionales (que sí tienen fecha de vencimiento y se liquidan en una fecha fija), un perpetuo nunca vence — de ahí su nombre, y es la diferencia clave frente a un futuro clásico."},
-  tm_u9l3:{titulo:"Long y short: ganar cuando sube o cuando baja",
-    texto:["'Long' es apostar a que el precio sube. 'Short' es apostar a que baja — algo que casi no existe en inversión tradicional para una persona normal, pero es básico en perpetuos.",
-           "Tu PnL se calcula distinto según el lado: en largo, ganas si el precio sube desde tu entrada; en corto, ganas si baja."],
-    dato:"Si crees que un activo se va a devaluar, un short es la versión de 'apostarle a que algo va para abajo' y ganar por eso — lo contrario de comprar y esperar que suba.",
-    ejemplo:"Alguien piensa que un activo está sobrevalorado y va a caer. Se pone 'short'. Si el precio efectivamente baja 15%, esa persona gana — exactamente lo opuesto de lo que le pasaría a alguien 'long' con la misma caída.",
-    error:"Ponerte 'short' pensando que funciona igual que 'vender' una posición larga — son cosas distintas: cerrar un long es salir de una apuesta al alza, abrir un short es entrar a una apuesta nueva a la baja, con su propio riesgo de liquidación si el precio sube en tu contra.",
-    contexto:"En inversión tradicional (Bloque 1), apostarle a la baja de una acción existe pero es mucho menos accesible para una persona normal (requiere pedir prestadas las acciones, entre otros pasos) — en perpetuos, long y short son igual de directos, es solo un botón distinto."},
-  tm_u9l4:{titulo:"Fees: el ladrón silencioso, versión cripto",
-    texto:["Cada operación paga una comisión de plataforma. En Dasus: Pro mode cobra 0.05% en perpetuos y 0.50% en spot (taker); Lite Mode cobra 0.10% y 1.00% respectivamente. Las órdenes 'maker' (Post Only) pagan solo 40% de esa tarifa.",
-           "Además hay descuentos por volumen (empiezan en −15% arriba de $5M en 30 días) y las órdenes TWAP no pagan comisión de plataforma. Suena a nada por operación, hasta que operas seguido."],
-    dato:"0.05% no suena a mucho, hasta que haces 200 operaciones al mes — es exactamente el mismo efecto de las comisiones de la Unidad 4 del Bloque 1, solo que por operación en vez de por año.",
-    ejemplo:"Alguien opera $10,000 por operación, 50 veces al mes en Pro mode taker (0.05%). Eso son $25 por operación × 50 = $1,250 al mes solo en comisiones — antes de contar si ganó o perdió en el mercado. Usar órdenes maker (Post Only) en vez de taker habría reducido ese costo a 40% de esa cifra.",
-    error:"Operar seguido sin fijarte si tus órdenes son 'maker' o 'taker' — la diferencia de tarifa entre ambas (taker paga la tarifa completa, maker solo 40%) se acumula rápido si operas con frecuencia.",
-    contexto:"Dasus también ofrece descuentos por volumen (empezando en −15% arriba de $5M en 30 días) y las órdenes TWAP no pagan comisión de plataforma — quien opera montos grandes tiene formas reales de reducir este costo."},
-
-  // ══ Unidad 10 — Órdenes y ejecución ══
-  tm_u10l1:{titulo:"Tipos de orden: mercado, límite, stop",
-    texto:["Mercado ejecuta de inmediato al mejor precio disponible — prioriza velocidad sobre precio exacto. Límite solo se ejecuta a tu precio o mejor — prioriza precio sobre velocidad (puede tardar o no llenarse nunca).",
-           "Stop se queda inactiva hasta que el precio toca tu nivel de disparo, y ahí se activa (como mercado o como límite, según la variante) — típica para un stop-loss o para entrar en una ruptura."],
-    dato:"Una orden límite es como decirle al Uber 'solo lo pido si cuesta menos de $80' — puede que nunca llegue a ese precio, pero si llega, ya tienes tu condición puesta de antemano.",
-    ejemplo:"Quieres comprar un activo solo si baja a $2,800 (hoy está en $2,950). Pones una orden límite en $2,800 y te vas a dormir — si el precio la toca durante la noche, se ejecuta sola; si nunca baja hasta ahí, simplemente no se ejecuta, sin que pierdas nada por no estar pendiente.",
-    error:"Usar una orden de mercado cuando en realidad tenías tiempo de esperar tu precio — la orden de mercado prioriza velocidad, y en momentos de mucho movimiento eso puede significar ejecutarte a un precio peor del que viste en pantalla.",
-    contexto:"Stop no es un tipo de orden que se activa 'siempre a favor tuyo' como TP — se usa tanto para limitar pérdidas (stop-loss) como para entrar a una posición cuando el precio confirma un movimiento (ruptura), dependiendo de cómo la configures."},
-  tm_u10l2:{titulo:"Take Profit / Stop Loss",
-    texto:["Programar tu salida ANTES de entrar, no cuando ya estás en pánico o en euforia. Take Profit cierra cuando llegas a tu meta de ganancia; Stop Loss cierra cuando llegas a tu límite de pérdida aceptable.",
-           "En Web Terminal incluso puedes arrastrar las líneas de TP/SL directo sobre la gráfica para ajustarlas en tiempo real."],
-    dato:"Es como ponerte una alarma para irte de la fiesta a las 11pm ANTES de llegar — decidido con la cabeza fría, no a medianoche.",
-    ejemplo:"Antes de abrir una posición, defines: 'cierro con ganancia si sube 8%, cierro con pérdida si baja 4%'. Sea cual sea el resultado, la decisión ya estaba tomada de antemano — no depende de cómo te sientas viendo el precio moverse en tiempo real.",
-    error:"Mover tu Stop Loss más lejos 'para darle más espacio' justo cuando el precio ya se está acercando a él — eso no es ajustar una estrategia, es la misma emoción que el Stop Loss estaba diseñado para evitar, tomando el control de nuevo.",
-    contexto:"Poder arrastrar las líneas de TP/SL directo sobre la gráfica en Web Terminal es una comodidad de interfaz — la disciplina real está en definirlos antes de entrar y respetarlos, no en la facilidad de ajustarlos."},
-  tm_u10l3:{titulo:"Scale Orders y TWAP: entrar/salir en partes",
-    texto:["Scale reparte una orden en varias órdenes límite (de 2 a 20) distribuidas en un rango de precio, en vez de meter todo de un golpe a un solo precio.",
-           "TWAP reparte una orden en el TIEMPO (de 5 minutos a 24 horas) para minimizar el impacto en el mercado si es grande — y, dato extra, las órdenes TWAP no pagan comisión de plataforma en Dasus."],
-    dato:"Como comprar despensa poco a poco durante el mes en vez de gastar toda la quincena el primer día — reduces el riesgo de comprar todo justo en el peor momento.",
-    ejemplo:"Quieres comprar un monto grande sin mover el precio de golpe. Con Scale, repartes esa compra en 10 órdenes límite a distintos precios dentro de un rango; con TWAP, repartes la misma compra en pequeñas partes a lo largo de 4 horas. Ambas evitan el impacto de meter todo en un solo instante.",
-    error:"Usar una sola orden de mercado grande cuando el monto es considerable frente a la liquidez disponible — eso puede mover el precio en tu contra mientras se ejecuta, algo que Scale y TWAP están diseñados justamente para evitar.",
-    contexto:"El detalle de que las órdenes TWAP no paguen comisión de plataforma en Dasus es una excepción explícita, no la regla general — el resto de tipos de orden sí paga la comisión normal de la plataforma."},
-  tm_u10l4:{titulo:"Entry Price & PnL: cómo se calcula tu ganancia real",
-    texto:["Tu precio de entrada es el promedio ponderado por volumen de todas tus compras en esa posición. Si compras 1 ETH a $3,000 y luego 1 ETH a $3,100, tu entrada de las 2 ETH juntas queda en $3,050.",
-           "El PnL realizado se calcula desde ese precio promedio hasta el precio real al que cerraste, menos comisiones — y el ROE% (retorno) se calcula sobre el margen que usaste, no sobre el valor total de la posición."],
-    dato:"Ejemplo real: cierras 1 de tus 2 ETH (entrada $3,050) cuando el precio marca $3,200 → ganancia de ($3,200−$3,050)×1 = $150, antes de comisiones.",
-    ejemplo:"Compraste 1 ETH a $3,000, con 10x de apalancamiento (margen usado: $300). El precio sube 5%, a $3,150. Tu ganancia en dólares es $150, pero tu ROE% se calcula sobre el margen ($300), no sobre el valor total de la posición ($3,000) — ese mismo 5% de movimiento se convierte en 50% de retorno sobre tu margen.",
-    error:"Comparar tu ROE% (retorno sobre margen) directamente con el rendimiento de una inversión tradicional sin apalancamiento — son dos bases de cálculo distintas, y el ROE% amplificado por apalancamiento no es directamente comparable sin ajustar por ese factor.",
-    contexto:"Este cálculo de precio de entrada promedio (promedio ponderado por volumen) es el mismo principio contable que usarías si compraras la misma acción en distintos momentos y precios en el Bloque 1 — no es un concepto exclusivo de cripto."},
-
-  // ══ Unidad 11 — Margen y el riesgo que la gente ignora ══
-  tm_u11l1:{titulo:"Margen y apalancamiento",
-    texto:["Apalancamiento es operar con más exposición de la que respalda tu margen. Margen usado = (tamaño de la posición × precio) ÷ apalancamiento — con 10x, una posición de $1,000 solo requiere $100 de margen.",
-           "El apalancamiento amplifica ganancias Y pérdidas en la misma proporción, calculadas sobre el valor TOTAL de la posición, no solo sobre tu margen."],
-    dato:"Con apalancamiento 10x, un movimiento de apenas 10% en tu contra puede acercarte mucho a perder el 100% de lo que pusiste de margen.",
-    ejemplo:"Con $500 de margen y 10x de apalancamiento, controlas una posición de $5,000. Si el activo sube 10%, ganas $500 (duplicaste tu margen). Si baja 10%, pierdes esos mismos $500 — el mismo movimiento porcentual, pero amplificado 10 veces sobre tu capital real puesto.",
-    error:"Elegir el apalancamiento máximo disponible 'porque se puede' sin calcular qué movimiento de precio te dejaría sin margen — el apalancamiento no es una opción que siempre convenga maximizar, es una herramienta que amplifica en ambas direcciones.",
-    contexto:"El apalancamiento no es exclusivo de cripto — existe en bienes raíces (una hipoteca es apalancamiento) y en otros instrumentos tradicionales — lo que cambia en perpetuos es qué tan fácil y rápido es ajustarlo, y qué tan rápido se mueve el precio del activo subyacente."},
-  tm_u11l2:{titulo:"Funding Rate",
-    texto:["El funding es un pago periódico, directo entre traders (no lo cobra Dasus), que mantiene el precio del perpetuo pegado al precio real del activo.",
-           "Si el funding es positivo, los 'long' le pagan a los 'short'; si es negativo, al revés. Solo pagas o recibes funding si tienes la posición abierta en el momento en que se aplica."],
-    dato:"Dasus no recibe ninguna parte del funding — es un pago exclusivamente entre traders, a través del protocolo.",
-    ejemplo:"Mantienes una posición 'long' abierta durante varios días con funding positivo constante. Cada vez que se aplica el pago, una pequeña parte de tu posición se va en funding a los 'short' — no es una comisión de la plataforma, es el costo de mantener esa posición abierta cuando el mercado está inclinado hacia un lado.",
-    error:"Ignorar el funding rate en una posición que planeas mantener abierta mucho tiempo — en operaciones cortas apenas se nota, pero mantenida por semanas puede acumularse a un costo (o ganancia) considerable, sin que hayas movido el precio de entrada.",
-    contexto:"El funding existe precisamente para mantener el precio del perpetuo pegado al precio real del activo — sin él, el contrato podría alejarse del precio spot sin ningún mecanismo que lo corrija."},
-  tm_u11l3:{titulo:"Liquidación: lo que todo principiante ignora hasta que le pasa",
-    texto:["Si el precio se mueve mucho en tu contra y tu margen cae por debajo del 'margen de mantenimiento' (un mínimo que fija el protocolo, distinto por mercado), tu posición se cierra sola.",
-           "En margen aislado, solo pierdes el margen asignado a esa posición. En margen cruzado (el modo por default), la pérdida puede jalar del resto del saldo de tu cuenta."],
-    dato:"Entre más apalancamiento uses, más cerca de tu precio de entrada está tu precio de liquidación — con poco apalancamiento, tienes mucho más margen de maniobra.",
-    ejemplo:"Dos personas abren la misma posición 'long': una con 3x de apalancamiento, otra con 25x. Un mismo movimiento del precio en contra (digamos, −8%) puede no acercar a la primera a liquidación, mientras que a la segunda la liquida por completo — mismo activo, mismo movimiento, resultado totalmente distinto según el apalancamiento elegido.",
-    error:"Operar en margen cruzado (el modo por default) sin entender que una liquidación fuerte en una posición puede jalar del resto de tu saldo de cuenta — si quieres que el daño quede limitado a una sola posición, margen aislado es la herramienta para eso.",
-    contexto:"El margen de mantenimiento (el mínimo que dispara la liquidación) lo fija el protocolo y varía por mercado — no es un número universal igual para todos los activos, por eso conviene revisar el precio de liquidación específico antes de confirmar cada orden."},
-  tm_u11l4:{titulo:"Simulador de liquidación",
-    texto:["Regla aproximada: con apalancamiento 5x, una caída de alrededor de 20% (1 ÷ 5) en tu contra te deja sin margen — el número exacto varía un poco según el margen de mantenimiento de cada mercado, que fija el protocolo.",
-           "Por eso el precio estimado de liquidación siempre se muestra ANTES de confirmar una orden en Dasus — revisarlo es parte de decidir el tamaño de tu posición, no un dato de curiosidad."],
-    dato:"Con $100 de margen y apalancamiento 5x en un mercado cualquiera, una caída de aproximadamente 20% en tu contra te acerca a la liquidación — siempre revisa el precio exacto que te muestra la plataforma antes de confirmar.",
-    ejemplo:"Antes de confirmar una posición con 5x de apalancamiento, la plataforma te muestra un precio de liquidación estimado. Si ese precio está muy cerca de tu precio de entrada (por ejemplo, a solo 18-20% de distancia), sabes de antemano exactamente qué tan poco margen de error tienes — no hace falta calcularlo tú mismo, pero sí entender qué significa.",
-    error:"Confiar en la regla aproximada (1 ÷ apalancamiento) como si fuera el número exacto en todos los casos — es útil para tener una idea rápida, pero el margen de mantenimiento varía por mercado, así que el precio real que muestra la plataforma antes de confirmar es el dato que de verdad importa.",
-    contexto:"Ningún simulador o regla aproximada sustituye revisar el precio de liquidación específico que la plataforma calcula para tu orden exacta, con el mercado, tamaño y apalancamiento que elegiste — ese es el número que se aplica de verdad."},
-
-  // ══ Unidad 12 — Que tu cripto trabaje por ti ══
-  tm_u12l1:{titulo:"Grid Bots",
-    texto:["Un grid bot compra bajo y vende alto de forma automática, repetidas veces, dentro de un rango de precio que tú defines — divide el rango en niveles y coloca compras abajo, ventas arriba.",
-           "Si el precio se sale del rango hacia arriba, el bot se queda sin inventario para vender y deja de ganar mientras el precio sigue subiendo. Si se sale hacia abajo, el bot termina sosteniendo su posición máxima con pérdidas no realizadas."],
-    dato:"La documentación es clara: 'no es rendimiento garantizado' — con apalancamiento, un precio que se sale del rango puede llevarte a liquidación.",
-    ejemplo:"Configuras un grid bot entre $2,800 y $3,200 para un activo que hoy está en $3,000. Mientras el precio oscile dentro de ese rango, el bot compra bajo y vende alto una y otra vez. Si una noticia hace que el precio se dispare a $3,800, el bot ya vendió todo su inventario en $3,200 y se queda sin poder capturar la subida adicional.",
-    error:"Configurar un grid bot con apalancamiento sin considerar qué tan probable es que el precio se salga del rango que elegiste — un grid sin apalancamiento tiene un riesgo distinto (dejar de ganar) al de un grid apalancado (riesgo de liquidación).",
-    contexto:"Un grid bot funciona mejor en mercados que se mueven de lado (rango lateral) que en mercados con una tendencia fuerte y sostenida en una sola dirección — elegir bien el rango y el activo es tan importante como configurar el bot en sí."},
-  tm_u12l2:{titulo:"Vaults",
-    texto:["Un Vault es una alcancía compartida: metes tu cripto a una estrategia que maneja un 'líder de vault', y Dasus nunca toca ese dinero — los depósitos, retiros y liquidación de resultados los maneja el protocolo directamente.",
-           "No es 'sin riesgo' solo porque no la manejas tú: si la estrategia pierde, el valor de tu parte baja igual. Los líderes de vault pueden usar apalancamiento, con riesgo de liquidación del fondo completo."],
-    dato:"Los retiros tienen tiempos de espera fijos (4 días para el vault comunitario HLP, 1 día para vaults de usuarios) — y cada depósito nuevo reinicia ese plazo sobre TODO tu saldo, no solo lo nuevo.",
-    ejemplo:"Metes $1,000 a un vault de usuario. Dos semanas después, agregas $200 más. Ese depósito nuevo reinicia el plazo de espera de retiro de 1 día sobre los $1,200 completos, no solo sobre los $200 recién agregados — un detalle fácil de pasar por alto si necesitas ese dinero pronto.",
-    error:"Meter dinero a un vault pensando que 'no lo manejo yo, entonces no hay riesgo real' — el líder del vault puede usar apalancamiento, y si su estrategia pierde o se liquida, el valor de tu parte baja exactamente igual que si hubieras operado tú mismo.",
-    contexto:"Los depósitos, retiros y liquidación de resultados de un vault los maneja el protocolo directamente, no Dasus — eso da transparencia sobre el desempeño real, pero no elimina el riesgo de que la estrategia del líder pierda dinero."},
-  tm_u12l3:{titulo:"Staking",
-    texto:["Staking es delegar el token nativo del protocolo a un validador, a cambio de una recompensa que se acumula sola — la tasa la fija el protocolo y baja entre más gente hace staking en total, no la garantiza Dasus.",
-           "No es lo mismo que un plazo fijo bancario: el token que recibes de recompensa puede subir o bajar de precio, y sacar tu dinero de vuelta a saldo operable siempre tarda 7 días, sin excepción."],
-    dato:"A diferencia de un banco (que en México tiene el respaldo del IPAB), staking no tiene ese tipo de seguro de depósito si algo sale mal con el protocolo.",
-    ejemplo:"Delegas tokens a un validador y empiezas a recibir recompensas de staking cada cierto tiempo. Si el precio del token cae 30% mientras tu recompensa acumulada sube 5% en cantidad de tokens, tu valor total en dinero puede terminar por debajo de donde empezaste — la recompensa no protege contra la caída del precio del token.",
-    error:"Comparar staking con un plazo fijo bancario tradicional solo porque ambos 'generan un rendimiento con el tiempo' — un plazo fijo no tiene riesgo de que el activo mismo pierda valor; el token que recibes de recompensa en staking sí puede subir o bajar de precio.",
-    contexto:"El plazo de 7 días para sacar tu dinero de staking de vuelta a saldo operable es fijo, sin excepción — es un compromiso de tiempo real que vale la pena considerar antes de hacer staking con fondos que podrías necesitar pronto."},
-  tm_u12l4:{titulo:"Copy Trading",
-    texto:["Copiar automáticamente las operaciones (aperturas, aumentos, cierres) de otro trader en perpetuos, incluyendo sus Take Profit/Stop Loss — a un tamaño proporcional a tu capital, no idéntico en dinero al del trader original.",
-           "Tú fijas los límites: apalancamiento máximo, qué tan lejos del precio original aceptas copiar, y un stop automático si tu copia pierde cierto %."],
-    dato:"No hay comisión extra de administración ni de rendimiento — pagas la misma tarifa normal de la plataforma. Pero el riesgo es real: puedes perder parte o todo tu capital asignado, y el desempeño pasado del trader copiado no garantiza nada futuro.",
-    ejemplo:"Asignas $2,000 a copiar a un trader que gestiona una posición mucho más grande. Cuando ese trader abre una posición al 10% de su capital, tu copia abre proporcionalmente al 10% de tus $2,000 — no una copia idéntica en dinero, sino proporcional a lo que tú asignaste.",
-    error:"Copiar a un trader basándote solo en su desempeño de los últimos meses, sin fijar tus propios límites (apalancamiento máximo, stop automático) — el desempeño pasado no garantiza nada, y sin tus propios límites, el riesgo que asumes es exactamente el mismo que el del trader original.",
-    contexto:"Tú mantienes el control de tus propios límites de riesgo en todo momento — puedes fijar hasta dónde estás dispuesto a copiar y un stop automático si tu copia pierde cierto porcentaje, sin depender de que el trader original haga lo mismo."},
-  tm_u12l5:{titulo:"Comunidades y Referral Program",
-    texto:["El programa de referidos te da un % de las comisiones de plataforma que generen las personas que invitaste — no un cobro extra para ellas. Tu comisión empieza en 20% y sube según el volumen que generen tus referidos (hasta 60% arriba de $500M).",
-           "Una vez que alcanzas un nivel de comisión, nunca baja, aunque el volumen de tus referidos baje después."],
-    dato:"La persona referida paga exactamente lo mismo que cualquier otro usuario — el referido no le cuesta nada extra a quien invitas, solo redistribuye parte de lo que la plataforma ya cobra.",
-    ejemplo:"Invitas a un amigo con tu link de referido. Tu amigo empieza a operar y paga la comisión normal de la plataforma, sin ningún cargo adicional por venir de un referido. Tú recibes un porcentaje (empezando en 20%) de esa comisión que tu amigo ya iba a pagar de cualquier forma.",
-    error:"Pensar que el programa de referidos le cuesta algo extra a la persona que invitas, o que es necesario 'cobrarle' de alguna forma por usar tu link — el modelo funciona exactamente al revés: la plataforma redistribuye parte de su propia comisión, sin afectar lo que paga el referido.",
-    contexto:"Una vez que alcanzas un nivel de comisión más alto por el volumen generado por tus referidos, ese nivel no baja después aunque el volumen de ellos disminuya — es un beneficio que se mantiene, no que se recalcula constantemente en tu contra."},
-
-  // ══ Unidad 13 — Cómo funciona Dasus por dentro ══
-  tm_u13l1:{titulo:"De dónde sale la liquidez",
-    texto:["Dasus no arrancó con un libro de órdenes propio: usa HyperCore, el libro de órdenes de Hyperliquid, un protocolo público. Tu orden entra al mismo libro que la de cualquier otra interfaz que use ese protocolo, a los mismos precios.",
-           "Es el camino habitual del sector: plataformas hoy consolidadas (Bitunix, BloFin, WEEX, LBank) crecieron igual, apoyadas primero en liquidez externa y creando la propia después, con volumen y capital acumulados."],
-    dato:"La diferencia frente al modelo clásico: la liquidez no viene de una mesa privada que hay que creerle, sino de un protocolo público y auditable — la profundidad, ejecución y comisiones se comprueban en la cadena.",
-    ejemplo:"Dos personas usan interfaces distintas conectadas al mismo protocolo (HyperCore) para comprar el mismo activo al mismo tiempo — ambas ven esencialmente el mismo libro de órdenes y los mismos precios, aunque una use Dasus y la otra use una interfaz completamente distinta.",
-    error:"Pensar que 'usar el libro de órdenes de otro protocolo' significa que Dasus depende de la buena voluntad de un tercero de forma frágil — es el mismo camino que siguieron plataformas hoy consolidadas del sector, apoyándose primero en liquidez externa pública.",
-    contexto:"La diferencia clave frente al modelo de una mesa de trading privada tradicional es que este protocolo es público y auditable — cualquiera puede verificar en la cadena la profundidad del libro, la ejecución y las comisiones, sin tener que confiar solo en lo que dice la plataforma."},
-  tm_u13l2:{titulo:"Quién es dueño de tu dinero",
-    texto:["Dasus no recibe, no guarda y no puede mover tus fondos. No existe una cuenta de Dasus por la que pase tu dinero — vive en TU propia cuenta de Hyperliquid, controlada por tu cartera.",
-           "Depositas desde tu cartera, retiras a tu cartera; en ningún punto de ese recorrido aparece una dirección de Dasus en medio."],
-    dato:"Tu dinero en tu propia caja de seguridad; Dasus solo te da la pantalla para verlo y moverlo — nunca tiene la llave.",
-    ejemplo:"Depositas USDC desde tu propia wallet. Ese dinero va directo a tu cuenta de Hyperliquid, controlada por tu misma cartera — en ningún punto del camino pasa por una cuenta que pertenezca a Dasus. Cuando retiras, sale de tu cuenta de Hyperliquid de vuelta a tu wallet, el mismo circuito en reversa.",
-    error:"Asumir que porque usas la interfaz de Dasus, tu dinero está 'en Dasus' de alguna forma — es un error de modelo mental común viniendo de la banca tradicional, donde sí depositas EN una cuenta del banco. Aquí la interfaz es solo la pantalla, no el lugar donde vive tu dinero.",
-    contexto:"Este modelo (no-custodia) es distinto al de un exchange centralizado tradicional, donde sí depositas fondos en una cuenta que administra la empresa — aquí el diseño técnico hace que Dasus, como empresa, nunca tenga control directo sobre tus fondos."},
-  tm_u13l3:{titulo:"La llave de sesión (agent wallet)",
-    texto:["Para no confirmar cada orden manualmente, autorizas una 'llave de sesión' (agent wallet) — un mecanismo del propio Hyperliquid, no un invento de Dasus. Se genera y se guarda en tu navegador; Dasus nunca la recibe ni puede recuperarla.",
-           "Esa llave SÍ puede lanzar, modificar y cancelar órdenes. NO puede retirar fondos a ninguna dirección, transferir a otra cuenta, ni cambiar el dueño de la cuenta — límites que impone el protocolo, no una promesa de Dasus."],
-    dato:"La autorización la firmas UNA vez con tu cartera principal, tiene fecha de caducidad, y la puedes revocar cuando quieras — como una tarjeta que solo cobra en la caja registradora, pero no puede vaciar la caja fuerte.",
-    ejemplo:"Autorizas tu llave de sesión una vez durante Enable Trading. De ahí en adelante, cada orden que colocas se firma sola, sin pedirte confirmar en tu wallet cada vez — pero si alguien más lograra acceder a esa llave, lo máximo que podría hacer es abrir o cerrar órdenes, nunca sacar tu dinero a otra dirección.",
-    error:"Confundir 'la llave de sesión puede operar sin pedirte confirmación' con 'la llave de sesión tiene control total de la cuenta' — son cosas muy distintas: puede operar dentro de límites estrictos que el protocolo mismo impone, no lo que Dasus decide dejarla hacer.",
-    contexto:"El concepto de 'agent wallet' o llave de sesión es un mecanismo del propio protocolo Hyperliquid, no algo que Dasus inventó — existe para que cualquier interfaz construida sobre el protocolo pueda ofrecer una experiencia sin firmar cada operación manualmente."},
-  tm_u13l4:{titulo:"El recorrido de una orden",
-    texto:["1) Eliges mercado, lado, tamaño y apalancamiento. 2) La orden se firma en TU dispositivo con tu llave de sesión — nunca sale de tu equipo ni llega a los servidores de Dasus. 3) Va directo al protocolo, con el código de Dasus adjunto para atribuir la comisión.",
-           "4) Hyperliquid casa la orden y liquida en su propia cadena. 5) Dasus solo LEE el resultado — como cualquier observador externo, viendo el estado público de la cadena."],
-    dato:"Dasus frente a tus fondos es un lector, no un intermediario: puede mostrarte tu saldo e historial porque son públicos en la cadena, igual que los de cualquier otra dirección.",
-    ejemplo:"Colocas una orden desde la app de Dasus. Tu dispositivo la firma con tu llave de sesión; esa orden viaja directo al protocolo (con el código de Dasus adjunto solo para atribuir la comisión); Hyperliquid la ejecuta y liquida en su propia cadena; Dasus simplemente lee ese resultado público y te lo muestra en pantalla — como cualquiera podría hacer consultando la cadena directamente.",
-    error:"Pensar que la orden 'pasa por los servidores de Dasus' en algún punto del proceso — la firma ocurre en tu propio dispositivo y la orden va directo al protocolo; los servidores de Dasus nunca la intermedian ni la retienen.",
-    contexto:"Que Dasus solo LEA el resultado (en vez de procesarlo) es una consecuencia directa del diseño no-custodia — es la misma razón por la que, si Dasus dejara de existir, tus datos y fondos seguirían siendo consultables y operables desde cualquier otra interfaz del protocolo."},
-  tm_u13l5:{titulo:"Cómo cobra Dasus (builder codes)",
-    texto:["Dasus cobra a través de 'códigos de constructor' (builder codes), un mecanismo del propio Hyperliquid: cada orden lleva el identificador de Dasus adjunto, y el protocolo atribuye una comisión on-chain, operación por operación.",
-           "Tú autorizas expresamente un tope máximo de comisión antes de que se cobre nada (y puedes ponerlo en cero cuando quieras) — el protocolo, no Dasus, limita ese tope a un máximo de 0.1% en perpetuos y 1% en spot."],
-    dato:"El modelo alinea incentivos de forma natural: Dasus cobra por volumen ejecutado, no por tus pérdidas — no gana nada cuando te liquidan, y tampoco recibe nada del funding rate.",
-    ejemplo:"Antes de operar, ves el tope de comisión que autorizaste (máximo 0.1% en perpetuos, 1% en spot, fijado por el protocolo). Cada orden que colocas lleva el identificador de Dasus adjunto, y el protocolo atribuye esa comisión on-chain — puedes verificar en la cadena exactamente cuánto se cobró en cada operación, no es una cifra que solo Dasus reporta.",
-    error:"Pensar que porque Dasus cobra por operación, tiene algún incentivo para que operes más de lo que te conviene o con más riesgo del que deberías — el modelo cobra por volumen ejecutado, no por tus pérdidas ni por tu apalancamiento, así que no hay ese incentivo estructural.",
-    contexto:"Que tú autorices expresamente el tope de comisión ANTES de que se cobre nada (y puedas ponerlo en cero cuando quieras) es parte del mismo diseño de builder codes del protocolo — no es una tarifa oculta ni negociada después de que ya operaste."},
-  tm_u13l6:{titulo:"La prueba de la desaparición",
-    texto:["Si Dasus cerrara mañana — servidores apagados, dominio caído, empresa cerrada — tus fondos seguirían intactos en tu cuenta de Hyperliquid, y podrías operarlos y retirarlos desde cualquier otra interfaz del protocolo, sin pedirle permiso a nadie.",
-           "Esto no es una promesa comercial que dependa de la buena conducta de Dasus: es una consecuencia de cómo está construido el sistema, verificable por cualquiera leyendo la cadena directamente."],
-    dato:"Como si la sucursal de tu banco cerrara, pero tu dinero siguiera intacto y pudieras sacarlo al día siguiente en cualquier otra sucursal — sin llamar a pedir permiso.",
-    ejemplo:"Si mañana Dasus dejara de operar sin previo aviso, tus fondos seguirían exactamente donde siempre estuvieron: en tu cuenta de Hyperliquid, controlada por tu cartera. Podrías abrir cualquier otra interfaz construida sobre el mismo protocolo, iniciar sesión con tu wallet, y ver el mismo saldo, las mismas posiciones, sin haber perdido acceso a nada.",
-    error:"Evaluar la confiabilidad de Dasus con el mismo criterio que usarías para un banco tradicional o un exchange centralizado — ahí sí importa mucho la solidez de la empresa detrás, porque tu dinero depende de que ella siga funcionando. Aquí ese riesgo específico (que la empresa desaparezca con tu dinero) está estructuralmente descartado por el diseño no-custodia.",
-    contexto:"Esto no significa que no existan riesgos reales — los hay, y se ven en la Unidad 14 (riesgo de protocolo, de tu propia wallet, de mercado). Lo que sí es verificable es que la desaparición de la EMPRESA Dasus específicamente no pone en riesgo tus fondos, por cómo está construido el sistema."},
-
-  // ══ Unidad 14 — Riesgos reales y letra chica ══
-  tm_u14l1:{titulo:"Los 4 riesgos que sí existen",
-    texto:["De mercado: operar con apalancamiento puede llevar a perder todo tu margen; una posición puede liquidarse. De protocolo: tus fondos están en Hyperliquid — una falla del protocolo los afectaría, y ni Dasus puede evitarlo o compensarlo.",
-           "De interfaz: como cualquier app, Dasus puede caerse — molesto, pero no pone tus fondos en riesgo, porque puedes operar desde otra interfaz del protocolo. De tu propia wallet: perder acceso a tu cartera es perder acceso a tus fondos, sin 'recuperar contraseña' — eso es lo que significa la autocustodia."],
-    dato:"El Risk Disclosure oficial detalla hasta 12 categorías de riesgo (mercado, apalancamiento, funding, precios de derivados, mercados de terceros, copy trading, Guardian, vaults/staking, tecnología, entre otras) — estos 4 son el resumen que más importa entender primero.",
-    ejemplo:"Alguien opera con apalancamiento alto y se liquida (riesgo de mercado) — eso no tiene nada que ver con si Hyperliquid como protocolo sigue funcionando bien (riesgo de protocolo), ni con si perdió acceso a su wallet (riesgo de tu propia wallet). Son cuatro categorías de riesgo distintas, y confundirlas lleva a proteger solo una mientras ignoras las otras tres.",
-    error:"Pensar que 'la plataforma es no-custodia, entonces no hay riesgo real' — el riesgo de mercado (perder tu margen) y el riesgo de tu propia wallet (perder acceso sin poder recuperarla) son tan reales como en cualquier otro instrumento, la no-custodia solo elimina el riesgo de que una empresa se quede con tu dinero.",
-    contexto:"El Risk Disclosure oficial de Dasus detalla hasta 12 categorías distintas de riesgo — estos 4 (mercado, protocolo, interfaz, tu propia wallet) son el resumen mínimo que conviene entender antes de operar, no la lista completa."},
-  tm_u14l2:{titulo:"Estafas específicas de cripto",
-    texto:["Rug pulls: el proyecto desaparece con el dinero de los inversionistas. Airdrops falsos: te piden conectar tu wallet a un sitio malicioso para 'reclamar' algo gratis. 'Soporte técnico' por DM que pide tu frase semilla o llave privada — ninguna tiene equivalente idéntico en la banca tradicional.",
-           "La regla es absoluta y sin excepciones: nadie legítimo — ni de Dasus, ni de Hyperliquid, ni de ningún soporte real — te va a pedir tu frase semilla o llave privada jamás, ni por chat, ni por correo, ni por teléfono."],
-    dato:"Pedir tu frase semilla es, por sí solo, la prueba de que es una estafa — no hace falta ver nada más para saberlo.",
-    ejemplo:"Recibes un DM de 'soporte técnico' pidiéndote tu frase semilla para 'verificar tu cuenta' o 'resolver un problema'. No importa qué tan urgente suene el mensaje, ni qué logo o nombre use — ningún soporte legítimo necesita jamás esa información para ayudarte.",
-    error:"Bajar la guardia con un airdrop o promoción porque 'se ve del sitio oficial' — los sitios maliciosos suelen clonar la apariencia exacta del sitio real; verificar la URL letra por letra y nunca conectar tu wallet a un enlace que llegó por DM o correo no solicitado es el hábito que te protege.",
-    contexto:"Estas estafas (rug pulls, airdrops falsos, soporte falso) no tienen un equivalente idéntico en la banca tradicional porque ahí un banco puede revertir una transacción fraudulenta — en cripto, una transacción confirmada es irreversible, lo que hace la prevención mucho más importante que la reacción después."},
-  tm_u14l3:{titulo:"Sociedad vs. licencia financiera",
-    texto:["Dasus LTD está en proceso de constitución en Companies House (Reino Unido) — el registro mercantil público donde se inscriben las sociedades británicas. Eso da personalidad jurídica y transparencia sobre quién administra y controla la empresa.",
-           "Pero constituirse en Companies House NO es obtener una licencia financiera. No es autorización de la FCA ni de ningún otro regulador, y Dasus no se presenta como tal en ningún punto de su comunicación."],
-    dato:"Son dos papeles distintos: es la diferencia entre el registro fiscal de un restaurante y su permiso sanitario. Uno no reemplaza al otro.",
-    ejemplo:"Un restaurante puede estar perfectamente registrado ante Hacienda (existe legalmente, paga impuestos) sin por eso tener el permiso sanitario que certifica cómo maneja los alimentos — son dos trámites independientes, con propósitos distintos. Companies House y una licencia financiera funcionan igual: uno no implica el otro.",
-    error:"Asumir que 'estar registrado en Companies House' es equivalente a 'estar autorizado por un regulador financiero como la FCA' — son dos cosas completamente distintas, y confundirlas puede hacer que alguien confíe en un nivel de supervisión que en realidad no existe todavía.",
-    contexto:"Dasus LTD está EN CONSTITUCIÓN en Companies House (Reino Unido), no constituida todavía — es información pública que cualquiera puede verificar directamente, y que vale la pena entender antes de decidir cuánto capital arriesgar en la plataforma."},
-  tm_u14l4:{titulo:"Leer Terms of Service y Risk Disclosure",
-    texto:["No es letra chica de adorno: el Risk Disclosure de Dasus detalla 12 categorías de riesgo por separado — mercado, apalancamiento/liquidación, funding y comisiones, precios de derivados, mercados de terceros con poca liquidez, copy trading, Guardian Mode (herramienta de disciplina, no garantía), vaults/staking, y riesgo tecnológico, entre otras.",
-           "El tratamiento legal de los activos cripto varía por país y cambia rápido — la responsabilidad de cumplir con las leyes de tu propia jurisdicción es tuya, no de la plataforma."],
-    dato:"Leer esto antes de operar es como leer el contrato antes de firmar un crédito, no después de que ya te cobraron algo que no esperabas.",
-    ejemplo:"Antes de aceptar los Términos durante Enable Trading, alguien dedica 10 minutos a leer el Risk Disclosure completo — encuentra, por ejemplo, la categoría específica sobre riesgo de mercados de terceros con poca liquidez, algo que no habría considerado si solo aceptó sin leer.",
-    error:"Aceptar Términos y Risk Disclosure como un trámite automático que hay que pasar para llegar a operar, sin leerlos — es exactamente el mismo error que aceptar los términos de cualquier app sin revisar qué dicen, solo que aquí hay dinero real en juego desde el primer depósito.",
-    contexto:"El tratamiento legal de los activos cripto varía por país y cambia con el tiempo — cumplir con las leyes de tu propia jurisdicción es responsabilidad de cada usuario, no algo que la plataforma resuelve o garantiza por ti."},
-
-  // ══ Unidad 15 — Tu plan para operar con cabeza (cierre del Bloque 2) ══
-  tm_u15l1:{titulo:"Comparativa final: tradicional vs. cripto",
-    texto:["El mismo principio de riesgo/ganancia del Bloque 1 aplica aquí: entre más te prometen ganar, más puedes perder. Lo que cambia en cripto es el nivel de volatilidad (mucho mayor) y la forma de custodia (tú controlas tus llaves, con toda la responsabilidad que eso implica).",
-           "Alguien con 25 años ahorrando para dentro de 30 puede tolerar más cripto en su portafolio que alguien que necesita ese dinero en 2 años — exactamente la misma lógica de horizonte de tiempo del Bloque 1."],
-    dato:"Las reglas no cambiaron de bloque a bloque — cripto solo las pone a prueba con más volatilidad y menos red de seguridad institucional.",
-    ejemplo:"La misma regla de diversificación del Bloque 1 (no concentrar todo en un solo activo) aplica dentro de cripto: alguien que reparte su porción cripto entre 2-3 activos distintos, en vez de todo en uno, reduce el mismo tipo de riesgo de concentración que ya viste con acciones individuales.",
-    error:"Tratar 'cripto' como una categoría completamente aparte con sus propias reglas desde cero — el riesgo/ganancia pegados, la diversificación, cuidar comisiones, y reconocer una promesa demasiado buena para ser real, son exactamente los mismos principios, solo aplicados a un activo más volátil.",
-    contexto:"La diferencia real entre inversión tradicional y cripto no está en los principios de fondo, sino en dos cosas concretas: cuánto se mueve el precio en menos tiempo (volatilidad), y quién controla las llaves de acceso al activo (custodia)."},
-  tm_u15l2:{titulo:"Checklist antes de tu primera operación real",
-    texto:["Antes de operar con dinero de verdad: fondos separados de tu día a día, stop loss puesto desde antes de entrar, entiendes cómo te afecta el apalancamiento que elegiste, verificaste la red del depósito, y leíste los riesgos reales (no solo los aceptaste sin leer).",
-           "Cinco minutos de checklist evitan horas de dolor de cabeza después — igual que el checklist de un piloto antes de despegar."],
-    dato:"Si no puedes marcar los 5 puntos con confianza, todavía no es momento de operar con dinero real — no hay urgencia real que valga la pena saltarse esto.",
-    ejemplo:"Antes de su primera operación con dinero de verdad, alguien recorre el checklist en voz alta: '¿es dinero que puedo permitirme arriesgar? Sí. ¿Ya definí mi Stop Loss? Sí. ¿Entiendo qué le pasa a mi margen con este apalancamiento? Sí. ¿Verifiqué que sea USDC en Arbitrum? Sí. ¿Leí el Risk Disclosure? Sí.' — cinco preguntas, cinco minutos, antes de arriesgar algo real.",
-    error:"Saltarse el checklist 'porque ya lo hice antes' o 'porque esta vez es solo un monto chico' — el valor del checklist está justamente en hacerlo cada vez, no en la cantidad de dinero en juego en esa operación específica.",
-    contexto:"Este checklist no es exclusivo de cripto — el mismo hábito de revisar antes de comprometer dinero real aplica a cualquier instrumento del Bloque 1, solo que aquí las consecuencias de saltárselo llegan más rápido por la volatilidad."},
-  tm_u15l3:{titulo:"Errores de principiante",
-    texto:["FOMO (entrar porque 'todo mundo ya se hizo rico'), apalancamiento excesivo sin entender el riesgo real, ignorar el funding rate en posiciones que mantienes abiertas mucho tiempo, mandar fondos a la red equivocada, y aceptar términos sin leerlos.",
-           "Ninguno de estos errores es exclusivo de cripto — son los mismos sesgos y descuidos del Bloque 1, solo que aquí las consecuencias llegan más rápido por la volatilidad y por ser irreversibles (sin contracargo, sin banco al que reclamar)."],
-    dato:"Comprar algo porque 'todo mundo en el grupo ya se hizo rico' es el ejemplo #1 de FOMO, versión cripto — y de los más caros de aprender.",
-    ejemplo:"Alguien entra con 20x de apalancamiento en su primera semana 'porque puede', sin haber calculado antes qué movimiento de precio lo liquida. Un movimiento de apenas 5% en su contra lo saca por completo — el mismo error que evitar un checklist de 5 minutos habría prevenido.",
-    error:"Pensar que estos errores 'ya no me van a pasar a mí porque ya los conozco' — reconocer un sesgo en teoría es distinto a resistirlo en el momento real, con dinero real y adrenalina real. La disciplina de definir reglas ANTES de operar sigue siendo necesaria, conocer el error no lo reemplaza.",
-    contexto:"Ninguno de estos errores es exclusivo de cripto — son los mismos sesgos y descuidos del Bloque 1 (FOMO, apalancamiento excesivo, ignorar costos recurrentes, no leer antes de aceptar) — lo que cambia es la velocidad con la que llegan las consecuencias, y que aquí no hay contracargo ni banco al que reclamar."},
-  tm_u15l4:{titulo:"Repaso final + certificado",
-    texto:["De 'nunca toqué cripto' a entender cómo funciona la liquidez, la custodia, las comisiones, el margen y los riesgos reales — con un plan para operar con cabeza, no por impulso.",
-           "Cierre de los Bloques 1 y 2 completos: mismas reglas de siempre (riesgo y ganancia pegados, diversificar, cuidar comisiones, reconocer una promesa demasiado buena para ser real), aplicadas ahora también dentro de cripto."],
-    dato:"Certificado único para todo el curso — de aquí, quien quiera seguir a la Maestría Dasus (Bloque 3) lo hace por aplicación, llevando esto a la práctica con dinero real y seguimiento.",
-    ejemplo:"Alguien que empezó el curso sin saber qué era un perpetuo termina siendo capaz de explicar por qué una posición se liquidó, de dónde sale la liquidez de la plataforma, y por qué su dinero seguiría siendo suyo aunque Dasus como empresa desapareciera — el mismo tipo de comprensión de fondo que ya tenía sobre CETES y ETFs al cerrar el Bloque 1.",
-    error:"Terminar el curso y saltar directo a operar montos grandes 'porque ya entendí la teoría' — entender los conceptos es el primer paso, pero la disciplina real (checklist, stop loss, tamaño de posición prudente) se construye con la práctica, empezando chico.",
-    contexto:"Este es el cierre de ambos bloques, no solo del Bloque 2 — las mismas reglas de fondo (riesgo y ganancia pegados, diversificar, cuidar comisiones, reconocer una promesa demasiado buena) aplicaron igual en inversión tradicional y en cripto a lo largo de todo el curso."},
+  "tm_u8l3": {
+    "titulo": "Comprar cripto y mandarla a tu wallet",
+    "texto": [
+      "El camino más común: compras en un exchange con pesos, y después envías la cripto a tu propia wallet. Para enviarla necesitas dos datos: tu dirección y la red.",
+      "Si ya tienes una cripto y quieres otra, puedes hacer un 'swap': cambiar una por otra, como cambiar dólares por euros. Cada movimiento cobra una comisión de red, llamada 'gas'."
+    ],
+    "dato": "Manda primero una cantidad chica. Si llega bien, mandas el resto. La comisión extra es barata comparada con perderlo todo.",
+    "ejemplo": "Compras $2,000 de USDC en un exchange. Copias la dirección de tu wallet, eliges la misma red en los dos lados y mandas primero $100. Cuando los ves llegar, mandas los $1,900 restantes.",
+    "error": "Pensar que 'USDC es USDC en cualquier red'. El token se llama igual, pero cada red es un camino distinto, y quien recibe tiene que aceptar esa red.",
+    "contexto": "El gas se paga con la moneda propia de cada red. Por ejemplo, en Ethereum y en Arbitrum se paga con ETH. Si te quedas sin nada, no puedes mover lo demás.",
+    "haz": "Repite en voz alta: token, red, dirección. Son los tres datos que se revisan siempre."
+  },
+  "tm_u8l4": {
+    "titulo": "Redes y direcciones: el error que no tiene reversa",
+    "texto": [
+      "Cada red (Ethereum, Arbitrum, Solana y otras) es un camino distinto para mover cripto. Quien recibe tiene que aceptar la misma red desde la que envías.",
+      "Mandar a la dirección correcta por la red equivocada puede significar perder el dinero. No hay banco al que llamar para pedir que lo regrese."
+    ],
+    "dato": "Antes de confirmar, revisa tres cosas: el token, la red y la dirección. Las tres, siempre.",
+    "ejemplo": "Una plataforma dice: 'Depósitos: solo USDC en Arbitrum'. Antes de confirmar revisas dos veces en tu wallet: 1) el token dice USDC, 2) la red dice Arbitrum. Ese par de segundos evita el error.",
+    "error": "Copiar la dirección y confirmar sin comparar. Hay programas maliciosos que cambian la dirección al pegarla: compara los primeros y los últimos caracteres.",
+    "contexto": "Confundir la red es una de las formas más comunes de perder cripto, sin importar qué plataforma uses.",
+    "haz": "Practica con cualquier texto largo: cópialo, pégalo y compara los primeros y últimos 4 caracteres."
+  },
+  "tm_u8l5": {
+    "titulo": "Ver números en rojo sin entrar en pánico",
+    "texto": [
+      "Ver un número en rojo en tu posición abierta es tu 'PnL no realizado' — la ganancia o pérdida marcada al precio actual, mientras la posición sigue abierta.",
+      "Con una posición larga: PnL = (precio actual − tu precio de entrada) × tamaño. Con corta, al revés. Ese número cambia todo el tiempo — solo se vuelve real (PnL 'realizado') cuando cierras."
+    ],
+    "dato": "Ejemplo: compras 1 ETH a $3,000 y luego 1 ETH más a $3,100 → tu precio de entrada promedio queda en $3,050 para las 2 ETH juntas.",
+    "ejemplo": "Ves tu posición marcando −$80 en PnL no realizado. Eso no significa que ya perdiste $80 de forma definitiva — significa que, si cerraras la posición justo en este momento al precio actual, perderías eso. Si el precio se recupera antes de que cierres, ese número también se recupera.",
+    "error": "Cerrar una posición en pánico solo por ver un número en rojo, sin evaluar si tu razón original para entrar sigue siendo válida — el PnL no realizado es información del momento, no una sentencia final sobre tu decisión.",
+    "contexto": "Este mismo concepto (ganancia/pérdida 'marcada al mercado' mientras no vendes) ya lo viste con acciones en el Bloque 1 — en perpetuos se ve reflejado en tiempo real y con más frecuencia, pero la idea de fondo es la misma.",
+    "haz": "Escribe tu límite antes de practicar: 'Salgo si pierdo __%'."
+  },
+  "tm_u9l1": {
+    "titulo": "Spot: comprar y ya",
+    "texto": [
+      "Comprar en 'spot' es comprar de verdad: pagas y la cripto es tuya hasta que la vendas. No vence y no usas dinero prestado.",
+      "Si compras $600 y sube 10%, tienes $660. Si baja 10%, tienes $540. Lo más que puedes perder es lo que pusiste."
+    ],
+    "dato": "Spot es el punto de partida más simple en cripto — antes de complicarte con perpetuos, apalancamiento o margen.",
+    "ejemplo": "Compras $600 de Bitcoin en spot. Baja 30% y te quedan $420. Duele, pero sigue siendo tuyo y nadie te obliga a vender.",
+    "error": "Pensar que 'cripto' siempre implica apalancamiento y riesgo de liquidación — spot es exactamente igual de simple que comprar una acción en el Bloque 1, sin ninguna de esas complicaciones adicionales.",
+    "contexto": "Empezar por spot antes de tocar perpetuos es un orden lógico, no una regla obligatoria — te deja familiarizarte con cómo se mueve el precio de un activo antes de añadir apalancamiento y margen a la ecuación.",
+    "haz": "Abre Portafolio, En vivo, y compra $100 ficticios de Bitcoin. Mira cómo cambian mañana."
+  },
+  "tm_u9l2": {
+    "titulo": "Qué es un perpetuo (perp)",
+    "texto": [
+      "Un perpetuo es un contrato que sigue el precio de algo, sin que lo compres. No tiene fecha de vencimiento, por eso se llama así.",
+      "Casi siempre se usa con dinero prestado. Eso quiere decir que puedes perder todo lo que pusiste en minutos, aunque el precio después regrese."
+    ],
+    "dato": "En spot tienes la moneda. En un perpetuo tienes una apuesta sobre su precio.",
+    "ejemplo": "Crees que un activo va a subir esta semana, pero no quieres pasar por el proceso de comprarlo y custodiarlo de verdad. Un perpetuo largo te da exposición a ese movimiento de precio sin necesidad de poseer el activo — como apostar al resultado sin comprar el producto.",
+    "error": "Confundir un perpetuo con 'una versión más del mismo activo' — es un contrato distinto, cuyo precio se mantiene pegado al del activo real gracias al funding rate, no porque sea el mismo instrumento.",
+    "contexto": "Para que el contrato no se aleje del precio real existe el funding, un pago entre quienes apuestan a que sube y quienes apuestan a que baja. Lo ves más adelante.",
+    "haz": "Di con tus palabras la diferencia entre tener Bitcoin y tener un perpetuo de Bitcoin."
+  },
+  "tm_u9l3": {
+    "titulo": "Long y short: ganar cuando sube o cuando baja",
+    "texto": [
+      "'Long' es apostar a que el precio sube. 'Short' es apostar a que baja.",
+      "Si estás en long y sube, ganas; si baja, pierdes. En short es al revés."
+    ],
+    "dato": "En un long, el precio no puede bajar de cero. En un short, puede subir sin límite: por eso el short puede salir más caro.",
+    "ejemplo": "Alguien piensa que un activo está sobrevalorado y va a caer. Se pone 'short'. Si el precio efectivamente baja 15%, esa persona gana — exactamente lo opuesto de lo que le pasaría a alguien 'long' con la misma caída.",
+    "error": "Ponerte 'short' pensando que funciona igual que 'vender' una posición larga — son cosas distintas: cerrar un long es salir de una apuesta al alza, abrir un short es entrar a una apuesta nueva a la baja, con su propio riesgo de liquidación si el precio sube en tu contra.",
+    "contexto": "En inversión tradicional (Bloque 1), apostarle a la baja de una acción existe pero es mucho menos accesible para una persona normal (requiere pedir prestadas las acciones, entre otros pasos) — en perpetuos, long y short son igual de directos, es solo un botón distinto.",
+    "haz": "Mira un precio en Portafolio, En vivo, y di en voz alta si un long iría ganando hoy."
+  },
+  "tm_u9l4": {
+    "titulo": "Fees: el ladrón silencioso, versión cripto",
+    "texto": [
+      "Cada operación paga una comisión, casi siempre un porcentaje del total. Suele haber dos tarifas: 'taker', cuando compras o vendes al instante, y 'maker', cuando dejas tu orden esperando. La maker suele ser más barata.",
+      "Suena a nada por operación, hasta que operas seguido. Cada plataforma tiene su tabla: revísala antes de empezar."
+    ],
+    "dato": "0.05% no suena a mucho, hasta que haces 200 operaciones al mes — es exactamente el mismo efecto de las comisiones que viste en el Bloque 1, solo que por operación en vez de por año.",
+    "ejemplo": "Una plataforma cobra 0.05% y tú haces 50 operaciones de $10,000 en un mes. Son $5 por operación: $250 al mes solo en comisiones, ganes o pierdas.",
+    "error": "Ver solo si la operación ganó. Si ganaste $4 y pagaste $5 al entrar y $5 al salir, en realidad perdiste $6.",
+    "contexto": "Además de la comisión puede haber costo de red (gas), diferencia entre el precio de compra y el de venta, y funding en los perpetuos. Súmalos todos.",
+    "haz": "Calcula 0.05% de $10,000 y multiplícalo por 40 operaciones."
+  },
+  "tm_u10l1": {
+    "titulo": "Tipos de orden: mercado, límite, stop",
+    "texto": [
+      "Una orden es la instrucción que le das a la plataforma. 'Mercado' compra ya, al precio que haya. 'Límite' compra solo a tu precio o a uno mejor, aunque tarde o nunca pase.",
+      "'Stop' se queda dormida y despierta cuando el precio toca el nivel que elegiste. Se usa sobre todo para salir antes de perder más."
+    ],
+    "dato": "Una orden límite es como decirle al Uber 'solo lo pido si cuesta menos de $80' — puede que nunca llegue a ese precio, pero si llega, ya tienes tu condición puesta de antemano.",
+    "ejemplo": "Quieres comprar un activo solo si baja a $2,800 (hoy está en $2,950). Pones una orden límite en $2,800 y te vas a dormir — si el precio la toca durante la noche, se ejecuta sola; si nunca baja hasta ahí, simplemente no se ejecuta, sin que pierdas nada por no estar pendiente.",
+    "error": "Usar una orden de mercado cuando en realidad tenías tiempo de esperar tu precio — la orden de mercado prioriza velocidad, y en momentos de mucho movimiento eso puede significar ejecutarte a un precio peor del que viste en pantalla.",
+    "contexto": "Stop no es un tipo de orden que se activa 'siempre a favor tuyo' como TP — se usa tanto para limitar pérdidas (stop-loss) como para entrar a una posición cuando el precio confirma un movimiento (ruptura), dependiendo de cómo la configures.",
+    "haz": "Elige un precio de En vivo y escribe a cuánto lo comprarías con una orden límite."
+  },
+  "tm_u10l2": {
+    "titulo": "Take Profit / Stop Loss",
+    "texto": [
+      "Programar tu salida ANTES de entrar, no cuando ya estás en pánico o en euforia.",
+      "'Take Profit' cierra cuando llegas a tu meta de ganancia. 'Stop Loss' cierra cuando llegas a la pérdida máxima que aceptaste."
+    ],
+    "dato": "Es como ponerte una alarma para irte de la fiesta a las 11pm ANTES de llegar — decidido con la cabeza fría, no a medianoche.",
+    "ejemplo": "Antes de abrir una posición, defines: 'cierro con ganancia si sube 8%, cierro con pérdida si baja 4%'. Sea cual sea el resultado, la decisión ya estaba tomada de antemano — no depende de cómo te sientas viendo el precio moverse en tiempo real.",
+    "error": "Mover tu Stop Loss más lejos 'para darle más espacio' justo cuando el precio ya se está acercando a él — eso no es ajustar una estrategia, es la misma emoción que el Stop Loss estaba diseñado para evitar, tomando el control de nuevo.",
+    "contexto": "Un Stop Loss ayuda, pero no es una garantía: si el precio salta de golpe, puede cerrarse a un precio peor que el que pusiste.",
+    "haz": "Escribe tres números para una compra ficticia: entrada, ganancia y pérdida máxima."
+  },
+  "tm_u10l3": {
+    "titulo": "Scale Orders y TWAP: entrar/salir en partes",
+    "texto": [
+      "'Scale' reparte tu orden en varias órdenes límite a distintos precios, en vez de meter todo a un solo precio.",
+      "'TWAP' reparte tu orden en el TIEMPO: compra o vende partes pequeñas cada cierto rato, para no mover el precio si es una orden grande."
+    ],
+    "dato": "Como comprar despensa poco a poco durante el mes en vez de gastar toda la quincena el primer día — reduces el riesgo de comprar todo justo en el peor momento.",
+    "ejemplo": "Quieres comprar un monto grande sin mover el precio de golpe. Con Scale, repartes esa compra en 10 órdenes límite a distintos precios dentro de un rango; con TWAP, repartes la misma compra en pequeñas partes a lo largo de 4 horas. Ambas evitan el impacto de meter todo en un solo instante.",
+    "error": "Usar una sola orden de mercado grande cuando el monto es considerable frente a la liquidez disponible — eso puede mover el precio en tu contra mientras se ejecuta, algo que Scale y TWAP están diseñados justamente para evitar.",
+    "contexto": "Con montos chicos casi no se nota la diferencia. Estas órdenes ayudan sobre todo cuando tu compra es grande para ese mercado.",
+    "haz": "Divide una compra ficticia de $1,000 en cuatro partes y decide a qué precio va cada una."
+  },
+  "tm_u10l4": {
+    "titulo": "Precio de entrada y ganancia real",
+    "texto": [
+      "Si compras en varias partes, tu precio de entrada es el promedio de lo que pagaste. Compraste 1 en $3,000 y otra en $3,100: tu promedio es $3,050.",
+      "Tu ganancia o pérdida se llama PnL. Es lo que ganaste por el precio, menos las comisiones. Solo es definitiva cuando cierras."
+    ],
+    "dato": "Una app puede mostrarte '+50%' cuando el precio subió 5%. Está contando solo lo que tú pusiste, no lo prestado. Con una baja pasa igual, pero en contra.",
+    "ejemplo": "Pones $300 y la plataforma te presta para mover $3,000. El precio sube 5%: ganas $150, que es 50% de tus $300. Si baja 5%, pierdes esos mismos $150.",
+    "error": "Comparar ese '+50%' con el 8% anual de un fondo. Uno arriesgó perder todo en una tarde y el otro no.",
+    "contexto": "A ese porcentaje sobre lo que pusiste le dicen ROE.",
+    "haz": "Calcula el promedio de dos compras: $80 y $100. Te debe dar $90."
+  },
+  "tm_u11l1": {
+    "titulo": "Margen y apalancamiento",
+    "texto": [
+      "Apalancarte es operar con dinero prestado. Tú pones una parte, que se llama margen, y la plataforma completa el resto. Con 10x, $100 tuyos mueven $1,000.",
+      "Las ganancias y las pérdidas se calculan sobre los $1,000, no sobre tus $100. Por eso todo pasa 10 veces más rápido."
+    ],
+    "dato": "Con apalancamiento 10x, un movimiento de apenas 10% en tu contra puede acercarte mucho a perder el 100% de lo que pusiste de margen.",
+    "ejemplo": "Con $500 de margen y 10x de apalancamiento, controlas una posición de $5,000. Si el activo sube 10%, ganas $500 (duplicaste tu margen). Si baja 10%, pierdes esos mismos $500 — el mismo movimiento porcentual, pero amplificado 10 veces sobre tu capital real puesto.",
+    "error": "Elegir el apalancamiento máximo disponible 'porque se puede' sin calcular qué movimiento de precio te dejaría sin margen — el apalancamiento no es una opción que siempre convenga maximizar, es una herramienta que amplifica en ambas direcciones.",
+    "contexto": "El apalancamiento no es exclusivo de cripto — existe en bienes raíces (una hipoteca es apalancamiento) y en otros instrumentos tradicionales — lo que cambia en perpetuos es qué tan fácil y rápido es ajustarlo, y qué tan rápido se mueve el precio del activo subyacente.",
+    "haz": "Divide 100 entre 5, 10 y 20. Son los porcentajes de baja que borran tu dinero."
+  },
+  "tm_u11l2": {
+    "titulo": "Funding Rate",
+    "texto": [
+      "El funding es un pago periódico entre quienes tienen posiciones abiertas. Mantiene el precio del perpetuo pegado al precio real del activo.",
+      "Si el funding es positivo, los 'long' le pagan a los 'short'. Si es negativo, al revés. Solo pagas o recibes si tu posición está abierta cuando se aplica."
+    ],
+    "dato": "El funding no es la comisión de la plataforma: es otro costo aparte, que pagas o recibes de otros traders.",
+    "ejemplo": "Mantienes una posición 'long' abierta durante varios días con funding positivo constante. Cada vez que se aplica el pago, una pequeña parte de tu posición se va en funding a los 'short' — no es una comisión de la plataforma, es el costo de mantener esa posición abierta cuando el mercado está inclinado hacia un lado.",
+    "error": "Ignorar el funding rate en una posición que planeas mantener abierta mucho tiempo — en operaciones cortas apenas se nota, pero mantenida por semanas puede acumularse a un costo (o ganancia) considerable, sin que hayas movido el precio de entrada.",
+    "contexto": "El funding existe precisamente para mantener el precio del perpetuo pegado al precio real del activo — sin él, el contrato podría alejarse del precio spot sin ningún mecanismo que lo corrija.",
+    "haz": "Multiplica $1 por 3 y por 30. Así se acumula un pago que parece nada."
+  },
+  "tm_u11l3": {
+    "titulo": "Liquidación: lo que todo principiante ignora hasta que le pasa",
+    "texto": [
+      "Si el precio va muy en tu contra, tu margen ya no alcanza y la plataforma cierra tu operación sola. Eso es la liquidación: pierdes casi todo lo que pusiste.",
+      "Con margen 'aislado' solo arriesgas lo que pusiste en esa operación. Con margen 'cruzado', la plataforma puede tomar también el resto de tu cuenta."
+    ],
+    "dato": "Entre más apalancamiento uses, más cerca de tu precio de entrada está tu precio de liquidación — con poco apalancamiento, tienes mucho más margen de maniobra.",
+    "ejemplo": "Dos personas abren la misma posición 'long': una con 3x de apalancamiento, otra con 25x. Un mismo movimiento del precio en contra (digamos, −8%) puede no acercar a la primera a liquidación, mientras que a la segunda la liquida por completo — mismo activo, mismo movimiento, resultado totalmente distinto según el apalancamiento elegido.",
+    "error": "Operar en margen cruzado sin entender que una liquidación fuerte en una posición puede jalar del resto de tu saldo. Si quieres que el daño quede limitado a una sola posición, usa margen aislado.",
+    "contexto": "El margen de mantenimiento, el mínimo que dispara la liquidación, cambia según la plataforma y el mercado. Revisa cuál modo de margen trae activado la tuya y el precio de liquidación antes de confirmar.",
+    "haz": "Explícale a alguien por qué con 25x una baja de 4% te saca."
+  },
+  "tm_u11l4": {
+    "titulo": "Simulador de liquidación",
+    "texto": [
+      "Regla aproximada: con apalancamiento 5x, una caída de alrededor de 20% (1 ÷ 5) en tu contra te deja sin margen. El número exacto cambia un poco según el mercado.",
+      "Muchas plataformas muestran el precio estimado de liquidación antes de confirmar la orden. Revisarlo es parte de decidir cuánto meter, no un dato de curiosidad."
+    ],
+    "dato": "Con $100 de margen y apalancamiento 5x en un mercado cualquiera, una caída de aproximadamente 20% en tu contra te acerca a la liquidación — siempre revisa el precio exacto que te muestra la plataforma antes de confirmar.",
+    "ejemplo": "Antes de confirmar una posición con 5x de apalancamiento, la plataforma te muestra un precio de liquidación estimado. Si ese precio está muy cerca de tu precio de entrada (por ejemplo, a solo 18-20% de distancia), sabes de antemano exactamente qué tan poco margen de error tienes — no hace falta calcularlo tú mismo, pero sí entender qué significa.",
+    "error": "Confiar en la regla aproximada (1 ÷ apalancamiento) como si fuera el número exacto en todos los casos — es útil para tener una idea rápida, pero el margen de mantenimiento varía por mercado, así que el precio real que muestra la plataforma antes de confirmar es el dato que de verdad importa.",
+    "contexto": "Ningún simulador o regla aproximada sustituye revisar el precio de liquidación específico que la plataforma calcula para tu orden exacta, con el mercado, tamaño y apalancamiento que elegiste — ese es el número que se aplica de verdad.",
+    "haz": "Escribe el préstamo más alto que aceptarías. Si dudas, la respuesta es cero."
+  },
+  "tm_u12l1": {
+    "titulo": "Grid Bots",
+    "texto": [
+      "Un grid bot es un programa que compra cuando el precio baja un poco y vende cuando sube un poco, dentro de un rango que tú eliges.",
+      "Funciona mientras el precio va y viene dentro del rango. Si se sale hacia arriba, ya vendió todo y deja de ganar. Si se sale hacia abajo, te quedas con lo que compró, ya más barato."
+    ],
+    "dato": "Un bot no es ganancia garantizada. Con apalancamiento, un precio que se sale del rango puede llevarte a liquidación.",
+    "ejemplo": "Configuras un grid bot entre $2,800 y $3,200 para un activo que hoy está en $3,000. Mientras el precio oscile dentro de ese rango, el bot compra bajo y vende alto una y otra vez. Si una noticia hace que el precio se dispare a $3,800, el bot ya vendió todo su inventario en $3,200 y se queda sin poder capturar la subida adicional.",
+    "error": "Configurar un grid bot con apalancamiento sin considerar qué tan probable es que el precio se salga del rango que elegiste — un grid sin apalancamiento tiene un riesgo distinto (dejar de ganar) al de un grid apalancado (riesgo de liquidación).",
+    "contexto": "Un grid bot funciona mejor en mercados que se mueven de lado (rango lateral) que en mercados con una tendencia fuerte y sostenida en una sola dirección — elegir bien el rango y el activo es tan importante como configurar el bot en sí.",
+    "haz": "Elige un rango para Bitcoin y revisa en una semana si el precio se salió."
+  },
+  "tm_u12l2": {
+    "titulo": "Vaults",
+    "texto": [
+      "Un 'vault' es una alcancía compartida: metes tu cripto a una estrategia que maneja otra persona o un programa.",
+      "No es 'sin riesgo' solo porque no la manejas tú: si la estrategia pierde, tu parte baja igual. Quien la maneja puede usar apalancamiento, con riesgo de perder el fondo completo."
+    ],
+    "dato": "Antes de meter dinero, revisa cuánto tarda el retiro. Muchos vaults tienen plazo de espera, y algunos lo reinician con cada depósito.",
+    "ejemplo": "Metes $1,000 a un vault con espera de 1 día para retirar. Dos semanas después agregas $200. Si ese vault reinicia el plazo con cada depósito, esperas otro día por los $1,200 completos.",
+    "error": "Meter dinero a un vault pensando que 'no lo manejo yo, entonces no hay riesgo real' — el líder del vault puede usar apalancamiento, y si su estrategia pierde o se liquida, el valor de tu parte baja exactamente igual que si hubieras operado tú mismo.",
+    "contexto": "Tres preguntas antes de entrar: quién lo maneja, cuánto ha llegado a perder y cuánto cobra. Que haya ganado antes no asegura que gane después.",
+    "haz": "Haz tres preguntas a cualquier vault: quién lo maneja, cuánto ha perdido y cuánto tarda el retiro."
+  },
+  "tm_u12l3": {
+    "titulo": "Staking",
+    "texto": [
+      "'Staking' es apartar tu cripto para ayudar a que una red funcione, a cambio de una recompensa. La tasa cambia y nadie te la garantiza.",
+      "No es lo mismo que un plazo fijo del banco: la recompensa se paga en esa misma cripto, que puede bajar de precio. Y sacar tu dinero puede tardar días o semanas, según la red."
+    ],
+    "dato": "A diferencia de un banco (que en México tiene el respaldo del IPAB), staking no tiene ese tipo de seguro de depósito si algo sale mal con el protocolo.",
+    "ejemplo": "Delegas tokens a un validador y empiezas a recibir recompensas de staking cada cierto tiempo. Si el precio del token cae 30% mientras tu recompensa acumulada sube 5% en cantidad de tokens, tu valor total en dinero puede terminar por debajo de donde empezaste — la recompensa no protege contra la caída del precio del token.",
+    "error": "Comparar staking con un plazo fijo bancario tradicional solo porque ambos 'generan un rendimiento con el tiempo' — un plazo fijo no tiene riesgo de que el activo mismo pierda valor; el token que recibes de recompensa en staking sí puede subir o bajar de precio.",
+    "contexto": "Antes de hacer staking, pregunta cuánto tarda la salida en esa red. No uses dinero que podrías necesitar pronto.",
+    "haz": "Busca cuántos días tarda en salir el staking de una red."
+  },
+  "tm_u12l4": {
+    "titulo": "Copy Trading",
+    "texto": [
+      "Copiar operaciones es que tu cuenta haga lo mismo que otra persona, en proporción a tu dinero. Si arriesga 10% de lo suyo, tú arriesgas 10% de lo que asignaste.",
+      "Tú pones los límites: cuánto dinero asignas, cuánto préstamo aceptas y en qué pérdida se detiene la copia."
+    ],
+    "dato": "Copiar no te quita el riesgo: puedes perder parte o todo lo que asignaste. Que a alguien le haya ido bien antes no garantiza nada.",
+    "ejemplo": "Asignas $2,000 a copiar a un trader que gestiona una posición mucho más grande. Cuando ese trader abre una posición al 10% de su capital, tu copia abre proporcionalmente al 10% de tus $2,000 — no una copia idéntica en dinero, sino proporcional a lo que tú asignaste.",
+    "error": "Copiar a un trader basándote solo en su desempeño de los últimos meses, sin fijar tus propios límites (apalancamiento máximo, stop automático) — el desempeño pasado no garantiza nada, y sin tus propios límites, el riesgo que asumes es exactamente el mismo que el del trader original.",
+    "contexto": "Tú mantienes el control de tus propios límites de riesgo en todo momento — puedes fijar hasta dónde estás dispuesto a copiar y un stop automático si tu copia pierde cierto porcentaje, sin depender de que el trader original haga lo mismo.",
+    "haz": "Escribe en qué pérdida dejarías de copiar a alguien, antes de empezar."
+  },
+  "tm_u14l1": {
+    "titulo": "Los 4 riesgos que sí existen",
+    "texto": [
+      "De mercado: el precio se mueve en tu contra y pierdes. De protocolo o plataforma: falla el sistema donde están tus fondos.",
+      "De la app: la pantalla se cae y no puedes operar por un rato. De tu propia wallet: si pierdes el acceso, pierdes tus fondos, sin 'recuperar contraseña'."
+    ],
+    "dato": "Cada riesgo se cuida distinto: el de mercado, con montos chicos; el de plataforma, sin poner todo en un lugar; el de tu wallet, con tu frase bien guardada.",
+    "ejemplo": "Ana usa mucho apalancamiento y se liquida: riesgo de mercado. A Beto se le pierde su frase semilla: riesgo de su wallet. A Carla se le cae la app una hora: riesgo de la app. Son problemas distintos y cada uno se previene de otra forma.",
+    "error": "Pensar 'mi wallet es mía, entonces no hay riesgo'. Eso solo evita que una empresa se quede con tu dinero. El precio puede bajar igual y tú puedes perder tu llave.",
+    "contexto": "Hay más riesgos, como cambios en las leyes o monedas que casi nadie compra. Estos 4 son los que conviene entender primero.",
+    "haz": "Di cuál de los cuatro riesgos te preocupa más y qué harías hoy para bajarlo."
+  },
+  "tm_u14l2": {
+    "titulo": "Estafas específicas de cripto",
+    "texto": [
+      "Rug pulls: el proyecto desaparece con el dinero de los inversionistas. Airdrops falsos: te piden conectar tu wallet a un sitio malicioso para 'reclamar' algo gratis. 'Soporte técnico' por DM que pide tu frase semilla o llave privada — ninguna tiene equivalente idéntico en la banca tradicional.",
+      "La regla es absoluta y sin excepciones: nadie legítimo — ni una plataforma, ni un banco, ni ningún soporte real — te va a pedir tu frase semilla o llave privada jamás, ni por chat, ni por correo, ni por teléfono."
+    ],
+    "dato": "Pedir tu frase semilla es, por sí solo, la prueba de que es una estafa — no hace falta ver nada más para saberlo.",
+    "ejemplo": "Recibes un DM de 'soporte técnico' pidiéndote tu frase semilla para 'verificar tu cuenta' o 'resolver un problema'. No importa qué tan urgente suene el mensaje, ni qué logo o nombre use — ningún soporte legítimo necesita jamás esa información para ayudarte.",
+    "error": "Bajar la guardia con un airdrop o promoción porque 'se ve del sitio oficial' — los sitios maliciosos suelen clonar la apariencia exacta del sitio real; verificar la URL letra por letra y nunca conectar tu wallet a un enlace que llegó por DM o correo no solicitado es el hábito que te protege.",
+    "contexto": "Estas estafas (rug pulls, airdrops falsos, soporte falso) no tienen un equivalente idéntico en la banca tradicional porque ahí un banco puede revertir una transacción fraudulenta — en cripto, una transacción confirmada es irreversible, lo que hace la prevención mucho más importante que la reacción después.",
+    "haz": "Manda a tu familia esta regla: nadie serio pide tu frase ni tus códigos."
+  },
+  "tm_u14l4": {
+    "titulo": "Leer los términos y el aviso de riesgos",
+    "texto": [
+      "No es letra chica de adorno. Ahí dice quién guarda tu dinero, qué comisiones hay, qué pasa si la plataforma cierra y a quién puedes reclamarle.",
+      "Las leyes sobre cripto cambian según el país y cambian rápido. Cumplir las de tu país te toca a ti, no a la plataforma."
+    ],
+    "dato": "Leer esto antes de operar es como leer el contrato antes de firmar un crédito, no después de que ya te cobraron algo que no esperabas.",
+    "ejemplo": "Antes de aceptar, Lupita dedica 10 minutos a buscar cuatro palabras: 'comisión', 'retiro', 'riesgo' y 'reclamación'. Encuentra que los retiros pueden tardar varios días, y decide no meter ahí el dinero de la renta.",
+    "error": "Aceptar los términos como un trámite para llegar rápido a operar. Aquí hay dinero real en juego desde el primer depósito.",
+    "contexto": "Que una empresa esté registrada no significa que tenga permiso para dar servicios financieros. Son dos papeles distintos: busca los dos.",
+    "haz": "Abre los términos de una app que ya usas y busca la palabra 'retiro'."
+  },
+  "tm_u15l1": {
+    "titulo": "Comparativa final: tradicional vs. cripto",
+    "texto": [
+      "Las reglas del Bloque 1 siguen igual en cripto: más ganancia posible significa más riesgo, conviene repartir y las comisiones cuentan.",
+      "Cambian dos cosas: el precio se mueve mucho más rápido, y si tú guardas tus llaves, nadie puede recuperarlas por ti."
+    ],
+    "dato": "Las reglas no cambiaron de bloque a bloque — cripto solo las pone a prueba con más volatilidad y menos red de seguridad institucional.",
+    "ejemplo": "La misma regla de diversificación del Bloque 1 (no concentrar todo en un solo activo) aplica dentro de cripto: alguien que reparte su porción cripto entre 2-3 activos distintos, en vez de todo en uno, reduce el mismo tipo de riesgo de concentración que ya viste con acciones individuales.",
+    "error": "Tratar 'cripto' como una categoría completamente aparte con sus propias reglas desde cero — el riesgo/ganancia pegados, la diversificación, cuidar comisiones, y reconocer una promesa demasiado buena para ser real, son exactamente los mismos principios, solo aplicados a un activo más volátil.",
+    "contexto": "La diferencia real entre inversión tradicional y cripto no está en los principios de fondo, sino en dos cosas concretas: cuánto se mueve el precio en menos tiempo (volatilidad), y quién controla las llaves de acceso al activo (custodia).",
+    "haz": "Escribe qué parte de tu dinero va a lo tradicional y qué parte a cripto."
+  },
+  "tm_u15l2": {
+    "titulo": "Checklist antes de tu primera operación real",
+    "texto": [
+      "Antes de operar con dinero de verdad: fondos separados de tu día a día, stop loss puesto desde antes de entrar, entiendes cómo te afecta el apalancamiento que elegiste, verificaste la red del depósito, y leíste los riesgos reales (no solo los aceptaste sin leer).",
+      "Cinco minutos de checklist evitan horas de dolor de cabeza después — igual que el checklist de un piloto antes de despegar."
+    ],
+    "dato": "Si no puedes marcar los 5 puntos con confianza, todavía no es momento de operar con dinero real — no hay urgencia real que valga la pena saltarse esto.",
+    "ejemplo": "Antes de su primera operación, alguien recorre la lista en voz alta: '¿Es dinero que puedo perder? Sí. ¿Ya definí mi Stop Loss? Sí. ¿Entiendo mi apalancamiento? Sí. ¿Revisé el token y la red? Sí. ¿Leí los riesgos? Sí.' Cinco preguntas, cinco minutos.",
+    "error": "Saltarse el checklist 'porque ya lo hice antes' o 'porque esta vez es solo un monto chico' — el valor del checklist está justamente en hacerlo cada vez, no en la cantidad de dinero en juego en esa operación específica.",
+    "contexto": "Este checklist no es exclusivo de cripto — el mismo hábito de revisar antes de comprometer dinero real aplica a cualquier instrumento del Bloque 1, solo que aquí las consecuencias de saltárselo llegan más rápido por la volatilidad.",
+    "haz": "Copia la lista de cinco puntos en tus notas. Úsala cada vez."
+  },
+  "tm_u15l3": {
+    "titulo": "Errores de principiante",
+    "texto": [
+      "FOMO (entrar porque 'todo mundo ya se hizo rico'), apalancamiento excesivo sin entender el riesgo real, ignorar el funding rate en posiciones que mantienes abiertas mucho tiempo, mandar fondos a la red equivocada, y aceptar términos sin leerlos.",
+      "Ninguno de estos errores es exclusivo de cripto — son los mismos sesgos y descuidos del Bloque 1, solo que aquí las consecuencias llegan más rápido por la volatilidad y por ser irreversibles (sin contracargo, sin banco al que reclamar)."
+    ],
+    "dato": "Comprar algo porque 'todo mundo en el grupo ya se hizo rico' es el ejemplo #1 de FOMO, versión cripto — y de los más caros de aprender.",
+    "ejemplo": "Alguien entra con 20x de apalancamiento en su primera semana 'porque puede', sin haber calculado antes qué movimiento de precio lo liquida. Un movimiento de apenas 5% en su contra lo saca por completo — el mismo error que evitar un checklist de 5 minutos habría prevenido.",
+    "error": "Pensar que estos errores 'ya no me van a pasar a mí porque ya los conozco' — reconocer un sesgo en teoría es distinto a resistirlo en el momento real, con dinero real y adrenalina real. La disciplina de definir reglas ANTES de operar sigue siendo necesaria, conocer el error no lo reemplaza.",
+    "contexto": "Ninguno de estos errores es exclusivo de cripto — son los mismos sesgos y descuidos del Bloque 1 (FOMO, apalancamiento excesivo, ignorar costos recurrentes, no leer antes de aceptar) — lo que cambia es la velocidad con la que llegan las consecuencias, y que aquí no hay contracargo ni banco al que reclamar.",
+    "haz": "Elige el error que más fácil cometerías tú. Escribe qué harás cuando aparezca."
+  },
+  "tm_u15l4": {
+    "titulo": "Repaso final + certificado",
+    "texto": [
+      "De 'nunca toqué cripto' a entender cómo funciona la custodia, las comisiones, el margen y los riesgos reales — con un plan para operar con cabeza, no por impulso.",
+      "Cierre de los Bloques 1 y 2 completos: mismas reglas de siempre (riesgo y ganancia pegados, diversificar, cuidar comisiones, reconocer una promesa demasiado buena para ser real), aplicadas ahora también dentro de cripto."
+    ],
+    "dato": "Terminar el curso no te hace experto: te da un plan y te enseña a reconocer cuándo decir que no.",
+    "ejemplo": "Alguien que empezó sin saber qué era un perpetuo ahora puede explicar por qué se liquida una posición, quién guarda su dinero y por qué no debe compartir su frase. Lo mismo que ya sabía hacer con CETES y fondos al cerrar el Bloque 1.",
+    "error": "Terminar el curso y saltar directo a operar montos grandes 'porque ya entendí la teoría' — entender los conceptos es el primer paso, pero la disciplina real (checklist, stop loss, tamaño de posición prudente) se construye con la práctica, empezando chico.",
+    "contexto": "Este es el cierre de ambos bloques, no solo del Bloque 2 — las mismas reglas de fondo (riesgo y ganancia pegados, diversificar, cuidar comisiones, reconocer una promesa demasiado buena) aplicaron igual en inversión tradicional y en cripto a lo largo de todo el curso.",
+    "haz": "Escribe tu plan en tres líneas: cuánto ahorro, dónde lo pongo y cuándo lo reviso."
+  }
 };
 
 const PREGUNTAS_TM_B2_U8_U15 = {
-  // ══ Unidad 8 ══
-  tm_u8l1:[
-    {tipo:"mcq",q:"¿Cuáles son las dos formas de 'Conectar' en el primer paso de Dasus?",
-     opciones:["Solo con wallet cripto","Wallet cripto, o correo/Google","Solo con número de teléfono","Se requiere ir a una oficina física"],
-     correcta:1,expl:"Puedes conectar con una wallet cripto o con credenciales de correo/Google — no es obligatorio ya tener una wallet para empezar."},
-    {tipo:"tf",q:"Enable Trading requiere que pagues gas de tu bolsillo cada vez que operas.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Enable Trading son firmas, no transacciones que pagues — y una vez configurado, operar es gasless."},
-    {tipo:"case",q:"Terminaste de colocar tu primera orden y notas que no apareció ninguna ventana emergente de tu wallet pidiendo confirmar. ¿Qué pasó?",
-     ctx:"Ya habías completado Enable Trading antes.",
-     opciones:["Es un error de la plataforma","Tu llave de sesión firmó la orden automáticamente, como se diseñó","Tu wallet se desconectó sin avisarte","La orden no se envió"],
-     correcta:1,expl:"Así funciona por diseño: la llave de sesión firma por ti dentro de los límites que ya autorizaste, sin necesitar confirmación manual en cada orden."},
+  "tm_u8l3": [
+    {
+      "tipo": "mcq",
+      "q": "Vas a mandar USDC de un exchange a tu wallet. ¿Qué dos datos tienes que revisar?",
+      "opciones": [
+        "Tu correo y tu contraseña",
+        "La dirección y la red",
+        "El precio de hoy y el de ayer",
+        "La hora y el día del envío"
+      ],
+      "correcta": 1,
+      "expl": "La dirección dice a dónde va y la red dice por qué camino. Si uno está mal, el dinero puede perderse."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Es la primera vez que envías a esa wallet.",
+      "q": "Quieres mover $5,000 en cripto. ¿Cómo lo haces?",
+      "opciones": [
+        "Mando los $5,000 de una vez para pagar una sola comisión",
+        "Mando una cantidad chica, veo que llegue y luego mando el resto",
+        "Le paso mi frase semilla al exchange para que lo haga",
+        "Elijo la red más barata aunque mi wallet no la acepte"
+      ],
+      "correcta": 1,
+      "expl": "La prueba chica cuesta una comisión más, pero descubre el error antes de que sea caro."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Tienes USDC en una red, pero nada de la moneda propia de esa red.",
+      "q": "Quieres enviar tu USDC y la wallet no te deja. ¿Qué falta?",
+      "opciones": [
+        "Dinero para pagar el gas",
+        "Una wallet más cara",
+        "Esperar a que suba el precio",
+        "Compartir tu frase semilla"
+      ],
+      "correcta": 0,
+      "expl": "El gas se paga con la moneda de la red. Conviene dejar siempre un poco."
+    }
   ],
-  tm_u8l2:[
-    {tipo:"mcq",q:"¿Para quién está pensado Lite Mode principalmente?",
-     opciones:["Solo para fondos institucionales","Gente nueva en perpetuos, quien opera desde el celular, o quien prefiere simplicidad","Solo para quien ya tiene Web Terminal","Nadie lo usa en la práctica"],
-     correcta:1,expl:"Lite Mode reduce la complejidad a lo esencial: gráfica, comprar/vender, posiciones."},
-    {tipo:"tf",q:"Cambiar de Lite Mode a Web Terminal requiere mover tus fondos a otra cuenta.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Son dos vistas de la misma cuenta no-custodia — cambias sin mover ni reconfigurar nada."},
-    {tipo:"case",q:"Empezaste en Lite Mode pero ahora quieres usar órdenes Scale y ver el libro de órdenes completo. ¿Qué haces?",
-     ctx:"Ya tienes fondos y posiciones abiertas en tu cuenta.",
-     opciones:["Tienes que abrir una cuenta nueva","Cambias a Web Terminal (Pro), tus fondos y posiciones siguen ahí","Es imposible, Lite Mode es definitivo","Tienes que cerrar todas tus posiciones primero"],
-     correcta:1,expl:"Puedes subir a Pro cuando quieras sin transferir fondos ni reconfigurar — ambas vistas comparten la misma cuenta."},
+  "tm_u8l4": [
+    {
+      "tipo": "mcq",
+      "q": "Una plataforma solo acepta USDC por la red Arbitrum y tú lo mandas por otra red. ¿Qué puede pasar?",
+      "opciones": [
+        "Se convierte solo",
+        "Puedes perder ese dinero",
+        "Llega un día después",
+        "Llega con descuento"
+      ],
+      "correcta": 1,
+      "expl": "Si quien recibe no acepta esa red, los fondos pueden no ser recuperables."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Es tu primer depósito y sí te importa ese dinero.",
+      "q": "¿Qué revisas dos veces antes de confirmar?",
+      "opciones": [
+        "Solo el monto",
+        "El token, la red y la dirección",
+        "Solo la hora del día",
+        "Nada, la plataforma lo revisa por ti"
+      ],
+      "correcta": 1,
+      "expl": "Son los datos donde un error no tiene reversa."
+    },
+    {
+      "tipo": "tf",
+      "q": "Si te equivocas de red, el banco puede cancelar el envío.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "expl": "Falso. En cripto, un envío confirmado no se cancela."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Vas a mandar $4,000. La dirección que copiaste empieza con 0x9A y la que pegaste empieza con 0x3F.",
+      "q": "¿Qué haces?",
+      "opciones": [
+        "La mando, casi es igual",
+        "Cancelo: algo cambió la dirección",
+        "Mando la mitad",
+        "Cambio de red"
+      ],
+      "correcta": 1,
+      "expl": "Hay programas que cambian la dirección al pegar. Compara siempre el inicio y el final."
+    }
   ],
-  tm_u8l3:[
-    {tipo:"mcq",q:"¿Qué puedes depositar en Dasus?",
-     opciones:["Cualquier criptomoneda, en cualquier red","Solo USDC, y solo en la red Arbitrum","Solo dólares por transferencia bancaria","Solo Bitcoin"],
-     correcta:1,expl:"El flujo de depósito solo acepta USDC específicamente en la red Arbitrum."},
-    {tipo:"case",q:"Tienes ETH en Arbitrum pero no USDC. ¿Cómo consigues USDC para depositar?",
-     ctx:"No quieres comprar USDC en otra plataforma aparte.",
-     opciones:["Depositas el ETH directo, se convierte solo","Haces un swap de ETH a USDC en un exchange descentralizado de Arbitrum, y luego depositas ese USDC","Es imposible sin salir de Dasus","Mandas el ETH a cualquier dirección de Dasus"],
-     correcta:1,expl:"El swap es el paso previo para conseguir USDC — no es parte del depósito en sí, pero es como consigues el activo correcto antes de depositar."},
-    {tipo:"tf",q:"Una vez que depositaste y tu cuenta está fondeada, operar dentro de Dasus sigue costando gas en cada operación.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Solo necesitas ETH para gas al depositar/retirar — operar (comprar, vender, colocar órdenes) es gasless."},
+  "tm_u8l5": [
+    {
+      "tipo": "case",
+      "ctx": "Tu posición marca −$80 y todavía no la cierras.",
+      "q": "¿Qué significa?",
+      "opciones": [
+        "Ya me cobraron $80",
+        "Es un error de la app",
+        "Mañana marcará +$80",
+        "Si cierro ahora, pierdo $80"
+      ],
+      "correcta": 3,
+      "expl": "Ese número cambia con el precio. Se vuelve definitivo al cerrar."
+    },
+    {
+      "tipo": "slider",
+      "q": "Compraste 2 ETH con precio de entrada promedio $3,050. Cierras 1 ETH cuando el precio marca $3,200. ¿Cuánto ganas en esa parte (antes de comisiones)?",
+      "min": 0,
+      "max": 400,
+      "step": 10,
+      "unidad": "$",
+      "correcta": 150,
+      "tolerancia": 10,
+      "expl": "($3,200 − $3,050) × 1 ETH = $150, antes de comisiones."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Ves −6%. Tu plan decía salir en −5%.",
+      "q": "¿Qué haces?",
+      "opciones": [
+        "Salgo, como decía mi plan",
+        "Espero, solo es un número",
+        "Pongo más dinero",
+        "Cierro la app para no verlo"
+      ],
+      "correcta": 0,
+      "expl": "Un número en rojo no es para entrar en pánico, pero tu límite sí se respeta."
+    }
   ],
-  tm_u8l4:[
-    {tipo:"mcq",q:"¿Qué pasa si mandas USDC desde una red distinta a Arbitrum al depósito de Dasus?",
-     opciones:["Se convierte automáticamente","Puede resultar en pérdida de fondos, sin garantía de recuperación","Llega con un día de retraso","No pasa nada, es lo mismo"],
-     correcta:1,expl:"La documentación es explícita: enviar el token o la red equivocada 'no es compatible con el flujo de depósito y puede resultar en pérdida de fondos'."},
-    {tipo:"case",q:"Vas a depositar por primera vez. ¿Qué revisas dos veces antes de confirmar la transacción?",
-     ctx:"Es tu primer depósito real, con dinero que sí te importa.",
-     opciones:["Solo el monto","Que el token sea USDC y la red sea Arbitrum, además del monto","Solo la hora del día","Nada, la plataforma lo revisa por ti"],
-     correcta:1,expl:"Token y red correctos son justo los dos puntos donde un error no tiene reversa — verificarlos es el hábito que evita perder el dinero."},
-    {tipo:"tf",q:"Dasus acepta depósitos en varias redes distintas, similar a otras plataformas de cripto.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. A diferencia de otras plataformas, Dasus solo acepta USDC específicamente en Arbitrum — ninguna otra red."},
+  "tm_u9l1": [
+    {
+      "tipo": "case",
+      "ctx": "Compraste $1,000 de Bitcoin en spot y bajó 40%.",
+      "q": "¿Qué tienes?",
+      "opciones": [
+        "Una deuda de $400",
+        "Nada, me liquidaron",
+        "$600 en Bitcoin, y sigue siendo mío",
+        "$1,000, porque no he vendido"
+      ],
+      "correcta": 2,
+      "expl": "En spot nadie te cierra ni te cobra la diferencia. Pero hoy vale $600."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Quieres guardar cripto cinco años sin estar pendiente.",
+      "q": "¿Qué usas?",
+      "opciones": [
+        "Un perpetuo con 10x",
+        "Un short",
+        "Un perpetuo sin Stop Loss",
+        "Spot"
+      ],
+      "correcta": 3,
+      "expl": "Los perpetuos cobran por mantenerlos abiertos y pueden cerrarse solos. Spot no."
+    },
+    {
+      "tipo": "mcq",
+      "q": "¿Cuál de estas opciones usa apalancamiento por default?",
+      "opciones": [
+        "Comprar en spot",
+        "Un contrato perpetuo",
+        "Ambas usan apalancamiento por igual",
+        "Ninguna usa apalancamiento nunca"
+      ],
+      "correcta": 1,
+      "expl": "Spot no usa apalancamiento por default; los perpetuos sí lo permiten, aunque tú decides cuánto usar."
+    }
   ],
-  tm_u8l5:[
-    {tipo:"mcq",q:"Tu posición muestra PnL en rojo. ¿Qué significa exactamente?",
-     opciones:["Ya perdiste ese dinero de forma definitiva","Es tu ganancia/pérdida marcada al precio actual, mientras la posición sigue abierta","Es un error de la plataforma","Tu cuenta fue congelada"],
-     correcta:1,expl:"El PnL no realizado cambia todo el tiempo con el precio — solo se vuelve definitivo (realizado) cuando cierras la posición."},
-    {tipo:"slider",q:"Compraste 2 ETH con precio de entrada promedio $3,050. Cierras 1 ETH cuando el precio marca $3,200. ¿Cuánto ganas en esa parte (antes de comisiones)?",
-     min:0,max:400,step:10,unidad:"$",correcta:150,tolerancia:10,
-     expl:"($3,200 − $3,050) × 1 ETH = $150. Este es justo el ejemplo real de la documentación de Dasus."},
-    {tipo:"tf",q:"Ver tu posición en rojo significa que definitivamente perdiste ese dinero.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso — mientras no cierres, es solo una marca temporal al precio actual, igual que con acciones o bienes raíces en el Bloque 1."},
+  "tm_u9l2": [
+    {
+      "tipo": "case",
+      "ctx": "Abres un perpetuo de Bitcoin con $100.",
+      "q": "¿Qué puedes hacer con ese Bitcoin?",
+      "opciones": [
+        "Nada: no lo tengo, solo sigo su precio",
+        "Mandarlo a mi wallet",
+        "Pagar con él",
+        "Guardarlo 10 años sin costo"
+      ],
+      "correcta": 0,
+      "expl": "Es un contrato. Si quieres la moneda, la compras en spot."
+    },
+    {
+      "tipo": "case",
+      "q": "Crees que el precio de un activo va a subir mucho esta semana, pero no quieres comprarlo de verdad ni guardarlo. ¿Qué instrumento se ajusta a eso?",
+      "ctx": "Buscas exposición al movimiento del precio, nada más.",
+      "opciones": [
+        "Comprarlo en spot y guardarlo años",
+        "Un perpetuo 'long'",
+        "Un vault",
+        "Staking"
+      ],
+      "correcta": 1,
+      "expl": "Un perpetuo largo (long) te da exposición al movimiento del precio sin necesidad de poseer ni custodiar el activo."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Un amigo dice: 'El precio bajó y luego regresó, así que en mi perpetuo no perdí'.",
+      "q": "¿Qué pudo haber pasado?",
+      "opciones": [
+        "Nada, siempre se recupera",
+        "Que lo cerraran antes de que regresara",
+        "Que le pagaran un dividendo",
+        "Que se convirtiera en spot"
+      ],
+      "correcta": 1,
+      "expl": "Con dinero prestado, una baja rápida te saca. Aunque el precio regrese, tú ya no estás."
+    }
   ],
-  tm_u8l6:[
-    {tipo:"mcq",q:"¿Qué NUNCA bloquea Guardian Mode?",
-     opciones:["Abrir una posición nueva muy apalancada","Cerrar una posición, cancelar una orden, o retirar fondos","Aumentar tu exposición","Superar tu límite de pérdida diaria"],
-     correcta:1,expl:"Guardian solo evalúa acciones que AUMENTAN tu riesgo — cerrar, cancelar o retirar siempre están disponibles."},
-    {tipo:"case",q:"Tienes 3 estrategias distintas y quieres que un mal resultado en una no afecte a las otras. ¿Qué usarías?",
-     ctx:"Todas viven bajo la misma cuenta principal.",
-     opciones:["Guardian Mode","Sub-Accounts, una por estrategia","Copy Trading","No hay forma de lograrlo"],
-     correcta:1,expl:"Las posiciones y liquidaciones de una sub-cuenta nunca tocan a la principal ni a las otras sub-cuentas."},
-    {tipo:"tf",q:"Usar varias Sub-Accounts te hace perder los beneficios de las tarifas VIP por volumen.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Hyperliquid suma el volumen de la cuenta principal + todas las sub-cuentas para las tarifas VIP — dividir capital no te cuesta nivel."},
+  "tm_u9l3": [
+    {
+      "tipo": "case",
+      "ctx": "Abres un short en $100 y el precio sube a $110.",
+      "q": "¿Cómo vas?",
+      "opciones": [
+        "Ganando $10",
+        "Igual",
+        "Perdiendo",
+        "Ganando, porque el precio se movió"
+      ],
+      "correcta": 2,
+      "expl": "El short gana cuando baja. Aquí subió."
+    },
+    {
+      "tipo": "slider",
+      "q": "Abres un long de $1,000 sin préstamo y el precio sube 7%. ¿Cuánto ganas, antes de comisiones?",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unidad": "$",
+      "correcta": 70,
+      "tolerancia": 0,
+      "expl": "7% de $1,000 = $70."
+    },
+    {
+      "tipo": "case",
+      "q": "Te pones 'long' y el precio baja. ¿Qué pasó con tu posición?",
+      "ctx": "No usaste apalancamiento.",
+      "opciones": [
+        "Ganaste, porque bajó",
+        "Perdiste, porque apostaste a que subiera",
+        "No pasa nada, es neutral",
+        "Se convierte en short automático"
+      ],
+      "correcta": 1,
+      "expl": "Long gana cuando el precio sube y pierde cuando baja — lo opuesto exacto de short."
+    }
   ],
-  tm_u8l7:[
-    {tipo:"mcq",q:"Para tu primera orden real de práctica, ¿qué tipo de orden conviene más?",
-     opciones:["Mercado, para que se ejecute ya","Límite, para revisar todo antes de que se ejecute","TWAP, aunque sea un monto chico","No importa el tipo"],
-     correcta:1,expl:"Una orden límite chica te da tiempo de revisar todo con calma antes de que se active — ideal para una primera vez real."},
-    {tipo:"tf",q:"Tu llave de sesión puede retirar tus fondos si alguien más tuviera acceso a tu computadora.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. La llave de sesión NUNCA puede retirar fondos ni transferir a otra cuenta, sin importar quién la tenga — ese límite lo impone el protocolo."},
-    {tipo:"case",q:"Depositaste el monto de prueba pero pusiste una red distinta a Arbitrum por error, antes de revisar dos veces. ¿Qué tan grave es?",
-     ctx:"Ya diste clic en confirmar.",
-     opciones:["No pasa nada, se ajusta solo","Es el error más caro de cripto: puede no tener reversa","Dasus te lo regresa en 24 horas","Solo pasa si el monto es grande"],
-     correcta:1,expl:"Por eso se revisa la red DOS veces antes de confirmar cualquier depósito real — no hay 'deshacer' en la blockchain."},
+  "tm_u9l4": [
+    {
+      "tipo": "mcq",
+      "q": "¿Qué diferencia hay entre una orden 'taker' y una 'maker'?",
+      "opciones": [
+        "Taker se ejecuta al instante; maker queda esperando",
+        "Taker es para vender; maker es para comprar",
+        "Taker es gratis; maker siempre cobra el doble",
+        "No hay ninguna diferencia"
+      ],
+      "correcta": 0,
+      "expl": "La maker espera en la lista de órdenes y por eso suele pagar menos."
+    },
+    {
+      "tipo": "slider",
+      "q": "Una plataforma cobra 0.05% por operación. ¿Cuánto pagas en una operación de $10,000?",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unidad": "$",
+      "correcta": 5,
+      "tolerancia": 1,
+      "expl": "$10,000 × 0.05% = $5. Suena a poco por operación — hasta que se repite 200 veces al mes."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Pagaste $5 de comisión al entrar y $5 al salir.",
+      "q": "Tu operación ganó $8 por el precio. ¿Cómo te fue en realidad?",
+      "opciones": [
+        "Gané $8",
+        "Perdí $2",
+        "Gané $3",
+        "Salí igual"
+      ],
+      "correcta": 1,
+      "expl": "$8 − $10 = −$2. La ganancia real se cuenta después de comisiones."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Repaso de la unidad. Quieres aprovechar que crees que algo va a subir, y es tu primera vez.",
+      "q": "¿Cómo empiezas?",
+      "opciones": [
+        "Perpetuo long con 20x",
+        "Spot con poco, contando la comisión de entrada y salida",
+        "Short, para variar",
+        "50 operaciones al día"
+      ],
+      "correcta": 1,
+      "expl": "En spot no te liquidan y las comisiones son pocas. Ya habrá tiempo para lo demás."
+    }
   ],
-
-  // ══ Unidad 9 ══
-  tm_u9l1:[
-    {tipo:"mcq",q:"Comprar 0.01 BTC en 'spot' es equivalente a...",
-     opciones:["Apostar al precio sin tenerlo de verdad","Tener 0.01 BTC de verdad, como comprar una acción","Un préstamo de BTC","Un contrato que vence en 30 días"],
-     correcta:1,expl:"Spot significa que el activo es tuyo de verdad, igual que comprar una acción en el Bloque 1."},
-    {tipo:"tf",q:"Una posición spot 'vence' después de cierto tiempo, como un perpetuo.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Spot no tiene vencimiento — lo tienes hasta que tú decidas venderlo."},
-    {tipo:"mcq",q:"¿Cuál de estas opciones usa apalancamiento por default?",
-     opciones:["Comprar en spot","Un contrato perpetuo","Ambas usan apalancamiento por igual","Ninguna usa apalancamiento nunca"],
-     correcta:1,expl:"Spot no usa apalancamiento por default; los perpetuos sí lo permiten, aunque tú decides cuánto usar."},
+  "tm_u10l1": [
+    {
+      "tipo": "mcq",
+      "q": "Quieres comprar solo si el precio baja a un nivel específico, sin estar pendiente de la pantalla. ¿Qué orden usas?",
+      "opciones": [
+        "Mercado",
+        "Límite",
+        "Cualquiera da igual",
+        "Ninguna funciona así"
+      ],
+      "correcta": 1,
+      "expl": "Una orden límite se queda esperando y solo se ejecuta a tu precio o mejor."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Pones una orden de mercado grande en una moneda que casi nadie compra.",
+      "q": "¿Qué puede pasar?",
+      "opciones": [
+        "Que me den el mejor precio garantizado",
+        "Que no se haga nunca",
+        "Que pague más caro de lo que vi en pantalla",
+        "Que la comisión sea cero"
+      ],
+      "correcta": 2,
+      "expl": "Al comprar mucho, te acabas las ofertas baratas y sigues con las caras. A eso le dicen slippage."
+    },
+    {
+      "tipo": "case",
+      "q": "Quieres que se cierre tu posición sola si el precio cae a cierto nivel, para no tener que estar viendo la pantalla. ¿Qué tipo de orden es esa?",
+      "ctx": "No quieres vender ya, solo protegerte de una caída fuerte.",
+      "opciones": [
+        "Una orden Stop",
+        "Una orden Scale",
+        "Una orden TWAP",
+        "No existe esa función"
+      ],
+      "correcta": 0,
+      "expl": "Una orden Stop se activa sola cuando el precio toca tu nivel de disparo — la base de un stop-loss."
+    }
   ],
-  tm_u9l2:[
-    {tipo:"mcq",q:"¿Qué es un contrato perpetuo (perp)?",
-     opciones:["Comprar el activo real para siempre","Apostar al precio de un activo sin comprarlo, y que nunca vence","Un tipo de acción","Un préstamo bancario"],
-     correcta:1,expl:"Apuestas al movimiento del precio sin poseer el activo, y el contrato no tiene fecha de vencimiento."},
-    {tipo:"case",q:"Crees que el precio de un activo va a subir mucho esta semana, pero no quieres comprarlo de verdad ni guardarlo. ¿Qué instrumento se ajusta a eso?",
-     ctx:"Buscas exposición al movimiento del precio, nada más.",
-     opciones:["Comprarlo en spot y guardarlo años","Un perpetuo 'long'","Un vault","Staking"],
-     correcta:1,expl:"Un perpetuo largo (long) te da exposición al movimiento del precio sin necesidad de poseer ni custodiar el activo."},
-    {tipo:"tf",q:"Un perpetuo tiene una fecha de vencimiento fija, como un futuro tradicional.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. 'Perpetuo' significa justamente eso: nunca vence, a diferencia de los futuros tradicionales."},
+  "tm_u10l2": [
+    {
+      "tipo": "mcq",
+      "q": "¿Cuándo conviene definir tu Take Profit y Stop Loss?",
+      "opciones": [
+        "Después de que la posición ya va mal",
+        "Antes de entrar a la posición",
+        "Nunca, mejor decidir en el momento",
+        "Solo si usas apalancamiento"
+      ],
+      "correcta": 1,
+      "expl": "Definirlos antes de entrar evita decisiones tomadas en pánico o euforia, cuando ya es más difícil pensar con calma."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Tu Stop Loss está en −4% y el precio ya va en −3%.",
+      "q": "Te dan ganas de moverlo a −10% 'para darle espacio'. ¿Qué conviene?",
+      "opciones": [
+        "Moverlo, seguro regresa",
+        "Respetar el que decidiste con calma",
+        "Quitarlo por completo",
+        "Meter más dinero para compensar"
+      ],
+      "correcta": 1,
+      "expl": "Moverlo por miedo convierte una pérdida chica, ya aceptada, en una grande."
+    },
+    {
+      "tipo": "case",
+      "q": "Entraste a una posición sin poner Stop Loss. El precio empieza a caer fuerte y sientes pánico. ¿Qué tan buena idea es decidir tu salida justo ahora?",
+      "ctx": "Estás viendo la pantalla en tiempo real, con el precio en rojo.",
+      "opciones": [
+        "Excelente momento, se piensa mejor con presión",
+        "Mala idea — por eso se define ANTES de entrar, con la cabeza fría",
+        "Da igual cuándo se decida",
+        "Solo importa si usas apalancamiento"
+      ],
+      "correcta": 1,
+      "expl": "Decidir en pánico es justo lo que Take Profit/Stop Loss buscan evitar, definiendo la salida de antemano."
+    }
   ],
-  tm_u9l3:[
-    {tipo:"mcq",q:"¿Qué significa ponerte 'short'?",
-     opciones:["Comprar y esperar que suba","Apostar a que el precio va a bajar","Guardar el activo a largo plazo","Prestar tu cripto a alguien más"],
-     correcta:1,expl:"Short es apostar a que el precio baja — ganas si efectivamente cae."},
-    {tipo:"tf",q:"En inversión tradicional (Bloque 1), 'apostarle a que algo baje' es tan común y accesible para una persona normal como comprar acciones.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Ponerse en corto es mucho menos accesible en inversión tradicional — en perpetuos es una operación básica y directa."},
-    {tipo:"case",q:"Te pones 'long' y el precio baja. ¿Qué pasó con tu posición?",
-     ctx:"No usaste apalancamiento.",
-     opciones:["Ganaste, porque bajó","Perdiste, porque apostaste a que subiera","No pasa nada, es neutral","Se convierte en short automático"],
-     correcta:1,expl:"Long gana cuando el precio sube y pierde cuando baja — lo opuesto exacto de short."},
+  "tm_u10l3": [
+    {
+      "tipo": "case",
+      "ctx": "Quieres comprar $50,000 a lo largo de 4 horas sin estar pendiente.",
+      "q": "¿Qué orden usas?",
+      "opciones": [
+        "Mercado: todo ya",
+        "Stop Loss",
+        "Ninguna sirve",
+        "TWAP: parte la compra en el tiempo"
+      ],
+      "correcta": 3,
+      "expl": "Hace compras chicas cada cierto rato."
+    },
+    {
+      "tipo": "case",
+      "q": "Quieres comprar una cantidad grande sin mover mucho el precio de golpe. ¿Qué tipo de orden se ajusta mejor?",
+      "ctx": "No tienes prisa por completarla en un solo instante.",
+      "opciones": [
+        "Mercado, todo de un jalón",
+        "Scale o TWAP, repartida en precio o en tiempo",
+        "Solo una orden límite gigante",
+        "No hay forma de evitar mover el precio"
+      ],
+      "correcta": 1,
+      "expl": "Repartir la orden (Scale en precio, TWAP en tiempo) reduce el impacto que tendría meter todo de golpe."
+    },
+    {
+      "tipo": "tf",
+      "q": "Scale reparte la orden en precios; TWAP la reparte en el tiempo.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "expl": "Verdadero. Las dos evitan meter todo en un solo momento."
+    }
   ],
-  tm_u9l4:[
-    {tipo:"mcq",q:"En Dasus, ¿qué tarifa paga un taker en perpetuos usando Pro mode?",
-     opciones:["0.50%","0.05%","1.00%","0.10%"],
-     correcta:1,expl:"Pro mode cobra 0.05% en perpetuos (taker); Lite Mode cobra 0.10% — el doble."},
-    {tipo:"slider",q:"Con Pro mode, ¿cuánto pagas de comisión de plataforma en una operación taker de $10,000 en perpetuos (0.05%)?",
-     min:0,max:20,step:1,unidad:"$",correcta:5,tolerancia:1,
-     expl:"$10,000 × 0.05% = $5. Suena a poco por operación — hasta que se repite 200 veces al mes."},
-    {tipo:"tf",q:"Las órdenes 'maker' (Post Only) pagan la misma tarifa que las órdenes 'taker'.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Las órdenes maker pagan solo 40% de la tarifa taker — un descuento real por dar liquidez en vez de tomarla."},
+  "tm_u10l4": [
+    {
+      "tipo": "slider",
+      "q": "Pones $500 y mueves $5,000 con préstamo. El precio baja 4%. ¿Cuánto pierdes?",
+      "min": 0,
+      "max": 1000,
+      "step": 20,
+      "unidad": "$",
+      "correcta": 200,
+      "tolerancia": 0,
+      "expl": "4% de $5,000 = $200. Es 40% de lo que pusiste."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Compraste 1 ETH en $2,000 y otro en $2,400.",
+      "q": "El precio está en $2,250. ¿Cómo vas?",
+      "opciones": [
+        "Ganando, mi promedio es $2,200",
+        "Perdiendo, porque la última la pagué más cara",
+        "Igual",
+        "No se puede saber"
+      ],
+      "correcta": 0,
+      "expl": "Promedio: $2,200. Ganas $50 en cada uno, antes de comisiones."
+    },
+    {
+      "tipo": "slider",
+      "q": "Compraste 1 ETH a $3,000 y luego 1 ETH más a $3,100. ¿Cuál es tu precio de entrada promedio para las 2 ETH?",
+      "min": 2900,
+      "max": 3200,
+      "step": 10,
+      "unidad": "$",
+      "correcta": 3050,
+      "tolerancia": 5,
+      "expl": "($3,000 + $3,100) ÷ 2 = $3,050 — el promedio de tus dos compras, que fueron del mismo tamaño."
+    }
   ],
-
-  // ══ Unidad 10 ══
-  tm_u10l1:[
-    {tipo:"mcq",q:"Quieres comprar solo si el precio baja a un nivel específico, sin estar pendiente de la pantalla. ¿Qué orden usas?",
-     opciones:["Mercado","Límite","Cualquiera da igual","Ninguna funciona así"],
-     correcta:1,expl:"Una orden límite se queda esperando y solo se ejecuta a tu precio o mejor."},
-    {tipo:"tf",q:"Una orden de mercado garantiza el mejor precio posible, sin excepción.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Prioriza velocidad sobre precio — en mercados delgados puede haber slippage (deslizamiento de precio) en órdenes grandes."},
-    {tipo:"case",q:"Quieres que se cierre tu posición sola si el precio cae a cierto nivel, para no tener que estar viendo la pantalla. ¿Qué tipo de orden es esa?",
-     ctx:"No quieres vender ya, solo protegerte de una caída fuerte.",
-     opciones:["Una orden Stop","Una orden Scale","Una orden TWAP","No existe esa función"],
-     correcta:0,expl:"Una orden Stop se activa sola cuando el precio toca tu nivel de disparo — la base de un stop-loss."},
+  "tm_u11l1": [
+    {
+      "tipo": "case",
+      "ctx": "Pones $100 con 10x y el precio baja 10%.",
+      "q": "¿Qué te queda?",
+      "opciones": [
+        "$90",
+        "Casi nada",
+        "$100",
+        "$190"
+      ],
+      "correcta": 1,
+      "expl": "10% de $1,000 son $100: todo lo que pusiste."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Tienes $500 y dos opciones: spot, o un perpetuo con 20x.",
+      "q": "Si el precio baja 5%, ¿qué pasa en cada una?",
+      "opciones": [
+        "Pierdo $25 en las dos",
+        "Con 20x pierdo menos",
+        "En spot pierdo $25; con 20x, casi los $500",
+        "En spot me liquidan"
+      ],
+      "correcta": 2,
+      "expl": "5% × 20 = 100%. El mismo movimiento, dos finales."
+    },
+    {
+      "tipo": "slider",
+      "q": "Con apalancamiento 20x, ¿cuánto margen necesitas para una posición de $2,000?",
+      "min": 20,
+      "max": 500,
+      "step": 10,
+      "unidad": "$",
+      "correcta": 100,
+      "tolerancia": 10,
+      "expl": "$2,000 ÷ 20 = $100 de margen — entre más apalancamiento, menos margen necesitas para el mismo tamaño de posición."
+    }
   ],
-  tm_u10l2:[
-    {tipo:"mcq",q:"¿Cuándo conviene definir tu Take Profit y Stop Loss?",
-     opciones:["Después de que la posición ya va mal","Antes de entrar a la posición","Nunca, mejor decidir en el momento","Solo si usas apalancamiento"],
-     correcta:1,expl:"Definirlos antes de entrar evita decisiones tomadas en pánico o euforia, cuando ya es más difícil pensar con calma."},
-    {tipo:"tf",q:"En Web Terminal puedes ajustar tu Take Profit y Stop Loss arrastrando líneas directo sobre la gráfica.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero — es una de las funciones destacadas de Web Terminal (Pro)."},
-    {tipo:"case",q:"Entraste a una posición sin poner Stop Loss. El precio empieza a caer fuerte y sientes pánico. ¿Qué tan buena idea es decidir tu salida justo ahora?",
-     ctx:"Estás viendo la pantalla en tiempo real, con el precio en rojo.",
-     opciones:["Excelente momento, se piensa mejor con presión","Mala idea — por eso se define ANTES de entrar, con la cabeza fría","Da igual cuándo se decida","Solo importa si usas apalancamiento"],
-     correcta:1,expl:"Decidir en pánico es justo lo que Take Profit/Stop Loss buscan evitar, definiendo la salida de antemano."},
+  "tm_u11l2": [
+    {
+      "tipo": "slider",
+      "q": "Tu posición es de $10,000 y pagas 0.01% de funding cada 8 horas (3 veces al día). ¿Cuánto pagas en 30 días?",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "unidad": "$",
+      "correcta": 90,
+      "tolerancia": 5,
+      "expl": "$1 cada vez × 3 × 30 = $90, aunque el precio no se mueva."
+    },
+    {
+      "tipo": "case",
+      "ctx": "El funding es positivo y muy alto, y piensas dejar un long abierto un mes.",
+      "q": "¿Qué tomas en cuenta?",
+      "opciones": [
+        "Que me van a pagar",
+        "Que no afecta a los long",
+        "Que garantiza que sube",
+        "Que me va a costar cada día"
+      ],
+      "correcta": 3,
+      "expl": "Con funding positivo, los long pagan. Un mes de eso puede comerse la ganancia."
+    },
+    {
+      "tipo": "mcq",
+      "q": "Si el funding rate es negativo, ¿quién le paga a quién?",
+      "opciones": [
+        "Los longs a los shorts",
+        "Los shorts a los longs",
+        "La plataforma a ambos",
+        "Nadie paga nada"
+      ],
+      "correcta": 1,
+      "expl": "Negativo significa que los short pagan a los long — el signo indica la dirección del pago."
+    }
   ],
-  tm_u10l3:[
-    {tipo:"mcq",q:"¿Qué hace una orden TWAP?",
-     opciones:["Ejecuta todo de un golpe al mejor precio","Reparte una orden grande en el tiempo, para minimizar el impacto en el mercado","Solo sirve para vender, nunca para comprar","Cobra comisión doble por seguridad"],
-     correcta:1,expl:"TWAP divide una orden en partes ejecutadas a lo largo de un periodo (de 5 min a 24h) — y en Dasus, sin comisión de plataforma."},
-    {tipo:"case",q:"Quieres comprar una cantidad grande sin mover mucho el precio de golpe. ¿Qué tipo de orden se ajusta mejor?",
-     ctx:"No tienes prisa por completarla en un solo instante.",
-     opciones:["Mercado, todo de un jalón","Scale o TWAP, repartida en precio o en tiempo","Solo una orden límite gigante","No hay forma de evitar mover el precio"],
-     correcta:1,expl:"Repartir la orden (Scale en precio, TWAP en tiempo) reduce el impacto que tendría meter todo de golpe."},
-    {tipo:"tf",q:"Las órdenes TWAP en Dasus no pagan comisión de plataforma.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero — es una excepción explícita a la comisión normal, pensada para órdenes grandes repartidas en el tiempo."},
+  "tm_u11l3": [
+    {
+      "tipo": "case",
+      "ctx": "Ana usa 3x y Luis 25x en la misma compra. El precio baja 8%.",
+      "q": "¿Qué pasa?",
+      "opciones": [
+        "Ana sigue; a Luis lo liquidan",
+        "Los dos siguen igual",
+        "Liquidan a Ana",
+        "Los dos ganan"
+      ],
+      "correcta": 0,
+      "expl": "Con 25x, una baja de cerca de 4% ya te saca. Con 3x hacen falta más de 30%."
+    },
+    {
+      "tipo": "case",
+      "q": "Operas en margen cruzado y una posición se liquida fuerte. ¿Qué puede pasar con el resto de tu cuenta?",
+      "ctx": "Tenías otras posiciones abiertas al mismo tiempo.",
+      "opciones": [
+        "Nada, siempre queda aislado",
+        "La pérdida puede jalar del resto de tu saldo de cuenta",
+        "Se cancelan tus otras posiciones automáticamente",
+        "Recuperas el dinero perdido"
+      ],
+      "correcta": 1,
+      "expl": "En margen cruzado, todas tus posiciones comparten el mismo saldo como respaldo — por eso el margen aislado limita el daño a una sola posición."
+    },
+    {
+      "tipo": "tf",
+      "q": "Con más apalancamiento, tu precio de liquidación queda más cerca de tu precio de entrada.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "expl": "Verdadero. Por eso un movimiento chico basta para sacarte."
+    }
   ],
-  tm_u10l4:[
-    {tipo:"mcq",q:"¿Sobre qué se calcula el ROE% (retorno) de una posición?",
-     opciones:["Sobre el valor total de la posición","Sobre el margen que usaste","Sobre tu saldo total de la cuenta","Sobre el precio de entrada únicamente"],
-     correcta:1,expl:"ROE% = PnL ÷ margen usado × 100 — por eso el apalancamiento amplifica tanto el ROE% como las pérdidas."},
-    {tipo:"tf",q:"Si compras en varias partes a distintos precios, tu 'precio de entrada' es el de tu primera compra únicamente.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Se recalcula como el promedio ponderado por volumen de TODAS tus compras en esa posición."},
-    {tipo:"slider",q:"Compraste 1 ETH a $3,000 y luego 1 ETH más a $3,100. ¿Cuál es tu precio de entrada promedio para las 2 ETH?",
-     min:2900,max:3200,step:10,unidad:"$",correcta:3050,tolerancia:5,
-     expl:"($3,000 + $3,100) ÷ 2 = $3,050 — el promedio ponderado por volumen, exacto ejemplo de la documentación."},
+  "tm_u11l4": [
+    {
+      "tipo": "slider",
+      "q": "Con apalancamiento 5x, ¿aproximadamente qué % de caída en tu contra te deja sin margen (1 ÷ apalancamiento)?",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "unidad": "%",
+      "correcta": 20,
+      "tolerancia": 5,
+      "expl": "1 ÷ 5 = 20%. Es una aproximación — el número exacto varía un poco según el margen de mantenimiento de cada mercado, que siempre puedes ver antes de confirmar tu orden."
+    },
+    {
+      "tipo": "case",
+      "ctx": "El precio puede moverse 10% en un día.",
+      "q": "¿Con cuál apalancamiento un movimiento así en tu contra casi te deja sin margen?",
+      "opciones": [
+        "2x",
+        "3x",
+        "5x",
+        "10x"
+      ],
+      "correcta": 3,
+      "expl": "1 ÷ 10 = 10%. Con 2x haría falta una caída de cerca de 50%."
+    },
+    {
+      "tipo": "case",
+      "q": "Vas a abrir una posición y ves que el precio de liquidación estimado está muy cerca de tu precio de entrada. ¿Qué te dice eso?",
+      "ctx": "Antes de confirmar la orden.",
+      "opciones": [
+        "Que es una posición muy segura",
+        "Que estás usando demasiado apalancamiento para tu comodidad",
+        "Que el mercado está manipulado",
+        "No significa nada importante"
+      ],
+      "correcta": 1,
+      "expl": "Un precio de liquidación muy cercano es señal de que un movimiento pequeño en tu contra ya te saca — vale la pena bajar el apalancamiento."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Repaso de la unidad. Tienes $1,000 y quieres operar algo que se mueve 8% en un día normal.",
+      "q": "¿Qué es lo más sensato?",
+      "opciones": [
+        "20x en margen cruzado",
+        "Poco o nada de préstamo, margen aislado y Stop Loss",
+        "10x sin Stop Loss",
+        "Poner los $1,000 con lo máximo que me presten"
+      ],
+      "correcta": 1,
+      "expl": "Con 10x o más, un día normal te saca. Y el margen aislado protege el resto de tu cuenta."
+    }
   ],
-
-  // ══ Unidad 11 ══
-  tm_u11l1:[
-    {tipo:"mcq",q:"Con apalancamiento 10x, ¿cuánto margen necesitas para una posición de $1,000?",
-     opciones:["$1,000","$100","$10","$10,000"],
-     correcta:1,expl:"Margen usado = valor de la posición ÷ apalancamiento = $1,000 ÷ 10 = $100."},
-    {tipo:"tf",q:"El apalancamiento amplifica las ganancias pero no las pérdidas en la misma proporción.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Amplifica ambas por igual — es una espada de dos filos, no una ventaja de un solo lado."},
-    {tipo:"slider",q:"Con apalancamiento 20x, ¿cuánto margen necesitas para una posición de $2,000?",
-     min:20,max:500,step:10,unidad:"$",correcta:100,tolerancia:10,
-     expl:"$2,000 ÷ 20 = $100 de margen — entre más apalancamiento, menos margen necesitas para el mismo tamaño de posición."},
+  "tm_u12l1": [
+    {
+      "tipo": "mcq",
+      "q": "¿Qué le pasa a un grid bot si el precio sube por encima de su rango configurado?",
+      "opciones": [
+        "Sigue ganando igual",
+        "Se queda sin inventario para vender y deja de ganar mientras el precio sigue subiendo",
+        "Se cierra automáticamente sin pérdida",
+        "Duplica su rango solo"
+      ],
+      "correcta": 1,
+      "expl": "Todos los niveles de venta ya se activaron — el bot no tiene más que vender mientras el precio sigue su camino."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Tu bot trabaja entre $2,800 y $3,200. El precio cae a $2,300.",
+      "q": "¿Qué tienes?",
+      "opciones": [
+        "Ganancia segura",
+        "Todo en efectivo",
+        "Monedas que compró más caras de lo que valen",
+        "Nada, el bot me regresa la pérdida"
+      ],
+      "correcta": 2,
+      "expl": "Compró en cada bajada. Ahora vale menos, y el bot ya no hace nada."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Alguien vende un bot que 'gana 2% diario sin riesgo'.",
+      "q": "¿Qué es?",
+      "opciones": [
+        "Un buen bot",
+        "Normal en cripto",
+        "Un tipo de CETES",
+        "Una señal de estafa"
+      ],
+      "correcta": 3,
+      "expl": "2% diario es más de 1,000 veces tu dinero en un año. Nadie vendería eso."
+    }
   ],
-  tm_u11l2:[
-    {tipo:"mcq",q:"¿Quién recibe el pago del funding rate?",
-     opciones:["Dasus","Directamente otros traders (longs o shorts, según el signo)","El gobierno","Nadie, se destruye"],
-     correcta:1,expl:"Es un pago peer-to-peer entre traders a través del protocolo — Dasus no recibe ninguna parte."},
-    {tipo:"tf",q:"Solo pagas o recibes funding si mantienes la posición abierta cuando se aplica el pago.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero. Cerrar antes del corte de funding evita ese costo (o esa ganancia) por completo."},
-    {tipo:"mcq",q:"Si el funding rate es negativo, ¿quién le paga a quién?",
-     opciones:["Los longs a los shorts","Los shorts a los longs","Dasus a ambos","Nadie paga nada"],
-     correcta:1,expl:"Negativo significa que los short pagan a los long — el signo indica la dirección del pago."},
+  "tm_u12l2": [
+    {
+      "tipo": "mcq",
+      "q": "¿Quién decide en qué se invierte el dinero de un vault?",
+      "opciones": [
+        "Tú, operación por operación",
+        "La persona o programa que maneja la estrategia",
+        "El gobierno",
+        "Nadie, el dinero queda congelado"
+      ],
+      "correcta": 1,
+      "expl": "Tú eliges entrar o salir; las decisiones las toma quien maneja la estrategia."
+    },
+    {
+      "tipo": "case",
+      "q": "Metiste dinero hace 3 días y hace una hora agregaste un poco más. ¿Puedes retirar ya?",
+      "ctx": "Ese vault pide esperar 1 día para retirar y reinicia el plazo con cada depósito.",
+      "opciones": [
+        "Sí, todo de inmediato",
+        "No, el depósito nuevo reinició el plazo de todo",
+        "Solo lo que metí hace una hora",
+        "Nunca se puede retirar"
+      ],
+      "correcta": 1,
+      "expl": "En ese vault cada depósito reinicia la espera sobre el saldo completo. Por eso se leen las reglas antes."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Un vault ganó 60% el año pasado. Lo maneja alguien anónimo que usa mucho préstamo.",
+      "q": "¿Cuánto metes de tus $20,000?",
+      "opciones": [
+        "Nada, o muy poco que pueda perder",
+        "Los $20,000",
+        "$15,000, por el rendimiento",
+        "Lo que me presten"
+      ],
+      "correcta": 0,
+      "expl": "Lo ganado ya pasó. El préstamo y el anonimato son riesgo de hoy."
+    }
   ],
-  tm_u11l3:[
-    {tipo:"mcq",q:"¿Qué pasa cuando tu margen cae por debajo del margen de mantenimiento?",
-     opciones:["Nada, solo una alerta","Tu posición se cierra sola (liquidación)","Se te cobra una multa y sigues operando","El protocolo te presta más dinero"],
-     correcta:1,expl:"El protocolo cierra la posición automáticamente para proteger el sistema — no es una decisión de Dasus."},
-    {tipo:"case",q:"Operas en margen cruzado (el modo por default) y una posición se liquida fuerte. ¿Qué puede pasar con el resto de tu cuenta?",
-     ctx:"Tenías otras posiciones abiertas al mismo tiempo.",
-     opciones:["Nada, siempre queda aislado","La pérdida puede jalar del resto de tu saldo de cuenta","Se cancelan tus otras posiciones automáticamente","Recuperas el dinero perdido"],
-     correcta:1,expl:"En margen cruzado, todas tus posiciones comparten el mismo saldo como respaldo — por eso el margen aislado limita el daño a una sola posición."},
-    {tipo:"tf",q:"Las liquidaciones en Dasus son una decisión discrecional que puede tomar el equipo de la plataforma.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Las liquidaciones las ejecuta el protocolo automáticamente por reglas fijas — Dasus no interviene ni puede alterar una posición."},
+  "tm_u12l3": [
+    {
+      "tipo": "slider",
+      "q": "Pones 100 monedas en staking y ganas 5% en monedas. Cada moneda pasa de $10 a $7. ¿Cuánto tienes en pesos?",
+      "min": 0,
+      "max": 1500,
+      "step": 5,
+      "unidad": "$",
+      "correcta": 735,
+      "tolerancia": 10,
+      "expl": "105 monedas × $7 = $735. Tienes más monedas y menos dinero."
+    },
+    {
+      "tipo": "tf",
+      "q": "Siempre puedes sacar tu cripto del staking al instante.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 1,
+      "expl": "Falso. Muchas redes piden esperar días o semanas."
+    },
+    {
+      "tipo": "case",
+      "q": "Haces staking y el precio del token de recompensa cae 15% mientras tu saldo en staking crece. ¿Estás protegido de esa caída de precio?",
+      "ctx": "Las recompensas se pagan en el mismo token nativo.",
+      "opciones": [
+        "Sí, staking protege del precio",
+        "No — staking no te protege de que el token baje de precio",
+        "Solo si llevas mucho tiempo en staking",
+        "La red te paga la diferencia"
+      ],
+      "correcta": 1,
+      "expl": "El staking te da más tokens con el tiempo, pero no te protege de que el precio de esos tokens baje."
+    }
   ],
-  tm_u11l4:[
-    {tipo:"slider",q:"Con apalancamiento 5x, ¿aproximadamente qué % de caída en tu contra te deja sin margen (1 ÷ apalancamiento)?",
-     min:5,max:50,step:5,unidad:"%",correcta:20,tolerancia:5,
-     expl:"1 ÷ 5 = 20%. Es una aproximación — el número exacto varía un poco según el margen de mantenimiento de cada mercado, que siempre puedes ver antes de confirmar tu orden."},
-    {tipo:"tf",q:"El precio exacto de liquidación se muestra ANTES de confirmar una orden en Dasus.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero — revisarlo antes de confirmar es parte de decidir bien el tamaño de tu posición."},
-    {tipo:"case",q:"Vas a abrir una posición y ves que el precio de liquidación estimado está muy cerca de tu precio de entrada. ¿Qué te dice eso?",
-     ctx:"Antes de confirmar la orden.",
-     opciones:["Que es una posición muy segura","Que estás usando demasiado apalancamiento para tu comodidad","Que el mercado está manipulado","No significa nada importante"],
-     correcta:1,expl:"Un precio de liquidación muy cercano es señal de que un movimiento pequeño en tu contra ya te saca — vale la pena bajar el apalancamiento."},
+  "tm_u12l4": [
+    {
+      "tipo": "mcq",
+      "q": "En Copy Trading, si el trader que copias arriesga 10% de sus $500,000 y tú asignaste $100, ¿cuánto arriesga tu copia aproximadamente?",
+      "opciones": [
+        "$100 completos",
+        "Alrededor de $10 (proporcional a tu capital)",
+        "$500,000",
+        "$10,000"
+      ],
+      "correcta": 1,
+      "expl": "El tamaño se escala de forma proporcional a tu capital asignado, no es un espejo idéntico en dinero."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Vas a copiar a alguien con $2,000.",
+      "q": "¿Qué configuras antes de empezar?",
+      "opciones": [
+        "Nada, esa persona sabe",
+        "Un límite de pérdida y un tope de préstamo",
+        "Solo la foto de perfil",
+        "Que use todo mi saldo"
+      ],
+      "correcta": 1,
+      "expl": "Si se equivoca, tu límite te saca a ti aunque él siga."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Repaso de la unidad. Un bot, un vault, staking y copiar a alguien: los cuatro prometen que tu cripto 'trabaje sola'.",
+      "q": "¿Qué tienen en común?",
+      "opciones": [
+        "Los cuatro son como un plazo fijo",
+        "En ninguno hay comisión",
+        "En los cuatro puedo perder dinero",
+        "Todos tienen seguro del IPAB"
+      ],
+      "correcta": 2,
+      "expl": "Que no hagas nada no quita el riesgo. Empieza con poco y con un límite."
+    }
   ],
-
-  // ══ Unidad 12 ══
-  tm_u12l1:[
-    {tipo:"mcq",q:"¿Qué le pasa a un grid bot si el precio sube por encima de su rango configurado?",
-     opciones:["Sigue ganando igual","Se queda sin inventario para vender y deja de ganar mientras el precio sigue subiendo","Se cierra automáticamente sin pérdida","Duplica su rango solo"],
-     correcta:1,expl:"Todos los niveles de venta ya se activaron — el bot no tiene más que vender mientras el precio sigue su camino."},
-    {tipo:"tf",q:"Un grid bot con apalancamiento no tiene riesgo de liquidación, porque compra y vende automáticamente.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Un precio que se sale del rango, combinado con apalancamiento, sí puede llevar a liquidación."},
-    {tipo:"mcq",q:"Según la documentación, ¿el grid trading es 'rendimiento garantizado'?",
-     opciones:["Sí, siempre gana","No — implica riesgo real, incluyendo pérdida de tu inversión","Solo si usas apalancamiento alto","Solo en mercados que suben"],
-     correcta:1,expl:"La documentación es explícita: 'no es rendimiento garantizado', implica riesgo real como cualquier estrategia de trading."},
+  "tm_u14l1": [
+    {
+      "tipo": "case",
+      "ctx": "Tu frase semilla estaba en un papel que se mojó y ya no se lee.",
+      "q": "Se descompone tu celular y no puedes entrar a tu wallet. ¿Qué riesgo fue?",
+      "opciones": [
+        "De mercado",
+        "De la app",
+        "De tu propia wallet",
+        "De plataforma"
+      ],
+      "correcta": 2,
+      "expl": "Sin la frase no hay forma de recuperar el acceso. Guarda más de una copia física, en lugares distintos."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Tus fondos están en tu propia wallet y la red funciona normal.",
+      "q": "La app que usas para verlos se cae unas horas. ¿Perdiste tu dinero?",
+      "opciones": [
+        "Sí, todo",
+        "No, puedes entrar con otra app compatible",
+        "Sí, si no regresa hoy",
+        "Solo si el precio baja"
+      ],
+      "correcta": 1,
+      "expl": "La app es la pantalla. Con tu frase puedes abrir la wallet en otra app compatible."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Tienes todos tus ahorros en cripto en una sola plataforma.",
+      "q": "¿Qué cambio baja más el riesgo de plataforma?",
+      "opciones": [
+        "Usar una contraseña más larga",
+        "Repartir el dinero en más de un lugar",
+        "Revisar el precio más seguido",
+        "Subir el apalancamiento"
+      ],
+      "correcta": 1,
+      "expl": "Si una falla, no pierdes todo. La contraseña ayuda, pero no evita que falle la plataforma."
+    }
   ],
-  tm_u12l2:[
-    {tipo:"mcq",q:"¿Quién maneja los fondos depositados en un Vault?",
-     opciones:["Dasus los administra directamente","El líder del vault opera la estrategia, pero Dasus nunca toca los fondos","Nadie, quedan congelados","Se reparten entre todos los usuarios de Dasus"],
-     correcta:1,expl:"El protocolo maneja depósitos, retiros y liquidación — Dasus nunca tiene control sobre los fondos del vault."},
-    {tipo:"case",q:"Metiste dinero a un vault de usuario hace 3 días y ahora quieres retirarlo. Además, ayer agregaste un poco más. ¿Qué pasa con tu plazo de espera?",
-     ctx:"El plazo para vaults de usuario es de 1 día.",
-     opciones:["Puedes retirar todo de inmediato","El depósito nuevo reinició el plazo sobre TODO tu saldo, no solo lo nuevo","Solo se congela lo que depositaste ayer","No hay ningún plazo de espera"],
-     correcta:1,expl:"Cada depósito nuevo reinicia el lock-up sobre el saldo COMPLETO, un detalle fácil de pasar por alto."},
-    {tipo:"tf",q:"Un vault es 'sin riesgo' porque no lo manejas tú directamente.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Si la estrategia del líder pierde, el valor de tu parte baja igual — no manejarlo tú no elimina el riesgo."},
+  "tm_u14l2": [
+    {
+      "tipo": "mcq",
+      "q": "Recibes un mensaje de 'soporte técnico' de tu wallet pidiéndote tu frase semilla para 'verificar tu cuenta'. ¿Qué es esto?",
+      "opciones": [
+        "Un procedimiento normal de seguridad",
+        "Una estafa, sin excepción — nadie legítimo la pide nunca",
+        "Solo sospechoso si te la piden por teléfono",
+        "Depende de si parece oficial"
+      ],
+      "correcta": 1,
+      "expl": "Pedir la frase semilla es, por sí solo, prueba de estafa — sin importar cómo se vea o por qué canal llegue."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Un proyecto nuevo paga muchísimo. Sus creadores son anónimos y pueden retirar todo el dinero cuando quieran.",
+      "q": "¿Qué riesgo es ese?",
+      "opciones": [
+        "Que suba demasiado",
+        "Que me cobren IVA",
+        "Que el banco lo bloquee",
+        "Que desaparezcan con el dinero"
+      ],
+      "correcta": 3,
+      "expl": "Le dicen 'rug pull': jalar el tapete. Es de los fraudes más comunes en cripto."
+    },
+    {
+      "tipo": "case",
+      "q": "Te llega un mensaje de un 'airdrop gratis' que pide conectar tu wallet a un sitio para reclamarlo. ¿Qué haces?",
+      "ctx": "El sitio se ve profesional y menciona un proyecto que sí existe.",
+      "opciones": [
+        "Conecto de inmediato, es gratis",
+        "Desconfío — conectar tu wallet a un sitio desconocido es una forma común de robo",
+        "Solo conecto si el proyecto es famoso",
+        "Le pido mi frase semilla al sitio para verificar"
+      ],
+      "correcta": 1,
+      "expl": "Los airdrops falsos que piden conectar tu wallet a un sitio malicioso son una de las estafas específicas de cripto más comunes."
+    }
   ],
-  tm_u12l3:[
-    {tipo:"mcq",q:"¿Qué determina la tasa de recompensa del staking?",
-     opciones:["Dasus la fija y la garantiza","El protocolo la fija, y baja entre más gente hace staking en total","Siempre es fija, pase lo que pase","La decide cada usuario individualmente"],
-     correcta:1,expl:"La tasa la fija el protocolo, no Dasus, y varía según cuánto se está delegando en toda la red."},
-    {tipo:"tf",q:"Puedes sacar tu cripto en staking de vuelta a saldo operable de inmediato, sin espera.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. La cola de retiro es de 7 días, siempre — es la restricción de liquidez principal del staking."},
-    {tipo:"case",q:"Haces staking y el precio del token de recompensa cae 15% mientras tu saldo en staking crece. ¿Estás protegido de esa caída de precio?",
-     ctx:"Las recompensas se pagan en el mismo token nativo.",
-     opciones:["Sí, staking protege del precio","No — staking no te protege de que el token baje de precio","Solo si tienes más de 7 días en staking","Dasus compensa la diferencia"],
-     correcta:1,expl:"El staking te da más tokens con el tiempo, pero no te protege de que el precio de esos tokens baje."},
+  "tm_u14l4": [
+    {
+      "tipo": "case",
+      "ctx": "Tienes 10 minutos antes de abrir una cuenta.",
+      "q": "¿Qué buscas primero en los términos?",
+      "opciones": [
+        "El diseño de la página",
+        "Comisiones, retiros, riesgos y a quién reclamar",
+        "Cuántos seguidores tienen",
+        "El nombre del dueño y su foto"
+      ],
+      "correcta": 1,
+      "expl": "Son los puntos que afectan tu dinero si algo sale mal."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Repaso de la unidad. Vas a usar una plataforma nueva.",
+      "q": "¿Qué haces antes de depositar?",
+      "opciones": [
+        "Busco si está autorizada, leo retiros y riesgos, y pruebo con poco",
+        "Deposito y luego leo",
+        "Le doy mi frase a soporte para que me ayude",
+        "Me fijo en cuántos seguidores tiene"
+      ],
+      "correcta": 0,
+      "expl": "Así cubres los riesgos de plataforma y de estafa antes de que tu dinero esté adentro."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Vas a usar un bot, un vault y copiar a otro trader.",
+      "q": "¿Con leer una sola sección de riesgos alcanza?",
+      "opciones": [
+        "Sí, todos los riesgos son iguales",
+        "No, cada herramienta tiene los suyos",
+        "Sí, si la plataforma es famosa",
+        "No hace falta leer nada"
+      ],
+      "correcta": 1,
+      "expl": "Un bot falla cuando el precio se sale del rango; un vault, cuando falla quien lo maneja. Se revisan por separado."
+    }
   ],
-  tm_u12l4:[
-    {tipo:"mcq",q:"En Copy Trading, si el trader que copias arriesga 10% de sus $500,000 y tú asignaste $100, ¿cuánto arriesga tu copia aproximadamente?",
-     opciones:["$100 completos","Alrededor de $10 (proporcional a tu capital)","$500,000","$10,000"],
-     correcta:1,expl:"El tamaño se escala de forma proporcional a tu capital asignado, no es un espejo idéntico en dinero."},
-    {tipo:"tf",q:"Copy Trading tiene una comisión de administración adicional a la tarifa normal de la plataforma.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. No hay comisión de administración ni de rendimiento — pagas la tarifa normal de la plataforma, nada más."},
-    {tipo:"tf",q:"El desempeño pasado de un trader que copias garantiza que vas a tener resultados parecidos.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. La documentación lo aclara: el desempeño pasado NO garantiza resultados futuros."},
+  "tm_u15l1": [
+    {
+      "tipo": "case",
+      "ctx": "Tu tía tiene CETES y quiere 'algo parecido pero en cripto'.",
+      "q": "¿Qué le explicas?",
+      "opciones": [
+        "Que el staking es igual",
+        "Que en cripto nada se parece a CETES: puede perder mucho en días",
+        "Que Bitcoin es más seguro",
+        "Que una stablecoin tiene IPAB"
+      ],
+      "correcta": 1,
+      "expl": "Ni el staking ni las stablecoins tienen un gobierno o un seguro detrás."
+    },
+    {
+      "tipo": "case",
+      "q": "Alguien de 58 años que se retira en 3 pregunta si debería meter la misma proporción de cripto que alguien de 25 años. ¿Qué le dirías?",
+      "ctx": "Aplica la misma lógica de horizonte de tiempo del Bloque 1.",
+      "opciones": [
+        "Sí, exactamente la misma proporción",
+        "No — con menos tiempo por delante, conviene tolerar menos volatilidad, incluyendo menos cripto",
+        "Debería meter más cripto que el joven",
+        "La edad no tiene relación con esto"
+      ],
+      "correcta": 1,
+      "expl": "Misma lógica del Bloque 1: menos horizonte de tiempo, menos margen para tolerar movimientos fuertes."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Te robaron la tarjeta del banco y también anotaron tu frase semilla.",
+      "q": "¿Cuál de los dos dineros puedes recuperar más fácil?",
+      "opciones": [
+        "El de la wallet",
+        "Los dos igual",
+        "El del banco",
+        "Ninguno"
+      ],
+      "correcta": 2,
+      "expl": "El banco puede bloquear y revisar. En tu wallet, quien tiene la frase manda. Si pasa, mueve tus fondos a otra wallet de inmediato."
+    }
   ],
-  tm_u12l5:[
-    {tipo:"mcq",q:"¿Cuánto le cuesta extra a la persona que usas TU código de referido?",
-     opciones:["Paga más que un usuario normal","Nada extra — paga exactamente lo mismo que cualquier otro usuario","Un cargo único de bienvenida","Depende de tu nivel de comisión"],
-     correcta:1,expl:"El referido no paga nada extra — tu comisión sale de lo que la plataforma ya cobra, no de un cargo adicional al referido."},
-    {tipo:"tf",q:"Si tu nivel de comisión de referidos sube, después puede bajar si el volumen de tus referidos baja.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Una vez que alcanzas un nivel, es tuyo — no baja aunque el volumen de tus referidos disminuya después."},
-    {tipo:"mcq",q:"¿Cuál es la comisión de referido más baja (nivel inicial) que puedes ganar?",
-     opciones:["5%","20%","50%","0%, no se gana nada al inicio"],
-     correcta:1,expl:"El nivel inicial (con $0 de volumen referido) ya es 20% de las comisiones de plataforma generadas por tus referidos."},
+  "tm_u15l2": [
+    {
+      "tipo": "case",
+      "ctx": "Vas a abrir tu primera operación con el dinero de la renta, que pagas en 10 días.",
+      "q": "¿Qué punto de la lista falla?",
+      "opciones": [
+        "El Stop Loss",
+        "La red",
+        "Ninguno",
+        "Que sea dinero que puedo perder"
+      ],
+      "correcta": 3,
+      "expl": "Con ese punto en 'no', los demás ya no importan. No se opera."
+    },
+    {
+      "tipo": "tf",
+      "q": "Si no puedes marcar los puntos del checklist con confianza, es buena señal esperar antes de operar con dinero real.",
+      "opciones": [
+        "Verdadero",
+        "Falso"
+      ],
+      "correcta": 0,
+      "expl": "Verdadero — no hay urgencia real que valga la pena saltarse la preparación básica."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Marcaste todo, menos que no sabes en qué precio te liquidan.",
+      "q": "¿Qué haces?",
+      "opciones": [
+        "No abro hasta saberlo",
+        "Abro y lo veo después",
+        "Bajo el Stop Loss",
+        "Abro con menos dinero y sin revisar"
+      ],
+      "correcta": 0,
+      "expl": "La plataforma lo muestra antes de confirmar. Son 10 segundos."
+    }
   ],
-
-  // ══ Unidad 13 ══
-  tm_u13l1:[
-    {tipo:"mcq",q:"¿De dónde viene la liquidez sobre la que opera Dasus?",
-     opciones:["De un libro de órdenes propio y privado","De HyperCore, el libro de órdenes público de Hyperliquid","De un banco tradicional","No usa liquidez de ningún tipo"],
-     correcta:1,expl:"Dasus usa la infraestructura pública de Hyperliquid, no un libro privado propio — al menos en esta etapa."},
-    {tipo:"tf",q:"Este modelo (apoyarse en liquidez externa antes de crear la propia) es exclusivo de Dasus, ninguna otra plataforma lo hace.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Es el camino habitual del sector — plataformas hoy consolidadas como Bitunix, BloFin, WEEX o LBank crecieron de la misma forma."},
-    {tipo:"mcq",q:"¿Qué hace que la liquidez de Hyperliquid sea 'verificable', a diferencia de un proveedor tradicional?",
-     opciones:["Que Dasus lo garantiza por contrato","Que el libro, la casación y las liquidaciones son on-chain, auditables por cualquiera","Que tiene más publicidad","No hay diferencia real"],
-     correcta:1,expl:"Un proveedor tradicional casa órdenes en una base de datos privada; aquí todo es público y auditable en la cadena."},
+  "tm_u15l3": [
+    {
+      "tipo": "mcq",
+      "q": "¿Cuál de estos es un error clásico de principiante en cripto?",
+      "opciones": [
+        "Revisar la red antes de depositar",
+        "Comprar por FOMO porque 'todo mundo ya se hizo rico'",
+        "Poner stop loss antes de entrar",
+        "Leer los términos antes de aceptar"
+      ],
+      "correcta": 1,
+      "expl": "FOMO es de los errores más comunes y más caros — comprar por emoción, justo cuando el precio ya subió mucho."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Ganaste tus primeras tres operaciones y piensas subir de 2x a 20x.",
+      "q": "¿Qué error es?",
+      "opciones": [
+        "Ninguno, ya aprendí",
+        "Confundir suerte con habilidad",
+        "No pagar comisiones",
+        "Diversificar de más"
+      ],
+      "correcta": 1,
+      "expl": "Tres aciertos no prueban nada. Con 20x, un movimiento de 5% borra los tres."
+    },
+    {
+      "tipo": "case",
+      "q": "Mandaste un depósito a la red equivocada por las prisas. ¿Qué error de principiante fue?",
+      "ctx": "No revisaste dos veces antes de confirmar.",
+      "opciones": [
+        "FOMO",
+        "Apalancamiento excesivo",
+        "No verificar la red antes de depositar",
+        "Ignorar el funding rate"
+      ],
+      "correcta": 2,
+      "expl": "Es el error que no tiene reversa: un envío confirmado no se cancela."
+    }
   ],
-  tm_u13l2:[
-    {tipo:"mcq",q:"¿Dónde viven físicamente tus fondos cuando usas Dasus?",
-     opciones:["En una cuenta bancaria de Dasus","En tu propia cuenta de Hyperliquid, controlada por tu cartera","En un monedero compartido entre todos los usuarios","En un fideicomiso administrado por un tercero"],
-     correcta:1,expl:"Nunca pasan por una cuenta de Dasus — viven en tu propia cuenta del protocolo, controlada por ti."},
-    {tipo:"tf",q:"Si Dasus quisiera, técnicamente podría mover los fondos de un usuario sin su autorización.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Dasus no tiene ninguna cuenta por la que pasen los fondos — no hay mecanismo técnico para moverlos, con o sin intención."},
-    {tipo:"tf",q:"Dasus tiene un monedero propio donde acumula el dinero de todos sus usuarios.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. No existe ningún monedero de clientes ni cuenta agregada — cada usuario controla su propia cuenta directamente."},
-  ],
-  tm_u13l3:[
-    {tipo:"mcq",q:"¿Qué puede hacer tu llave de sesión (agent wallet)?",
-     opciones:["Retirar fondos a cualquier dirección","Lanzar, modificar y cancelar órdenes","Cambiar el dueño de la cuenta","Transferir a otra cuenta"],
-     correcta:1,expl:"Solo puede operar (lanzar/modificar/cancelar órdenes) — nunca mover fondos fuera de tu cuenta."},
-    {tipo:"tf",q:"Dasus puede recuperar tu llave de sesión si la pierdes u olvidas tu acceso.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. La llave se genera y guarda en tu navegador — Dasus nunca la recibe ni la almacena, así que no puede recuperarla por ti."},
-    {tipo:"case",q:"Autorizaste tu llave de sesión hace meses y ya no quieres seguir usando Dasus. ¿Qué puedes hacer?",
-     ctx:"Tus fondos siguen en tu cuenta de Hyperliquid.",
-     opciones:["Nada, queda autorizada para siempre","Revocarla cuando quieras — tiene fecha de caducidad y se puede revocar antes","Solo Dasus puede revocarla","Perderías acceso a tus fondos"],
-     correcta:1,expl:"La autorización es tuya y puedes revocarla en cualquier momento, sin depender de Dasus."},
-  ],
-  tm_u13l4:[
-    {tipo:"mcq",q:"¿Qué papel juega Dasus en el paso 5 del recorrido de una orden (después de que Hyperliquid casa y liquida)?",
-     opciones:["Aprueba manualmente cada operación","Solo lee el resultado, como cualquier observador externo","Ajusta el precio final","Cobra directamente de tu cuenta bancaria"],
-     correcta:1,expl:"Dasus lee el estado público de la cadena — la misma información que cualquier otra persona podría consultar."},
-    {tipo:"tf",q:"La orden se firma en los servidores de Dasus, no en el dispositivo del usuario.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Se firma en TU dispositivo, con tu llave de sesión — nunca sale de tu equipo ni llega a los servidores de Dasus."},
-    {tipo:"mcq",q:"¿Qué firma tu orden antes de que llegue al protocolo?",
-     opciones:["Dasus, con su propia llave","Tu llave de sesión, en tu propio dispositivo","Nadie, se envía sin firma","Hyperliquid la firma por ti"],
-     correcta:1,expl:"El estándar EIP-712 exige que tú (o tu llave de sesión autorizada) firmes cada orden — sin esa firma, el protocolo la rechaza."},
-  ],
-  tm_u13l5:[
-    {tipo:"mcq",q:"¿Quién fija el tope máximo de comisión que Dasus puede cobrar por builder code?",
-     opciones:["Dasus, sin límite","El protocolo (Hyperliquid): 0.1% en perpetuos, 1% en spot","El usuario individualmente, sin tope del protocolo","No existe ningún tope"],
-     correcta:1,expl:"El protocolo limita el tope — Dasus no puede superarlo aunque quisiera, y el usuario además autoriza su propio tope antes de operar."},
-    {tipo:"tf",q:"Dasus gana más dinero cuando un usuario es liquidado.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Dasus cobra por volumen ejecutado, no por liquidaciones — no hay ese conflicto de interés en el modelo."},
-    {tipo:"tf",q:"El usuario firma un tope máximo de comisión ANTES de que Dasus pueda cobrar algo.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero — y puede revocarlo poniéndolo en cero cuando quiera."},
-  ],
-  tm_u13l6:[
-    {tipo:"case",q:"Imagina que Dasus cierra por completo mañana. ¿Qué pasa con tus fondos?",
-     ctx:"Servidores apagados, dominio caído, empresa cerrada.",
-     opciones:["Se pierden, porque Dasus los tenía guardados","Siguen intactos en tu cuenta de Hyperliquid, operables desde otra interfaz del protocolo","Se congelan para siempre","Hay que esperar un proceso legal de meses"],
-     correcta:1,expl:"Es la 'prueba de la desaparición': tus fondos nunca dependieron de que Dasus siguiera existiendo."},
-    {tipo:"tf",q:"Esta propiedad (fondos seguros aunque Dasus desaparezca) es una promesa comercial que depende de la buena conducta de la empresa.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Es una consecuencia técnica de cómo está construido el sistema, verificable por cualquiera leyendo la cadena — no depende de confiar en la palabra de Dasus."},
-    {tipo:"mcq",q:"¿Qué necesitarías hacer para verificar por ti mismo que tus fondos siguen intactos si Dasus desapareciera?",
-     opciones:["Confiar en un comunicado de la empresa","Leer el estado público de tu cuenta directamente en la cadena","Nada, es imposible verificarlo","Llamar a Hyperliquid por teléfono"],
-     correcta:1,expl:"Como todo en el protocolo es público y on-chain, cualquiera puede verificar el saldo directamente, sin depender de la palabra de nadie."},
-  ],
-
-  // ══ Unidad 14 ══
-  tm_u14l1:[
-    {tipo:"mcq",q:"¿Cuál de estos NO es uno de los 4 riesgos principales explicados en esta unidad?",
-     opciones:["Riesgo de mercado (liquidación)","Riesgo de protocolo (falla de Hyperliquid)","Riesgo de que Dasus decida quedarse con tu dinero","Riesgo de tu propia wallet (perder acceso)"],
-     correcta:2,expl:"Ese riesgo no aplica: Dasus nunca tiene tus fondos en primer lugar, así que no puede 'quedarse' con algo que nunca tuvo."},
-    {tipo:"case",q:"La interfaz de Dasus se cae por unas horas mientras tienes una posición abierta. ¿Están en riesgo tus fondos?",
-     ctx:"El protocolo (Hyperliquid) sigue funcionando normal.",
-     opciones:["Sí, se pierden si Dasus está caído","No — puedes operar desde otra interfaz del protocolo mientras tanto","Se congelan hasta que Dasus vuelva","Se liquidan automáticamente"],
-     correcta:1,expl:"El riesgo de interfaz es molesto pero no pone en riesgo tus fondos: viven en el protocolo, no en Dasus."},
-    {tipo:"tf",q:"Un fallo del propio protocolo Hyperliquid es algo que Dasus podría compensar de su bolsillo.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. El riesgo de protocolo afecta directamente a los fondos, que están en Hyperliquid — no es algo que Dasus pueda evitar ni compensar."},
-  ],
-  tm_u14l2:[
-    {tipo:"mcq",q:"Recibes un mensaje de 'soporte de Dasus' pidiéndote tu frase semilla para 'verificar tu cuenta'. ¿Qué es esto?",
-     opciones:["Un procedimiento normal de seguridad","Una estafa, sin excepción — nadie legítimo la pide nunca","Solo sospechoso si te la piden por teléfono","Depende de si parece oficial"],
-     correcta:1,expl:"Pedir la frase semilla es, por sí solo, prueba de estafa — sin importar cómo se vea o por qué canal llegue."},
-    {tipo:"tf",q:"Un 'rug pull' es cuando el equipo de un proyecto desaparece con el dinero de los inversionistas.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero — es una estafa específica de cripto sin equivalente idéntico en la banca tradicional."},
-    {tipo:"case",q:"Te llega un mensaje de un 'airdrop gratis' que pide conectar tu wallet a un sitio para reclamarlo. ¿Qué haces?",
-     ctx:"El sitio se ve profesional y menciona un proyecto que sí existe.",
-     opciones:["Conecto de inmediato, es gratis","Desconfío — conectar tu wallet a un sitio desconocido es una forma común de robo","Solo conecto si el proyecto es famoso","Le pido mi frase semilla al sitio para verificar"],
-     correcta:1,expl:"Los airdrops falsos que piden conectar tu wallet a un sitio malicioso son una de las estafas específicas de cripto más comunes."},
-  ],
-  tm_u14l3:[
-    {tipo:"mcq",q:"¿Qué significa que 'Dasus LTD' esté en Companies House (Reino Unido)?",
-     opciones:["Que tiene licencia de la FCA para operar servicios financieros","Que la sociedad está registrada con transparencia legal, pero eso no es una licencia financiera","Que está autorizada en todos los países","Que ya no tiene ningún riesgo regulatorio"],
-     correcta:1,expl:"Companies House da personalidad jurídica y transparencia — no es, ni se presenta como, una autorización financiera."},
-    {tipo:"tf",q:"Companies House y la FCA son la misma institución con el mismo propósito.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Companies House es el registro mercantil (como el registro de empresas); la FCA es el regulador financiero — funciones completamente distintas."},
-    {tipo:"tf",q:"El registro de Dasus LTD en Companies House ya está completo, con número de sociedad público.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Al momento de este documento (sep. 2026) está EN PROCESO de constitución — publicar un número de sociedad antes de que exista sería inexacto."},
-  ],
-  tm_u14l4:[
-    {tipo:"mcq",q:"¿Cuántas categorías de riesgo distintas detalla el Risk Disclosure oficial de Dasus?",
-     opciones:["Solo 1, el riesgo de mercado","4","12","Ninguna, no existe ese documento"],
-     correcta:2,expl:"El Risk Disclosure detalla 12 categorías: mercado, apalancamiento, funding/comisiones, precios de derivados, mercados de terceros, copy trading, Guardian, vaults/staking, tecnología, entre otras."},
-    {tipo:"tf",q:"La responsabilidad de cumplir las leyes de tu país al usar cripto es de la plataforma, no tuya.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. El propio Risk Disclosure aclara que esa responsabilidad es del usuario, no de la plataforma."},
-    {tipo:"case",q:"Vas a usar Grid Bots, Vaults y Copy Trading en Dasus. ¿Conviene leer una sola sección de riesgos o revisar cada mecanismo por separado?",
-     ctx:"Cada función tiene su propia categoría en el Risk Disclosure.",
-     opciones:["Con leer 'riesgo de mercado' una vez ya cubriste todo","Cada mecanismo tiene riesgos propios y conviene revisarlos por separado","No hace falta leer nada de esto","Solo aplica si usas apalancamiento"],
-     correcta:1,expl:"El Risk Disclosure separa categorías específicas (Guardian, vaults/staking, copy trading, etc.) porque cada mecanismo tiene riesgos distintos, no intercambiables."},
-  ],
-
-  // ══ Unidad 15 ══
-  tm_u15l1:[
-    {tipo:"mcq",q:"¿Qué es lo que realmente cambia entre inversión tradicional y cripto, según este curso?",
-     opciones:["Las reglas de riesgo y ganancia son completamente distintas","El nivel de volatilidad y la forma de custodia — las reglas de fondo son las mismas","Cripto no tiene ningún riesgo real","No hay ninguna diferencia en nada"],
-     correcta:1,expl:"El principio de riesgo/ganancia, diversificación, comisiones, etc. no cambia — solo la volatilidad y quién controla las llaves."},
-    {tipo:"case",q:"Alguien de 58 años que se retira en 3 pregunta si debería meter la misma proporción de cripto que alguien de 25 años. ¿Qué le dirías?",
-     ctx:"Aplica la misma lógica de horizonte de tiempo del Bloque 1.",
-     opciones:["Sí, exactamente la misma proporción","No — con menos tiempo por delante, conviene tolerar menos volatilidad, incluyendo menos cripto","Debería meter más cripto que el joven","La edad no tiene relación con esto"],
-     correcta:1,expl:"Misma lógica del Bloque 1: menos horizonte de tiempo, menos margen para tolerar movimientos fuertes."},
-    {tipo:"tf",q:"Cripto, al ser más volátil, requiere principios de inversión completamente distintos a los del Bloque 1.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Los mismos principios (riesgo/ganancia, diversificación, horizonte de tiempo) aplican — solo con más volatilidad de por medio."},
-  ],
-  tm_u15l2:[
-    {tipo:"mcq",q:"¿Cuál de estos SÍ debería estar en tu checklist antes de operar con dinero real?",
-     opciones:["Operar con todo tu dinero de emergencia","Tener el stop loss puesto desde antes de entrar","Ignorar los riesgos para no perder tiempo","Usar el máximo apalancamiento posible siempre"],
-     correcta:1,expl:"Definir tu salida antes de entrar es uno de los puntos clave del checklist — junto con fondos separados, red verificada y riesgos leídos."},
-    {tipo:"tf",q:"Si no puedes marcar los puntos del checklist con confianza, es buena señal esperar antes de operar con dinero real.",
-     opciones:["Verdadero","Falso"],correcta:0,expl:"Verdadero — no hay urgencia real que valga la pena saltarse la preparación básica."},
-    {tipo:"mcq",q:"¿Cuál de estos NO forma parte del checklist antes de tu primera operación real?",
-     opciones:["Fondos separados de tu día a día","Haber verificado la red del depósito","Usar el apalancamiento más alto posible para no perder tiempo","Haber leído los riesgos reales"],
-     correcta:2,expl:"Usar el máximo apalancamiento posible es justo lo opuesto a operar con cabeza — no es parte de ningún checklist responsable."},
-  ],
-  tm_u15l3:[
-    {tipo:"mcq",q:"¿Cuál de estos es un error clásico de principiante en cripto?",
-     opciones:["Revisar la red antes de depositar","Comprar por FOMO porque 'todo mundo ya se hizo rico'","Poner stop loss antes de entrar","Leer los términos antes de aceptar"],
-     correcta:1,expl:"FOMO es de los errores más comunes y más caros — comprar por emoción, justo cuando el precio ya subió mucho."},
-    {tipo:"tf",q:"Los errores de principiante en cripto son completamente distintos a los del Bloque 1 (inversión tradicional).",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. Son los mismos sesgos (FOMO, pánico, ignorar comisiones) — solo que en cripto las consecuencias llegan más rápido y sin reversa."},
-    {tipo:"case",q:"Mandaste un depósito a la red equivocada por las prisas. ¿Qué error de principiante fue?",
-     ctx:"No revisaste dos veces antes de confirmar.",
-     opciones:["FOMO","Apalancamiento excesivo","No verificar la red antes de depositar","Ignorar el funding rate"],
-     correcta:2,expl:"Es exactamente el error de la Unidad 8 lección 37 — el que no tiene reversa por diseño de la blockchain."},
-  ],
-  tm_u15l4:[
-    {tipo:"case",q:"Terminaste los Bloques 1 y 2 completos. ¿Qué certifica realmente este curso?",
-     ctx:"Repaso final de todo el curso.",
-     opciones:["Que ya eres experto y nunca vas a perder dinero","Que entiendes cómo funciona el riesgo, la custodia, las comisiones y sabes reconocer una estafa — tradicional y en cripto","Que puedes saltarte el fondo de emergencia","Que el apalancamiento alto siempre es buena idea"],
-     correcta:1,expl:"El certificado marca que entiendes los principios y los riesgos reales — no que estás exento de perder dinero si tomas malas decisiones."},
-    {tipo:"mcq",q:"¿Qué sigue después de terminar el curso completo, si alguien quiere llevar esto a la práctica con seguimiento real?",
-     opciones:["Nada más, el curso termina aquí para todos","La Maestría Dasus (Bloque 3), por aplicación","Un bloque 4 automático","Repetir el Bloque 1 otra vez"],
-     correcta:1,expl:"El Bloque 3 (Maestría) es la vía para llevar esto a la práctica real, con seguimiento — pero es por aplicación, no automático."},
-    {tipo:"tf",q:"El Bloque 3 (Maestría Dasus) usa el mismo sistema de quiz y XP que los Bloques 1 y 2.",
-     opciones:["Verdadero","Falso"],correcta:1,expl:"Falso. El Bloque 3 se evalúa por bitácora y resultados de un ciclo real, no por lecciones de quiz completadas."},
-  ],
+  "tm_u15l4": [
+    {
+      "tipo": "case",
+      "q": "Terminaste los Bloques 1 y 2 completos. ¿Qué certifica realmente este curso?",
+      "ctx": "Repaso final de todo el curso.",
+      "opciones": [
+        "Que ya eres experto y nunca vas a perder dinero",
+        "Que entiendes cómo funciona el riesgo, la custodia, las comisiones y sabes reconocer una estafa — tradicional y en cripto",
+        "Que puedes saltarte el fondo de emergencia",
+        "Que el apalancamiento alto siempre es buena idea"
+      ],
+      "correcta": 1,
+      "expl": "El certificado marca que entiendes los principios y los riesgos reales — no que estás exento de perder dinero si tomas malas decisiones."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Terminaste el curso y tienes $20,000 ahorrados. Todavía no tienes fondo de emergencia.",
+      "q": "¿Cuál es tu siguiente paso?",
+      "opciones": [
+        "Meter todo a cripto porque ya entiendo",
+        "Completar primero mi fondo de emergencia",
+        "Pedir prestado para invertir más",
+        "Buscar a quién copiarle operaciones"
+      ],
+      "correcta": 1,
+      "expl": "El orden no cambió: primero el colchón, luego lo demás."
+    },
+    {
+      "tipo": "case",
+      "ctx": "Ya tienes tu fondo de emergencia, cero deudas caras y fondos diversificados.",
+      "q": "Quieres probar cripto. ¿Cómo empiezas?",
+      "opciones": [
+        "Con una parte chica que pueda perder",
+        "Con el fondo de emergencia",
+        "Con el máximo apalancamiento",
+        "Con lo de la renta de este mes"
+      ],
+      "correcta": 0,
+      "expl": "Una parte chica, en spot y con tu lista de revisión. Así un error enseña sin arruinarte."
+    }
+  ]
 };
 
 if (typeof module !== "undefined" && module.exports) {

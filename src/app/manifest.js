@@ -1,6 +1,6 @@
 export default function manifest() {
   return {
-    name: "NiroAcademy — Dasus",
+    name: "NiroAcademy",
     short_name: "NiroAcademy",
     description: "Inversión y cripto, explicado sin choro.",
     start_url: "/",

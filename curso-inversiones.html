@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.462.0/dist/umd/lucide.js"></script>
 <style>
-/* ═══════════ TOKENS (paleta oscura/futurista tipo Dasus: negro + naranja + verde/rojo trading) ═══════════ */
+/* ═══════════ TOKENS (paleta oscura/futurista: negro + naranja + verde/rojo trading) ═══════════ */
 :root{
   --disp:'Space Grotesk','Inter',ui-sans-serif,system-ui,sans-serif; /* títulos, números: geométrica, futurista */
   --body:'Inter',ui-sans-serif,system-ui,sans-serif;                 /* texto de lectura: legible */
@@ -159,7 +159,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(
 .bloque-num{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--b-color);display:block;margin-top:14px}
 .bloque-separador h1{font-family:var(--disp);font-size:clamp(24px,7vw,32px);font-weight:700;letter-spacing:-.02em;margin:8px 0 6px;color:var(--txt)}
 .bloque-separador p{color:var(--txt-2);font-size:14px;max-width:38ch;margin:0 auto}
-.bloque-separador.gated{background:linear-gradient(180deg, rgba(255,194,75,.1), transparent 75%)}
 .bloque-nota{margin-top:14px;font-size:12.5px;color:var(--txt-3);max-width:34ch;line-height:1.6}
 
 /* ═══ CAMINITO ═══ */
@@ -545,7 +544,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(
       <div class="cert-badge" id="certBadge"></div>
       <div class="cert-eyebrow">Certificado de finalización</div>
       <h1 class="cert-titulo" id="certTitulo">Bloque 1 — Inversión tradicional</h1>
-      <p class="cert-sub" id="certSub">"Con Cabeza" · Dasus</p>
+      <p class="cert-sub" id="certSub">"Con Cabeza"</p>
       <div class="cert-linea"></div>
       <p class="cert-otorgado">Se otorga a</p>
       <p class="cert-nombre" id="certNombre">Tú</p>
@@ -584,89 +583,127 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid var(
 <script src="contenido/produccion-b1-u3-u6.js"></script>
 <script src="contenido/produccion-b2-u7.js"></script>
 <script src="contenido/produccion-b2-u8-u15.js"></script>
+<script src="contenido/produccion-nuevas.js"></script>
 <script>
 /* ═══════════════════════════════════════════════════════════
-   CONTENIDO DEL CURSO — fuente única: temario-maestro.txt (81 lecciones,
-   18 unidades, 3 bloques). Ids con prefijo tm_ + unidad + lección,
+   CONTENIDO DEL CURSO — fuente única: temario-maestro.txt (77 lecciones,
+   15 unidades, 2 bloques). Ids con prefijo tm_ + unidad + lección,
    igual convención que contenido/produccion-*.js (regla #5 de reglas.txt).
    Los títulos de TODAS las lecciones vienen del temario real, aunque
    todavía no tengan teoría/preguntas escritas (ver "próximamente" abajo).
    ═══════════════════════════════════════════════════════════ */
 const BLOQUES = {
   1:{nombre:"Inversión tradicional", apodo:'"Con Cabeza"', sub:"El piso antes de meter un peso a cripto", color:"#FF5A1F"},
-  2:{nombre:"Cripto funcional", apodo:null, sub:"De cero a operar con cabeza en Dasus", color:"#1CB0F6"},
-  3:{nombre:"Maestría Dasus", apodo:"Graduation cap", sub:"Por aplicación — se abre al terminar el curso completo", color:"#FFC24B", gated:true},
+  2:{nombre:"Cripto funcional", apodo:null, sub:"De cero a operar con cabeza", color:"#1CB0F6"},
 };
 
 function unidad(id, bloque, titulo, sub, color, icono, lecciones, extra){
   return Object.assign({id, bloque, titulo:`UNIDAD ${id}`, sub:titulo+" — "+sub, color, dark:color,
-    icono, lecciones: lecciones.map((t,i)=>({id:`tm_u${id}l${i+1}`, titulo:t}))}, extra||{});
+    icono, lecciones: lecciones.map((t,i)=>typeof t==="string" ? {id:`tm_u${id}l${i+1}`, titulo:t} : {id:t.id, titulo:t.t})}, extra||{});
 }
 
 const UNIDADES = [
-  unidad(1,1,"Antes de invertir un peso","el piso","#FF5A1F","Brain",[
-    "Tu dinero se encoge","El colchón antes que todo","Deuda cara vs. deuda barata","¿Para qué estás invirtiendo?"]),
-  unidad(2,1,"La regla que gobierna todo","riesgo y ganancia","#FF7A45","Balance scale",[
-    "Riesgo y ganancia van pegados","El interés compuesto","Diversificar: no todos los huevos en una canasta","Volatilidad no es lo mismo que perder"]),
-  unidad(3,1,"Dónde puede vivir tu dinero","tus opciones","#E0692B","Bank",[
-    "Cuenta de ahorro / CETES","Fondos indexados / ETFs","Acciones individuales","Bienes raíces","Cripto en tu portafolio"]),
-  unidad(4,1,"Cómo se ve en la práctica","manos a la obra","#D6440E","Bullseye",[
-    "Abrir tu primera cuenta de inversión","Comisiones: el ladrón silencioso","Aportar cada mes (DCA)","Rebalanceo"]),
-  unidad(5,1,"Las trampas","cuidado","#C93A1E","Warning",[
-    "Señales de estafa/pirámide","FOMO y pánico","Influencers de dinero fácil","Sesgos mentales"]),
-  unidad(6,1,"Tu plan","cierre del bloque","#B33418","Clipboard",[
-    "Arma tu regla simple","Impuestos: lo básico","Retiro: Afore vs. invertir por tu cuenta",
-    "Repaso final + certificado"], {lecciones:null}),
-
-  unidad(7,2,"Qué es cripto y por qué importa","fundamentos","#1CB0F6","Coin",[
-    "Tu dinero ya es 90% digital aunque no lo veas","Los 4 tipos de dinero digital","CBDC: cuando el gobierno hace su propia cripto",
-    "El riesgo de que todo sea digital y rastreable","Cómo protegerte: efectivo, diversificación y autocustodia",
-    "Wallets: tu wallet vs. tu cuenta en un exchange","Not your keys, not your coins","Conectar con solo un correo",
-    "INTERACCIÓN — Abre tu wallet descentralizada de verdad","INTERACCIÓN — Abre una cuenta en un exchange (CEX)",
-    "Centralizada vs. descentralizada vs. CBDC: la tabla que debes memorizar"]),
-  unidad(8,2,"Tu primer contacto con la plataforma","primeros pasos en Dasus","#1CC6C6","Key",[
-    "Getting Started: conectar, fondear, primera operación","Web Terminal vs. Lite Mode","Fondear tu cuenta",
-    "Redes y direcciones: el error que no tiene reversa","Leer tu Portfolio sin que te dé pánico",
-    "Seguridad básica: Sub-Accounts y Guardian Mode","INTERACCIÓN — Conecta tu wallet real a Dasus y haz tu primera orden"]),
-  unidad(9,2,"Spot vs. perpetuos","los dos mundos","#3B8CFF","Chart increasing",[
-    "Spot: comprar y ya","Qué es un perpetuo (perp)","Long y short: ganar cuando sube o cuando baja","Fees: el ladrón silencioso, versión cripto"]),
-  unidad(10,2,"Órdenes y ejecución","cómo operar","#7C5CFF","Level slider",[
-    "Tipos de orden: mercado, límite, stop","Take Profit / Stop Loss","Scale Orders y TWAP: entrar/salir en partes","Entry Price & PnL: cómo se calcula tu ganancia real"]),
-  unidad(11,2,"Margen y el riesgo que la gente ignora","apalancamiento","#9D7AFF","Skull",[
-    "Margen y apalancamiento","Funding Rate","Liquidación: lo que todo principiante ignora hasta que le pasa","Simulador de liquidación"]),
-  unidad(12,2,"Que tu cripto trabaje por ti","estrategias pasivas","#5B8DEF","Robot",[
-    "Grid Bots","Vaults","Staking","Copy Trading","Comunidades y Referral Program"]),
-  unidad(13,2,"Cómo funciona Dasus por dentro","arquitectura","#2E9BD6","Magnifying glass tilted left",[
-    "De dónde sale la liquidez","Quién es dueño de tu dinero","La llave de sesión (agent wallet)",
-    "El recorrido de una orden","Cómo cobra Dasus (builder codes)","La prueba de la desaparición"]),
-  unidad(14,2,"Riesgos reales y letra chica","antes de operar en serio","#4F6FE0","Shield",[
-    "Los 4 riesgos que sí existen","Estafas específicas de cripto","Sociedad vs. licencia financiera","Leer Terms of Service y Risk Disclosure"]),
-  unidad(15,2,"Tu plan para operar con cabeza","cierre del bloque","#28A9C9","Chequered flag",[
-    "Comparativa final: tradicional vs. cripto","Checklist antes de tu primera operación real","Errores de principiante",
-    "Repaso final + certificado"], {lecciones:null}),
-
-  unidad(16,3,"Tu primer ciclo de trading real, con seguimiento","práctica evaluada","#FFC24B","Notebook",[
-    "Diagnóstico inicial","Plan de trading por escrito","Bitácora de operaciones","Primer ciclo evaluado (4-6 semanas)"]),
-  unidad(17,3,"Estrategia y herramientas de nivel práctico","nivel avanzado","#FFB020","Wrench",[
-    "Arma tu propio Grid Bot o Vault","Gestión de riesgo por portafolio","Analizar tu propio funding y comisiones pagadas",
-    "(Opcional/exploratorio) Usar la API de Hyperliquid"]),
-  unidad(18,3,"Cierre de Maestría","certificación final","#E8A317","Graduation cap",[
-    "Revisión con mentor/comunidad","Certificado de Maestría Dasus"]),
+  unidad(1,1,"Antes de invertir un peso","8 lecciones","#FF5A1F","Brain",[
+    {id:"tm_u1l1", t:"Tu dinero se encoge"},
+    {id:"tm_u1l5", t:"Haz tu presupuesto en 10 minutos"},
+    {id:"tm_u1l2", t:"El colchón antes que todo"},
+    {id:"tm_u1l3", t:"Deuda cara vs. deuda barata"},
+    {id:"tm_u1l6", t:"Tarjeta de crédito: úsala sin pagar intereses"},
+    {id:"tm_u1l7", t:"Buró de Crédito: cómo cuidar tu historial"},
+    {id:"tm_u1l8", t:"Gana más: pide, vende o aprende"},
+    {id:"tm_u1l4", t:"¿Para qué estás invirtiendo?"}]),
+  unidad(2,1,"La regla que gobierna todo","4 lecciones","#FF7A45","Balance scale",[
+    {id:"tm_u2l1", t:"Riesgo y ganancia van pegados"},
+    {id:"tm_u2l2", t:"El interés compuesto"},
+    {id:"tm_u2l3", t:"Diversificar: no todos los huevos en una canasta"},
+    {id:"tm_u2l4", t:"Volatilidad no es lo mismo que perder"}]),
+  unidad(3,1,"Protege tu dinero","4 lecciones","#F2803C","Shield",[
+    {id:"tm_u19l1", t:"Dónde guardar tu ahorro sin perderlo"},
+    {id:"tm_u19l2", t:"La llamada del 'banco' y otros fraudes"},
+    {id:"tm_u19l3", t:"Seguros: cuál te hace falta"},
+    {id:"tm_u19l4", t:"Beneficiarios: que tu familia no batalle"}]),
+  unidad(4,1,"Dónde puede vivir tu dinero","7 lecciones","#E0692B","Bank",[
+    {id:"tm_u3l1", t:"CETES y cuentas de ahorro, paso a paso"},
+    {id:"tm_u3l2", t:"Fondos indexados / ETFs"},
+    {id:"tm_u3l3", t:"Acciones individuales"},
+    {id:"tm_u3l6", t:"Bonos, dividendos y FIBRAS: que te paguen seguido"},
+    {id:"tm_u3l4", t:"Bienes raíces"},
+    {id:"tm_u3l7", t:"¿Rentar o comprar casa?"},
+    {id:"tm_u3l5", t:"Cripto en tu portafolio"}]),
+  unidad(5,1,"Cómo se ve en la práctica","4 lecciones","#D6440E","Bullseye",[
+    {id:"tm_u4l1", t:"Abrir tu primera cuenta de inversión"},
+    {id:"tm_u4l2", t:"Comisiones: el ladrón silencioso"},
+    {id:"tm_u4l3", t:"Aportar cada mes (DCA)"},
+    {id:"tm_u4l4", t:"Rebalanceo"}]),
+  unidad(6,1,"Las trampas","4 lecciones","#C93A1E","Warning",[
+    {id:"tm_u5l1", t:"Señales de estafa/pirámide"},
+    {id:"tm_u5l2", t:"FOMO y pánico"},
+    {id:"tm_u5l3", t:"Influencers de dinero fácil"},
+    {id:"tm_u5l4", t:"Sesgos mentales"}]),
+  unidad(7,1,"Tu plan","4 lecciones","#B33418","Clipboard",[
+    {id:"tm_u6l1", t:"Arma tu regla simple"},
+    {id:"tm_u6l2", t:"Impuestos: lo básico"},
+    {id:"tm_u6l3", t:"Retiro: Afore vs. invertir por tu cuenta"},
+    {id:"tm_u6l4", t:"Repaso final + certificado"}]),
+  unidad(8,2,"Qué es cripto y por qué importa","10 lecciones","#1CB0F6","Coin",[
+    {id:"tm_u7l1", t:"Tu dinero ya es 90% digital"},
+    {id:"tm_u7l2", t:"Los 4 tipos de dinero digital"},
+    {id:"tm_u7l12", t:"Blockchain: una libreta que todos pueden ver"},
+    {id:"tm_u7l13", t:"Bitcoin, Ethereum, stablecoins y monedas meme"},
+    {id:"tm_u7l3", t:"CBDC: cuando el gobierno hace su propia cripto"},
+    {id:"tm_u7l4", t:"El riesgo de que todo sea digital y rastreable"},
+    {id:"tm_u7l5", t:"Cómo protegerte: efectivo, diversificación y autocustodia"},
+    {id:"tm_u7l6", t:"Wallets: tu wallet vs. tu cuenta en un exchange"},
+    {id:"tm_u7l7", t:"Not your keys, not your coins"},
+    {id:"tm_u7l11", t:"Centralizada vs. descentralizada vs. CBDC"}]),
+  unidad(9,2,"Mover cripto sin perderla","6 lecciones","#1CC6C6","Key",[
+    {id:"tm_u7l9", t:"Práctica: abre tu wallet descentralizada de verdad"},
+    {id:"tm_u7l10", t:"Práctica: abre una cuenta en un exchange centralizado (CEX)"},
+    {id:"tm_u8l3", t:"Comprar cripto y mandarla a tu wallet"},
+    {id:"tm_u8l4", t:"Redes y direcciones: el error que no tiene reversa"},
+    {id:"tm_u8l8", t:"De cripto a pesos: cómo sacar tu dinero"},
+    {id:"tm_u8l9", t:"Impuestos en cripto: guarda tus registros"}]),
+  unidad(10,2,"Spot vs. perpetuos","5 lecciones","#3B8CFF","Chart increasing",[
+    {id:"tm_u9l1", t:"Spot: comprar y ya"},
+    {id:"tm_u9l2", t:"Qué es un perpetuo (perp)"},
+    {id:"tm_u9l3", t:"Long y short: ganar cuando sube o cuando baja"},
+    {id:"tm_u8l5", t:"Ver números en rojo sin entrar en pánico"},
+    {id:"tm_u9l4", t:"Fees: el ladrón silencioso, versión cripto"}]),
+  unidad(11,2,"Órdenes y ejecución","6 lecciones","#7C5CFF","Level slider",[
+    {id:"tm_u10l1", t:"Tipos de orden: mercado, límite, stop"},
+    {id:"tm_u10l5", t:"Leer una gráfica sin adivinar"},
+    {id:"tm_u10l2", t:"Take Profit / Stop Loss"},
+    {id:"tm_u10l3", t:"Scale Orders y TWAP: entrar/salir en partes"},
+    {id:"tm_u10l4", t:"Precio de entrada y ganancia real"},
+    {id:"tm_u10l6", t:"Cuánto arriesgar en cada operación"}]),
+  unidad(12,2,"Margen y el riesgo que la gente ignora","4 lecciones","#9D7AFF","Skull",[
+    {id:"tm_u11l1", t:"Margen y apalancamiento"},
+    {id:"tm_u11l2", t:"Funding Rate"},
+    {id:"tm_u11l3", t:"Liquidación"},
+    {id:"tm_u11l4", t:"Simulador de liquidación"}]),
+  unidad(13,2,"Que tu cripto trabaje por ti","4 lecciones","#5B8DEF","Robot",[
+    {id:"tm_u12l1", t:"Grid Bots"},
+    {id:"tm_u12l2", t:"Vaults"},
+    {id:"tm_u12l3", t:"Staking"},
+    {id:"tm_u12l4", t:"Copy Trading"}]),
+  unidad(14,2,"Riesgos reales y letra chica","3 lecciones","#4F6FE0","Shield",[
+    {id:"tm_u14l1", t:"Los 4 riesgos que sí existen"},
+    {id:"tm_u14l2", t:"Estafas específicas de cripto"},
+    {id:"tm_u14l4", t:"Leer los términos y el aviso de riesgos"}]),
+  unidad(15,2,"Tu plan para operar con cabeza","4 lecciones","#28A9C9","Chequered flag",[
+    {id:"tm_u15l1", t:"Comparativa final: tradicional vs. cripto"},
+    {id:"tm_u15l2", t:"Checklist antes de tu primera operación real"},
+    {id:"tm_u15l3", t:"Errores de principiante"},
+    {id:"tm_u15l4", t:"Repaso final + certificado"}]),
 ];
+/* las que cierran un bloque se marcan como repaso final */
+["tm_u6l4","tm_u15l4"].forEach(id=>{UNIDADES.flatMap(u=>u.lecciones).find(l=>l.id===id).jefe = true;});
 
-/* las unidades 6 y 15 terminan en repaso+certificado: se marcan aparte
-   porque son lecciones reales del temario, no nodos inventados */
-UNIDADES.find(u=>u.id===6).lecciones = ["Arma tu regla simple","Impuestos: lo básico","Retiro: Afore vs. invertir por tu cuenta","Repaso final + certificado"]
-  .map((t,i)=>({id:`tm_u6l${i+1}`, titulo:t, jefe: i===3}));
-UNIDADES.find(u=>u.id===15).lecciones = ["Comparativa final: tradicional vs. cripto","Checklist antes de tu primera operación real","Errores de principiante","Repaso final + certificado"]
-  .map((t,i)=>({id:`tm_u15l${i+1}`, titulo:t, jefe: i===3}));
-UNIDADES.find(u=>u.id===18).lecciones[1].jefe = true; // Certificado de Maestría Dasus
-
-/* Contenido de producción disponible (16/81 lecciones — ver contenido/MAPA_PRODUCCION.md).
+/* Contenido de producción disponible (77/77 lecciones — ver contenido/MAPA_PRODUCCION.md).
    Todo lo que NO esté aquí se muestra como "Próximamente": nunca se inventa
    teoría o preguntas que no existen todavía (reglas.txt #2 y #7). */
-const TEORIA = Object.assign({}, TEORIA_TM_B1_U1_U2, TEORIA_TM_B1_U3_U6, TEORIA_TM_B2_U7, TEORIA_TM_B2_U8_U15);
-const PREGUNTAS = Object.assign({}, PREGUNTAS_TM_B1_U1_U2, PREGUNTAS_TM_B1_U3_U6, PREGUNTAS_TM_B2_U7, PREGUNTAS_TM_B2_U8_U15);
+const TEORIA = Object.assign({}, TEORIA_TM_B1_U1_U2, TEORIA_TM_B1_U3_U6, TEORIA_TM_B2_U7, TEORIA_TM_B2_U8_U15, TEORIA_TM_NUEVAS);
+const PREGUNTAS = Object.assign({}, PREGUNTAS_TM_B1_U1_U2, PREGUNTAS_TM_B1_U3_U6, PREGUNTAS_TM_B2_U7, PREGUNTAS_TM_B2_U8_U15, PREGUNTAS_TM_NUEVAS);
 
 
 /* ═══════════════════════════════════════════════════════════
@@ -773,13 +810,12 @@ function renderCamino(){
       bloqueActual = u.bloque;
       const info = BLOQUES[bloqueActual];
       const sep = document.createElement("div");
-      sep.className = "bloque-separador" + (info.gated ? " gated" : "");
+      sep.className = "bloque-separador";
       sep.style.setProperty("--b-color", info.color);
       sep.innerHTML = `
-        <span class="bloque-num">BLOQUE ${bloqueActual}${info.gated ? ' · <i data-lucide="lock" style="width:12px;height:12px;vertical-align:-2px"></i>' : ""}</span>
-        <h1>${info.apodo && bloqueActual!==3 ? info.apodo+" — " : ""}${info.nombre}</h1>
-        <p>${info.sub}</p>
-        ${info.gated ? `<p class="bloque-nota">No se desbloquea completando lecciones — es por aplicación, y el acceso todavía no está construido. Este tramo del camino se ve, pero se queda "Próximamente" hasta que se autorice.</p>` : ""}`;
+        <span class="bloque-num">BLOQUE ${bloqueActual}</span>
+        <h1>${info.apodo ? info.apodo+" — " : ""}${info.nombre}</h1>
+        <p>${info.sub}</p>`;
       cont.appendChild(sep);
     }
 
@@ -1075,13 +1111,13 @@ function abrirCertificado(tipo){
   const datos = {
     bloque1: {
       titulo:"Bloque 1 — Inversión tradicional",
-      sub:'"Con Cabeza" · Dasus',
+      sub:'"Con Cabeza"',
       desc:"por completar todas las lecciones de este bloque, demostrando dominio de riesgo, diversificación, comisiones, impuestos y cómo detectar una estafa antes de que sea tarde.",
       medalla:"Military medal",
     },
     curso: {
       titulo:"Con Cabeza — Curso completo",
-      sub:"Inversión tradicional + Cripto funcional · Dasus",
+      sub:"Inversión tradicional + Cripto funcional",
       desc:"por completar los Bloques 1 y 2 completos: de no saber por dónde empezar, a entender riesgo, custodia, comisiones y cómo operar con cabeza — en inversión tradicional y en cripto.",
       medalla:"Trophy",
     },
@@ -1213,13 +1249,13 @@ function construirSlidesOnboarding(){
     return `<div class="ob-bloque">
       <div class="n" style="background:${info.color}">${num}</div>
       <div><b>${info.nombre}</b><span>${unidadesDelBloque.length} unidades</span></div>
-      <em>${info.gated ? "por aplicación" : lecciones+" lecciones"}</em>
+      <em>${lecciones} lecciones</em>
     </div>`;
   }).join("");
   const slide1 = `
     <div class="ob-slide-icono">${e3d("Open book")}</div>
     <h2>Así está organizado el curso</h2>
-    <p class="ob-sub">Un solo camino, en 3 bloques: primero lo básico, luego cripto, y al final la Maestría.</p>
+    <p class="ob-sub">Un solo camino, en 2 bloques: primero lo básico y luego cripto.</p>
     ${filasBloque}`;
 
   // ── Slide 2: mecánicas del juego ──

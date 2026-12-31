@@ -1,5 +1,5 @@
 "use client";
-import { Map, Trophy, User } from "lucide-react";
+import { Map, PieChart, Trophy, User } from "lucide-react";
 
 // Bottom nav — specs de core.txt: 64px, fijo, 3 tabs. Activa: bg accent.
 // "Práctica" se quitó como pestaña propia: repasar una lección ya
@@ -7,6 +7,7 @@ import { Map, Trophy, User } from "lucide-react";
 // sin costo de corazones ni XP) — ver seleccionar() en page.js.
 const TABS = [
   { id: "aprender", Icono: Map, label: "Aprender" },
+  { id: "juego", Icono: PieChart, label: "Portafolio" },
   { id: "ranking", Icono: Trophy, label: "Ranking" },
   { id: "perfil", Icono: User, label: "Perfil" },
 ];
@@ -28,7 +29,8 @@ export default function BottomNav({ activa, onCambiar }) {
             <button
               key={id}
               onClick={() => onCambiar(id)}
-              className="flex flex-col items-center gap-1 min-w-[64px]"
+              aria-current={on ? "page" : undefined}
+              className="flex flex-col items-center justify-center gap-0.5 min-w-[72px] min-h-14"
             >
               <div
                 className={`w-9 h-9 rounded-[12px] flex items-center justify-center transition-colors ${
@@ -37,8 +39,8 @@ export default function BottomNav({ activa, onCambiar }) {
               >
                 <Icono size={17} strokeWidth={2.4} />
               </div>
-              <div className={`text-[9px] font-bold tracking-widest ${on ? "text-accent" : "text-muted"}`}>
-                {label.toUpperCase()}
+              <div className={`text-[12px] font-semibold ${on ? "text-accent" : "text-muted"}`}>
+                {label}
               </div>
             </button>
           );

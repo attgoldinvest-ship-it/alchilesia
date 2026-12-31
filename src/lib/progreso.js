@@ -1,10 +1,11 @@
 "use client";
 import { supabase } from "./supabaseClient";
 
-// Trae todas las filas de progreso del usuario, como Map<leccionId, fila>.
+// Trae el progreso como Map<leccionId, fila>. null = no se pudo leer (sin internet):
+// quien llama conserva lo que ya tenía, nunca lo borra.
 export async function cargarProgreso(userId) {
   const { data, error } = await supabase.from("progreso").select("*").eq("user_id", userId);
-  if (error) { console.warn("cargarProgreso:", error.message); return new Map(); }
+  if (error) { console.warn("cargarProgreso:", error.message); return null; }
   return new Map(data.map((f) => [f.leccion_id, f]));
 }
 
@@ -18,11 +19,13 @@ export async function guardarProgreso(userId, leccionId, { correctas, total }) {
     { onConflict: "user_id,leccion_id" }
   );
   if (error) console.warn("guardarProgreso:", error.message);
+  return !error;
 }
 
+// null = la cuenta ya no existe. undefined = no se pudo leer (sin internet).
 export async function cargarPerfil(userId) {
-  const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).single();
-  if (error) { console.warn("cargarPerfil:", error.message); return null; }
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
+  if (error) { console.warn("cargarPerfil:", error.message); return undefined; }
   return data;
 }
 
@@ -41,6 +44,13 @@ export async function ajustarCorazones(userId, delta) {
   return data?.[0] ?? null; // { corazones, corazon_perdido_en }
 }
 
+// Repasar una lección devuelve una vida (el servidor permite una cada 2 minutos).
+export async function recuperarCorazon(userId) {
+  const { data, error } = await supabase.rpc("recuperar_corazon", { uid: userId });
+  if (error) { console.warn("recuperarCorazon:", error.message); return null; }
+  return data?.[0] ?? null;
+}
+
 export async function registrarActividad(userId) {
   const { error } = await supabase.rpc("registrar_actividad", { uid: userId });
   if (error) console.warn("registrarActividad:", error.message);
@@ -49,4 +59,20 @@ export async function registrarActividad(userId) {
 export async function regenerarCorazones(userId, recargaMin = 5) {
   const { error } = await supabase.rpc("regenerar_corazones", { uid: userId, recarga_min: recargaMin });
   if (error) console.warn("regenerarCorazones:", error.message);
+}
+
+// Portafolio del juego. `ok: false` = no se pudo hablar con la base (sin
+// internet, o falta correr supabase/seguridad-y-portafolio.sql): la app
+// sigue con la copia del celular.
+export async function cargarPortafolio(userId) {
+  const { data, error } = await supabase.from("portafolios").select("estado").eq("user_id", userId).maybeSingle();
+  if (error) { console.warn("cargarPortafolio:", error.message); return { ok: false }; }
+  return { ok: true, estado: data?.estado ?? null };
+}
+
+// Devuelve lo que quedó guardado: si otro celular tenía algo más nuevo, regresa eso.
+export async function guardarPortafolio(userId, estado) {
+  const { data, error } = await supabase.from("portafolios").upsert({ user_id: userId, estado }, { onConflict: "user_id" }).select("estado").maybeSingle();
+  if (error) { console.warn("guardarPortafolio:", error.message); return { ok: false }; }
+  return { ok: true, estado: data?.estado ?? null };
 }

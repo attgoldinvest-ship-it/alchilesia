@@ -18,7 +18,7 @@ function tiempoRestante(corazonPerdidoEn, recargaMin) {
 // sigue disponible porque eso nunca cuesta corazones.
 // Contador en vivo + los 3 corazones apagados con pulso — a propósito para
 // que se sienta la urgencia de volver, mismo mecanismo que Duolingo.
-export default function SinCorazones({ corazonPerdidoEn, recargaMin = 5, onCerrar }) {
+export default function SinCorazones({ corazonPerdidoEn, recargaMin = 5, onCerrar, onRepasar }) {
   const [restante, setRestante] = useState(() => tiempoRestante(corazonPerdidoEn, recargaMin));
 
   useEffect(() => {
@@ -32,28 +32,26 @@ export default function SinCorazones({ corazonPerdidoEn, recargaMin = 5, onCerra
         <Mascota mood="triste" size={100} />
 
         <div>
-          <h1 className="text-[21px] font-[800] leading-tight">Te quedaste sin corazones</h1>
+          <h1 className="text-[21px] font-[800] leading-tight">Te quedaste sin vidas</h1>
           <p className="text-[13px] text-muted leading-relaxed mt-2">
-            Perdiste tus 3 corazones. Se recargan solos, 1 cada {recargaMin} minutos.
+            {onRepasar ? "Repasa una lección que ya hiciste y recupera una ahora mismo." : `Se recargan solas: una cada ${recargaMin} minutos.`}
           </p>
         </div>
 
         {restante && (
           <div className="flex flex-col items-center gap-1 rounded-chip bg-bg border border-[#FF3B5C]/30 px-6 py-3 w-full">
-            <span className="text-[10px] font-bold tracking-[0.14em] text-muted uppercase">Próximo corazón en</span>
+            <span className="text-[10px] font-bold tracking-[0.14em] text-muted uppercase">Próxima vida en</span>
             <span className="text-[26px] font-[800] text-[#FF3B5C] tabular-nums leading-none">{restante}</span>
           </div>
         )}
 
-        <p className="text-[12px] text-muted leading-relaxed">
-          Mientras esperas, puedes repasar lecciones que ya completaste — eso nunca cuesta corazones.
-        </p>
-
-        <button
-          onClick={onCerrar}
-          className="w-full py-3 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98]"
-        >
-          Entendido
+        {onRepasar && (
+          <button onClick={onRepasar} className="w-full py-3.5 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98]">
+            Repasar y recuperar una
+          </button>
+        )}
+        <button onClick={onCerrar} className={`w-full min-h-11 rounded-chip font-bold ${onRepasar ? "text-muted" : "bg-accent text-black"}`}>
+          {onRepasar ? "Mejor espero" : "Entendido"}
         </button>
       </div>
     </div>

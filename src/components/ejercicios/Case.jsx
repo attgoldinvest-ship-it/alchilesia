@@ -14,9 +14,6 @@ export default function Case({ pregunta, onResuelto }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="rounded-card border-l-4 border-accent bg-surface px-5 py-4">
-        <span className="text-[11px] font-bold tracking-[0.14em] text-accent uppercase">Caso</span>
-      </div>
       <div className="flex flex-col gap-2.5">
         {pregunta.opciones.map((op, i) => {
           let estado = "default";

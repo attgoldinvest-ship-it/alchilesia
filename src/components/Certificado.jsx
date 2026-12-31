@@ -13,7 +13,7 @@ const DATOS = {
   },
   curso: {
     titulo: "NiroAcademy — Curso completo",
-    sub: "Inversión tradicional + Cripto funcional · Dasus",
+    sub: "Inversión tradicional + Cripto funcional",
     desc: "por completar los Bloques 1 y 2 completos: de no saber por dónde empezar, a entender riesgo, custodia, comisiones y cómo operar con cabeza — en inversión tradicional y en cripto.",
     Icono: Trophy,
   },

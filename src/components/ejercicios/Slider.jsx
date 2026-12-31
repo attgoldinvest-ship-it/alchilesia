@@ -15,13 +15,14 @@ export default function Slider({ pregunta, onResuelto }) {
   }
 
   const u = pregunta.unidad === "$" ? "$" : "";
+  const n = (x) => x.toLocaleString("es-MX");
   const suf = pregunta.unidad && pregunta.unidad !== "$" ? " " + pregunta.unidad : "";
 
   return (
     <div className="flex flex-col gap-5">
       <div className="rounded-card bg-surface border border-border px-6 py-8 flex flex-col items-center gap-5">
         <div className="text-4xl font-[800] text-accent tabular-nums">
-          {u}{valor}{suf}
+          {u}{n(valor)}{suf}
         </div>
         <input
           type="range"
@@ -30,12 +31,14 @@ export default function Slider({ pregunta, onResuelto }) {
           step={pregunta.step}
           value={valor}
           disabled={comprobado}
-          onChange={(e) => setValor(parseInt(e.target.value))}
-          className="w-full accent-[#FF6B2D]"
+          onChange={(e) => setValor(Number(e.target.value))}
+          aria-label="Tu respuesta"
+          aria-valuetext={`${u}${n(valor)}${suf}`}
+          className="w-full h-11 accent-[#FF6B2D]"
         />
         <div className="w-full flex justify-between text-xs text-muted tabular-nums">
-          <span>{u}{pregunta.min}{suf}</span>
-          <span>{u}{pregunta.max}{suf}</span>
+          <span>{u}{n(pregunta.min)}{suf}</span>
+          <span>{u}{n(pregunta.max)}{suf}</span>
         </div>
       </div>
       <button

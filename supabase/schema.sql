@@ -1,4 +1,4 @@
--- Esquema real de Supabase para Con Cabeza (Dasus).
+-- Esquema real de Supabase para NiroAcademy.
 -- Correr una sola vez en: Project → SQL Editor → New query → pegar todo → Run.
 -- Antes de correr esto: Authentication → Providers → habilitar "Anonymous Sign-Ins".
 
@@ -294,3 +294,7 @@ drop policy if exists "perfil_privado_select_admin" on public.perfil_privado;
 create policy "perfil_privado_select_admin" on public.perfil_privado for select using (
   exists (select 1 from public.profiles p where p.id = auth.uid() and p.es_admin = true)
 );
+
+-- 6) IMPORTANTE: después de este archivo hay que correr SIEMPRE
+-- supabase/seguridad-y-portafolio.sql. Reemplaza las funciones de arriba por
+-- las versiones seguras y crea la tabla `portafolios`.

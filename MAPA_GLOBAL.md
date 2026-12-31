@@ -1,4 +1,4 @@
-# Mapa Global — Al Chile Sí Aprendo (curso de inversión de Dasus)
+# Mapa Global — Al Chile Sí Aprendo (curso de inversión)
 
 Estado real de cada parte del proyecto: qué funciona completo en esta etapa, qué es
 demo/parcial, y qué todavía no existe. Mismo formato que el mapa de DIEDYHGC.
@@ -39,9 +39,8 @@ quedaron activos en Supabase pero sin uso — no hace daño dejarlos así.
 
 | Parte | Qué es | Estado |
 |---|---|---|
-| Temario maestro (18 unidades, 84 lecciones, 3 bloques: Tradicional → Cripto → Maestría) | Fusiona inversión tradicional + cripto + Maestría Dasus (por aplicación). v2 reestructuró la Unidad 7 (8→11 lecciones) para sumar dinero digital/CBDC, verificado con fuentes reales (Nigeria eNaira, Canadá 2022, China e-CNY, Banxico) | 🟢 [temario-maestro.txt](temario-maestro.txt) |
-| Contenido de producción (teoría + banco de preguntas, formato `TEORIA`/`PREGUNTAS`) | Bloques 1 y 2 completos — 74 de 84 lecciones, todo el curso de acceso abierto. Lo de cripto/Dasus está verificado contra `dasus.gitbook.io/dasus-docs` y el PDF "Cómo funciona Dasus" | 🟢 completo (88%) — [contenido/produccion-b1-u1-u2.js](contenido/produccion-b1-u1-u2.js), [contenido/produccion-b1-u3-u6.js](contenido/produccion-b1-u3-u6.js), [contenido/produccion-b2-u7.js](contenido/produccion-b2-u7.js), [contenido/produccion-b2-u8-u15.js](contenido/produccion-b2-u8-u15.js) — detalle en [contenido/MAPA_PRODUCCION.md](contenido/MAPA_PRODUCCION.md) |
-| Bloque 3 (Maestría) | A propósito sin formato de quiz — se evalúa por bitácora/resultado real, no por lecciones. El mecanismo de acceso todavía no se construye (por aplicación) | ⚪ pendiente de que definas el mecanismo, no de contenido |
+| Temario maestro (15 unidades, 77 lecciones, 2 bloques: Tradicional → Cripto) | v4: el curso ya no depende de una plataforma específica; los casos de dinero digital siguen verificados con fuentes reales | 🟢 [temario-maestro.txt](temario-maestro.txt) |
+| Contenido de producción (teoría + banco de preguntas, formato `TEORIA`/`PREGUNTAS`) | 77 de 77 lecciones | 🟢 completo — detalle en [contenido/MAPA_PRODUCCION.md](contenido/MAPA_PRODUCCION.md) |
 | Fuente única, sin versiones sueltas | Tanto `curso-inversiones.html` como la app de React leen del mismo `temario-maestro.txt` + `contenido/produccion-*.js` — nunca hay una copia divergente | 🟢 completo |
 | Nodos sin contenido de producción | Se muestran como "Próximamente" (número apagado, no clicable) en ambas interfaces — nunca se finge teoría/quiz que no existe | 🟢 completo |
 
@@ -53,7 +52,7 @@ navegador, sin backend.
 
 | Parte | Qué hace | Estado |
 |---|---|---|
-| Camino | Una sola curva continua conectando los 84 nodos, agrupados por Bloque | 🟢 completo |
+| Camino | Una sola curva continua conectando los 77 nodos, agrupados por Bloque | 🟢 completo |
 | Motor de preguntas | 5 tipos (mcq/tf/fill/case/slider), feedback correcto/incorrecto, XP | 🟢 completo |
 | Corazones (vidas) | 3 vidas, se pierde 1 por error, se recargan solas con el tiempo (configurable en Perfil → Admin) | 🟢 completo |
 | Login (Google) | Toggle Crear cuenta / Iniciar sesión — el botón simula el login, sin Google/Supabase real detrás | 🟡 solo interfaz visual, a propósito |
@@ -70,24 +69,28 @@ nunca una copia ni datos inventados.
 |---|---|---|
 | App Shell (`TopBar`, `BottomNav`, tokens de `globals.css`) | Colores/tipografía/radios exactos de `core.txt`, íconos reales (Lucide). 3 pestañas: Aprender, Ranking, Perfil | 🟢 completo |
 | Login (`Login.jsx`) | Pantalla obligatoria al abrir sin sesión — un solo botón, "Continuar con Google" (sin modo invitado, decisión de producto) | 🟢 completo — probado en vivo (redirige de verdad a `accounts.google.com`) |
-| Tarjeta de bienvenida (`NombreUsuario.jsx`) | Orden: instrucciones (3 cortas: corazones/XP/racha) → alias (público, Ranking/Perfil, sugiere el nombre de Google) → correo (privado, `perfil_privado`) → elegir foto de perfil (10 avatares reales, ver abajo) | 🟢 completo |
+| Nombre y foto (`NombreUsuario.jsx`) | Una sola pantalla: apodo (público) y foto ya elegida que se puede cambiar. El correo se guarda aparte en `perfil_privado`. También se abre desde Perfil para editarlos | 🟢 completo |
 | Avatares (`src/lib/avatares.js`, bucket `avatars`) | 10 imágenes cyberpunk/cripto reales, comprimidas de ~2.5MB a ~20-60KB c/u (webp, recorte cuadrado), subidas a un bucket público de Supabase Storage. Se eligen en la tarjeta de bienvenida y se muestran en Perfil y Ranking | 🟢 completo — subido y verificado (URLs públicas responden 200) |
 | Cerrar sesión (`Perfil.jsx`) | Botón para salir de la cuenta de Google | 🟢 completo |
-| Camino (`Camino.jsx`) | Curva continua de los 84 nodos, títulos de unidad con su propio espacio (sin cards separadas), numeración continua 1-84, solo números en todos los estados — decisiones ya validadas contigo | 🟢 completo |
+| Camino (`Camino.jsx`) | Curva continua de los 77 nodos, títulos de unidad con su propio espacio (sin cards separadas), numeración continua 1-77, solo números en todos los estados — decisiones ya validadas contigo | 🟢 completo |
 | Constructor de 10 estilos de pregunta (`src/components/ejercicios/`) | `Mcq`, `DosCartas` (tf/duelo/versus), `Fill`, `Case`, `Slider`, `Multi`, `Order`, `Match`, `Classify`, con `Ejercicio.jsx` como despachador. Cada lección usa un solo estilo consistente (su `contenedor` en TEORIA) | 🟢 completo — `Multi` construido, sin ninguna lección asignada a ese estilo todavía |
 | Flujo de lección (`Practica.jsx`) | Teoría → preguntas → resultado — la teoría se muestra siempre, incluso en modo `repaso` (corregido: antes se saltaba en repaso, sentía que "iba directo a la pregunta"). Repaso solo cambia que no resta corazones ni vuelve a sumar XP | 🟢 completo |
 | Contraste visual de nodos (`Camino.jsx`) | "Disponible" (default) y "bloqueado de verdad" (locked) se veían casi idénticos — ambos un círculo oscuro apagado, parecía que todo estaba bloqueado. Ahora default usa un borde más claro y sólido; locked usa borde punteado | 🟢 completo |
-| Teoría (`Practica.jsx`) | Texto corrido (no cajas apiladas): concepto → aplicación → Ejemplo/Ojo-error común/Contexto con etiqueta de color en línea (azul/rojo/gris), campos opcionales — si una lección no los tiene, ese párrafo no aparece. Al final, **una sola caja resaltada**: Dato clave. Las lecciones de cripto/Dasus (Unidades 7-15) muestran además un sello "Verificado en dasus.gitbook.io" | 🟢 completo — diseño (código) y contenido ampliado (ejemplo/error/contexto) ya escritos en las 74 lecciones de las 15 unidades (Bloque 1 y 2 completos). También corregido un bug real: `<b>` en el texto se mostraba literal en vez de negritas, ahora usa `**negrita**` con un parser seguro |
-| Contenido jugable real | 63 lecciones con los 5 tipos clásicos (mcq/tf/fill/case/slider) + 11 de la Unidad 7 con los estilos nuevos | 🟢 completo |
+| Teoría (`Practica.jsx`) | Texto corrido (no cajas apiladas): concepto → aplicación → Ejemplo/Ojo-error común/Contexto con etiqueta de color en línea (azul/rojo/gris), campos opcionales — si una lección no los tiene, ese párrafo no aparece. Al final, **una sola caja resaltada**: Dato clave. | 🟢 completo — diseño (código) y contenido ampliado (ejemplo/error/contexto) ya escritos en las 77 lecciones de las 15 unidades (Bloque 1 y 2 completos). También corregido un bug real: `<b>` en el texto se mostraba literal en vez de negritas, ahora usa `**negrita**` con un parser seguro |
+| Contenido jugable real | 77 lecciones, con los tipos clásicos y los estilos nuevos en la Unidad 7 | 🟢 completo |
 | Ranking (`Ranking.jsx`) | Top 10 por XP, medallas para el 1-2-3, resalta tu fila. Sin usuarios reales todavía, muestra un preview con las 10 posiciones vacías (mismo diseño, líneas punteadas) | 🟢 completo, tabla real ya existe — esperando el primer usuario con XP |
 | Perfil (`Perfil.jsx`) | Racha/XP/vidas reales, cuenta regresiva del próximo corazón, accesos a certificados, botón "reiniciar progreso" (demo) | 🟢 completo |
-| Onboarding (`Onboarding.jsx`) | 3 pantallas portadas del HTML con datos reales del temario — se muestra una vez por navegador, no depende de Supabase | 🟢 completo |
+| Onboarding (`Onboarding.jsx`) | 3 pantallas donde la persona participa (contesta sobre inflación, falla a propósito para ver las vidas, recibe sus $100,000). Sale después de crear el nombre y se puede repetir desde Ayuda. Si se cierra a medias, sigue la próxima vez (`cc_onboarding_pendiente`) | 🟢 completo |
 | Certificado (`Certificado.jsx`) | Diploma con folio determinista + confeti. Se dispara solo al completar `tm_u6l4` (Bloque 1) o `tm_u15l4` (curso completo); vista previa desde Perfil | 🟢 completo |
 | Corazones con regeneración por tiempo | RPC `regenerar_corazones` (1 cada 30 min desde la primera vida perdida) | 🟢 completo y activo |
 | App Shell responsivo/adaptativo | TopBar/BottomNav/Practica alinean su contenido al mismo ancho máximo (480px) que el resto. Halo decorativo sutil en desktop. `env(safe-area-inset-*)` en TopBar/BottomNav/Onboarding para notch/home-indicator en PWA. Tabla del admin con scroll horizontal propio (no desborda la página). Verificado sin overflow con sonda real (`docScrollW ≤ innerWidth`) en Aprender, Onboarding, tarjeta de bienvenida y admin, y a 1200px de escritorio | 🟢 completo |
 | Feedback táctil (`active:scale`) | Todos los botones/tarjetas tocables de los 10 estilos de ejercicio, Perfil, Login, Certificado, banner de instalar y selector de avatar responden visualmente al tocarlos (antes varios no tenían ninguna reacción) | 🟢 completo |
 | PWA instalable (`manifest.js`, `sw.js`, íconos) | Manifest con íconos reales (192/512/maskable, generados con `sharp`), Service Worker con cache offline básico (network-first en navegación, cache-first en estáticos) | 🟢 completo |
-| Banner "Instalar app" (`InstalarApp.jsx`) | Captura `beforeinstallprompt` en Android/desktop; en iOS (que no dispara ese evento) muestra instrucciones manuales de "Compartir → Agregar a pantalla de inicio". Se muestra 1 vez, se guarda en localStorage que ya se vio | 🟢 completo |
+| Instalar app (`InstalarApp.jsx`) | Paso obligatorio. Botón directo si el navegador lo permite; si no, pasos numerados para iPhone, Android o computadora. Al final dice dónde está el ícono. También se abre desde Perfil | 🟢 completo |
+| Enlace abierto dentro de otra app (`AbrirEnNavegador.jsx`) | En WhatsApp, Instagram, Facebook o TikTok pide abrir en Chrome o Safari, porque ahí no funcionan Google ni la instalación. Detección en `src/lib/dispositivo.js` | 🟢 completo |
+| Ayuda y diccionario (`Ayuda.jsx`, `src/data/glosario.js`) | Se abre con el "?", al tocar racha, XP o vidas, y desde Perfil. En las lecciones las palabras del diccionario se tocan para ver su significado. Si cambia una regla de la app, hay que cambiarla también ahí | 🟢 completo |
+| Sin internet | No cierra la sesión: muestra "Intentar otra vez". Si falla al guardar una lección, se puede volver a guardar | 🟢 completo |
+| Práctica con precios en vivo (`EnVivo.jsx`) | Precios públicos de Kraken, sin clave. Compras con dinero ficticio; vive en el dispositivo | 🟢 completo |
 | Notificaciones push reales (`src/lib/push.js`, `/api/push/send`) | Web Push de verdad con llaves VAPID propias — no son notificaciones locales de mentira. Botón "Activar notificaciones" en Perfil pide permiso y guarda la suscripción en `push_subscriptions`. Dispara automático cuando los corazones pasan de <3 a 3 (llega aunque la app esté cerrada en otro dispositivo con la suscripción activa) | 🟢 completo y probado (tabla creada, RLS activo) |
 | Recordatorio diario de racha ("no has practicado hoy") | — | ⚪ pendiente — necesita un cron real (Supabase Edge Function programada) para poder avisar aunque nadie tenga la app abierta; lo que ya existe solo dispara cuando alguien SÍ está usando la app en ese momento |
 | Panel admin (`/admin`) | Pantalla separada — todos los usuarios (nombre, XP, racha, vidas, fecha de registro, días sin actividad), buscador por nombre, tarjetas de resumen (total de usuarios, con progreso, XP repartido, racha promedio). Protegida por `profiles.es_admin`, que no se puede autootorgar desde el navegador (trigger `evitar_auto_admin`, ver sección 4) | 🟢 completo — probado con la data real de `profiles` |

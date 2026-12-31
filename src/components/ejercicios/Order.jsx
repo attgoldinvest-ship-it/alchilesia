@@ -33,24 +33,26 @@ export default function Order({ pregunta, onResuelto }) {
         {pasos.map((p, i) => (
           <div
             key={p.id}
-            className="flex items-center gap-3 rounded-2xl border-2 border-border bg-surface px-4 py-3"
+            className="flex items-center gap-2.5 rounded-2xl border-2 border-border bg-surface px-3 py-2.5"
           >
             <span className="w-6 h-6 shrink-0 rounded-full bg-bg border border-border flex items-center justify-center text-xs font-bold text-muted">
               {i + 1}
             </span>
             <span className="flex-1 text-[14px]">{p.texto}</span>
-            <div className="flex flex-col gap-0.5">
+            <div className="flex gap-1 -mr-2">
               <button
                 disabled={confirmado || i === 0}
                 onClick={() => mover(i, -1)}
-                className="w-6 h-6 rounded-md bg-bg border border-border text-xs transition-transform active:scale-90 disabled:opacity-30 disabled:active:scale-100"
+                aria-label={`Subir: ${p.texto}`}
+                className="w-11 h-11 rounded-xl bg-bg border border-border text-sm transition-transform active:scale-90 disabled:opacity-30 disabled:active:scale-100"
               >
                 ▲
               </button>
               <button
                 disabled={confirmado || i === pasos.length - 1}
                 onClick={() => mover(i, 1)}
-                className="w-6 h-6 rounded-md bg-bg border border-border text-xs transition-transform active:scale-90 disabled:opacity-30 disabled:active:scale-100"
+                aria-label={`Bajar: ${p.texto}`}
+                className="w-11 h-11 rounded-xl bg-bg border border-border text-sm transition-transform active:scale-90 disabled:opacity-30 disabled:active:scale-100"
               >
                 ▼
               </button>

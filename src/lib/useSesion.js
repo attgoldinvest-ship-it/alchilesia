@@ -54,7 +54,8 @@ export function useSesion() {
       provider: "google",
       options: { redirectTo: window.location.origin },
     });
-    if (error) console.warn("Error de login con Google:", error.message);
+    if (error) { console.warn("Error de login con Google:", error.message); return { ok: false, motivo: error.message }; }
+    return { ok: true };
   }
 
   // Validación mínima a propósito (solo que tenga @) — la cuenta queda

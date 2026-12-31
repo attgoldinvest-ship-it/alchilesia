@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Flame, Gem, Heart, Medal, Trophy, Lock, LogOut, Bell, Shield } from "lucide-react";
+import { Flame, Gem, Heart, Medal, Trophy, Lock, LogOut, Bell, Shield, CircleHelp, Pencil, Smartphone, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { activarNotificaciones, notificacionesActivas, soportaPush } from "@/lib/push";
 import { urlAvatar } from "@/lib/avatares";
+import { esStandalone } from "@/lib/dispositivo";
+import { TODAS } from "@/data/temario";
 
 const RECARGA_MIN = 5;
 
@@ -17,9 +19,11 @@ function proximoCorazonTexto(perfil) {
   return `+1 en ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesion, certificadosGanados }) {
+export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesion, onEditar, onAyuda, onInstalar, certificadosGanados }) {
   const [notifEstado, setNotifEstado] = useState("idle"); // idle | pidiendo | on | off
   const [notifError, setNotifError] = useState("");
+  const [instalada, setInstalada] = useState(true);
+  useEffect(() => setInstalada(esStandalone()), []);
   const proximo = proximoCorazonTexto(perfil);
 
   // Antes esto arrancaba en "idle" siempre, aunque ya estuvieran activadas
@@ -53,17 +57,8 @@ export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesio
             (perfil?.nombre || "E")[0].toUpperCase()
           )}
         </div>
-        <p className="font-bold text-[16px]">{perfil?.nombre || "Estudiante"}</p>
-        <p className="text-[11px] text-muted">Cuenta con Google</p>
+        <h1 className="font-bold text-[20px]">{perfil?.nombre || "Estudiante"}</h1>
       </div>
-
-      <button
-        onClick={onCerrarSesion}
-        className="flex items-center justify-center gap-2 py-3 rounded-chip bg-surface border border-border text-muted text-sm font-bold transition-transform active:scale-[0.98]"
-      >
-        <LogOut size={15} />
-        Cerrar sesión
-      </button>
 
       {soportaPush() && notifEstado !== "on" && (
         <div className="flex flex-col gap-1.5">
@@ -73,14 +68,14 @@ export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesio
             className="flex items-center justify-center gap-2 py-3 rounded-chip bg-accent text-black text-sm font-bold transition-transform active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100"
           >
             <Bell size={15} />
-            {notifEstado === "pidiendo" ? "Pidiendo permiso…" : notifEstado === "off" ? "No se activaron — reintentar" : "Activar notificaciones"}
+            {notifEstado === "pidiendo" ? "Pidiendo permiso…" : notifEstado === "off" ? "No se activaron. Intentar otra vez" : "Activar notificaciones"}
           </button>
           {notifEstado === "off" && notifError && (
-            <p className="text-[11px] text-[#FF3B5C] text-center px-2">
+            <p className="text-[13px] text-[#FF6B81] text-center px-2">
               {notifError === "rechazado"
-                ? "Bloqueaste el permiso de notificaciones — actívalo desde los ajustes del navegador para este sitio."
+                ? "El permiso está bloqueado. Actívalo en los ajustes de tu celular, en notificaciones de NiroAcademy."
                 : notifError === "no-soportado"
-                ? "Este navegador no soporta notificaciones push."
+                ? "Este navegador no permite notificaciones."
                 : `Error: ${notifError}`}
             </p>
           )}
@@ -104,21 +99,24 @@ export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesio
         <BotonCertificado
           Icono={Medal}
           titulo="Bloque 1 completo"
+          falta="Termina la Unidad 7"
           ganado={!!certificadosGanados?.bloque1}
           onClick={() => onVerCertificado(certificadosGanados?.bloque1 ? "bloque1" : "preview")}
         />
         <BotonCertificado
           Icono={Trophy}
           titulo="Curso completo"
+          falta={`Termina las ${TODAS.length} lecciones`}
           ganado={!!certificadosGanados?.curso}
           onClick={() => onVerCertificado(certificadosGanados?.curso ? "curso" : "preview")}
         />
       </div>
 
-      <div className="rounded-card bg-surface border border-border px-5 py-4">
-        <p className="text-[13px] text-muted leading-relaxed">
-          Tu progreso está ligado a tu cuenta de Google — lo vas a tener en cualquier dispositivo donde inicies sesión.
-        </p>
+      <div className="rounded-card bg-surface border border-border px-4 divide-y divide-border">
+        <Opcion Icono={CircleHelp} texto="Ayuda y diccionario" onClick={onAyuda} />
+        <Opcion Icono={Pencil} texto="Cambiar nombre o foto" onClick={onEditar} />
+        {!instalada && <Opcion Icono={Smartphone} texto="Cómo instalar la app" onClick={onInstalar} />}
+        <Opcion Icono={LogOut} texto="Cerrar sesión" onClick={() => window.confirm("¿Cerrar sesión? Tu avance queda guardado en tu cuenta.") && onCerrarSesion()} />
       </div>
 
       {perfil?.es_admin && (
@@ -134,18 +132,28 @@ export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesio
   );
 }
 
+function Opcion({ Icono, texto, onClick }) {
+  return (
+    <button onClick={onClick} className="w-full min-h-14 flex items-center gap-3 text-left text-[15px] font-semibold">
+      <Icono size={18} className="text-muted shrink-0" />
+      <span className="flex-1">{texto}</span>
+      <ChevronRight size={16} className="text-muted shrink-0" />
+    </button>
+  );
+}
+
 function Stat({ icon, valor, label, sub }) {
   return (
     <div className="rounded-card bg-surface border border-border py-4 flex flex-col items-center gap-1.5">
       {icon}
       <span className="font-[800] text-[18px] tabular-nums">{valor}</span>
-      <span className="text-[9px] font-bold tracking-widest text-muted uppercase">{label}</span>
-      {sub && <span className="text-[9px] text-accent tabular-nums -mt-1">{sub}</span>}
+      <span className="text-[13px] text-muted">{label}</span>
+      {sub && <span className="text-[12px] text-accent tabular-nums">{sub}</span>}
     </div>
   );
 }
 
-function BotonCertificado({ Icono, titulo, ganado, onClick }) {
+function BotonCertificado({ Icono, titulo, falta, ganado, onClick }) {
   return (
     <button
       onClick={onClick}
@@ -156,7 +164,7 @@ function BotonCertificado({ Icono, titulo, ganado, onClick }) {
       <div className={`w-9 h-9 shrink-0 rounded-full flex items-center justify-center ${ganado ? "bg-accent text-black" : "bg-bg text-muted"}`}>
         <Icono size={16} />
       </div>
-      <span className="flex-1 text-[14px] font-semibold">{titulo}</span>
+      <span className="flex-1 text-[15px] font-semibold">{titulo}{!ganado && <span className="block text-[13px] font-normal text-muted">{falta}</span>}</span>
       {ganado ? (
         <span className="text-[11px] font-bold text-accent">Ver</span>
       ) : (

@@ -42,9 +42,9 @@ export default function Multi({ pregunta, onResuelto }) {
               key={i}
               disabled={confirmado}
               onClick={() => toggle(i)}
-              className={`px-4 py-2.5 rounded-chip border-2 text-sm font-semibold flex items-center gap-2 transition-all active:scale-95 ${clase}`}
+              className={`px-4 min-h-12 py-2.5 text-left rounded-chip border-2 text-[15px] font-semibold flex items-center gap-2 transition-all active:scale-95 ${clase}`}
             >
-              <span className={`w-4 h-4 rounded-[4px] border-2 flex items-center justify-center text-[10px] ${marcada ? "bg-accent border-accent text-black" : "border-muted"}`}>
+              <span className={`w-5 h-5 shrink-0 rounded-[4px] border-2 flex items-center justify-center text-[10px] ${marcada ? "bg-accent border-accent text-black" : "border-muted"}`}>
                 {marcada ? "✓" : ""}
               </span>
               {op}
@@ -57,7 +57,7 @@ export default function Multi({ pregunta, onResuelto }) {
         disabled={confirmado || marcadas.size === 0}
         className="w-full py-3.5 rounded-chip bg-accent text-black font-bold disabled:opacity-50"
       >
-        Confirmar selección
+        Confirmar
       </button>
     </div>
   );

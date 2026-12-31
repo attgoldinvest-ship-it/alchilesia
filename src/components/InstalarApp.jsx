@@ -1,16 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Download, Share, Sparkles, RotateCcw } from "lucide-react";
-
-function esStandalone() {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-}
-
-function esIOS() {
-  if (typeof navigator === "undefined") return false;
-  return /iphone|ipad|ipod/i.test(navigator.userAgent);
-}
+import { Check, Download, X } from "lucide-react";
+import { esStandalone, sistema } from "@/lib/dispositivo";
 
 export function yaVistoOInstalado() {
   try {
@@ -20,120 +11,106 @@ export function yaVistoOInstalado() {
   }
 }
 
-// Captura el evento beforeinstallprompt lo antes posible (antes de que el
-// usuario llegue a esta pantalla) — Chrome/Android solo lo dispara una vez
-// por carga de página, si no lo agarramos aquí arriba se pierde.
+// Chrome avisa una sola vez por carga que la app se puede instalar: hay que
+// guardarlo desde el arranque, aunque esta pantalla salga después.
 export function useCapturaInstallPrompt() {
   const [prompt, setPrompt] = useState(null);
   useEffect(() => {
-    function onBeforeInstall(e) {
-      e.preventDefault();
-      setPrompt(e);
-    }
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    return () => window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+    const guardar = (e) => { e.preventDefault(); setPrompt(e); };
+    window.addEventListener("beforeinstallprompt", guardar);
+    return () => window.removeEventListener("beforeinstallprompt", guardar);
   }, []);
   return prompt;
 }
 
-// Pantalla obligatoria — sin "ahora no": no hay forma de seguir al Camino
-// sin instalar (o confirmar que ya se instaló). Dos límites técnicos
-// reales que hay que respetar aunque sea obligatorio:
-// 1) iOS no tiene API para "instalar" ni para detectar si ya se hizo —
-//    es 100% manual (Compartir → Agregar a pantalla de inicio), así que
-//    el botón "Ya la agregué" confía en el usuario, no lo verifica.
-// 2) Si el navegador nunca disparó beforeinstallprompt (Android/desktop
-//    sin el evento — ya se instaló antes, o no cumple criterios, o un
-//    navegador que no lo soporta), bloquear sin alternativa dejaría a
-//    ese usuario sin poder entrar NUNCA — por eso hay un botón de
-//    respaldo igual de "confío en ti" para ese caso específico.
-export default function InstalarApp({ prompt, onTerminar }) {
-  const [rechazado, setRechazado] = useState(false);
-  const mostrarIOS = esIOS() && !esStandalone();
+const PASOS = {
+  ios: [
+    <>Abre esta página en <b>Safari</b>.</>,
+    <>Toca <b>Compartir</b>: el cuadro con una flecha hacia arriba. Si no lo ves, está en los tres puntos.</>,
+    <>Baja y toca <b>Agregar a inicio</b> (o “a pantalla de inicio”).</>,
+    <>Toca <b>Agregar</b>, arriba a la derecha.</>,
+  ],
+  android: [
+    <>En Chrome, toca los <b>tres puntos</b> de arriba a la derecha.</>,
+    <>Toca <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.</>,
+    <>Confirma con <b>Instalar</b>.</>,
+  ],
+  compu: [
+    <>En Chrome o Edge, busca el ícono de <b>instalar</b> al final de la barra donde va la dirección.</>,
+    <>En Safari de Mac, abre <b>Archivo</b> y elige <b>Agregar al Dock</b>.</>,
+    <>¿Usas más el celular? Entra ahí a <b>niroacademy.vercel.app</b> con la misma cuenta.</>,
+  ],
+};
+const DONDE = { ios: "Búscala en tu pantalla de inicio.", android: "Búscala en tu pantalla principal o junto a tus otras apps.", compu: "Búscala junto a tus otros programas." };
+
+// Paso obligatorio (decisión del dueño). En iPhone no hay forma de saber si ya
+// se instaló, y si Chrome no ofrece el botón tampoco: ahí se confía en la persona.
+// Con onCerrar se abre desde Perfil y sí se puede cerrar.
+export default function InstalarApp({ prompt, onTerminar, onCerrar }) {
+  const [so, setSo] = useState("otro");
+  const [rechazo, setRechazo] = useState(false);
+  const [lista, setLista] = useState(false);
+  useEffect(() => {
+    setSo(sistema());
+    const instalada = () => setLista(true);
+    window.addEventListener("appinstalled", instalada);
+    return () => window.removeEventListener("appinstalled", instalada);
+  }, []);
 
   async function instalar() {
-    if (!prompt) return;
-    prompt.prompt();
-    const { outcome } = await prompt.userChoice;
-    if (outcome === "accepted") {
-      cerrar();
-    } else {
-      // Dismissed el diálogo nativo — no hay forma de re-lanzarlo a la
-      // fuerza, así que se queda en esta pantalla y se le explica.
-      setRechazado(true);
-    }
+    // El aviso de Chrome solo se puede usar una vez; si ya se usó, quedan los pasos a mano.
+    try {
+      await prompt.prompt();
+      const { outcome } = await prompt.userChoice;
+      if (outcome === "accepted") setLista(true);
+      else setRechazo(true);
+    } catch { setRechazo(true); }
   }
-
-  function cerrar() {
+  function seguir() {
     try { localStorage.setItem("cc_instalar_visto", "1"); } catch {}
     onTerminar();
   }
 
+  // El primer paso del iPhone sobra si ya está en Safari.
+  const enSafari = so === "ios" && !/CriOS|FxiOS|EdgiOS/i.test(navigator.userAgent);
+  const pasos = (PASOS[so] || PASOS.compu).slice(enSafari ? 1 : 0);
   return (
-    <div className="fixed inset-0 z-50 bg-bg flex flex-col items-center justify-center px-8 gap-7 text-center">
-      <div className="w-20 h-20 rounded-[22px] bg-accent/15 border-2 border-accent flex items-center justify-center">
-        <Download size={32} className="text-accent" />
-      </div>
-
-      <div>
-        <div className="flex items-center justify-center gap-1.5 text-accent mb-2">
-          <Sparkles size={13} />
-          <span className="text-[11px] font-bold tracking-[0.14em] uppercase">Paso obligatorio</span>
-        </div>
-        <h1 className="text-[24px] font-[800] tracking-[-0.03em] leading-tight">Instala NiroAcademy</h1>
-        <p className="text-[13px] text-muted mt-2 max-w-[280px] mx-auto leading-relaxed">
-          Para seguir, instala la app a tu pantalla de inicio — acceso directo, funciona sin conexión, y recibe recordatorios para no perder tu racha.
-        </p>
-      </div>
-
-      <div className="w-full max-w-[320px] flex flex-col gap-3">
-        {mostrarIOS ? (
+    <div className="fixed inset-0 z-50 bg-bg overflow-y-auto" style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
+      <div className="min-h-full max-w-[400px] mx-auto px-6 py-8 flex flex-col justify-center gap-6">
+        {onCerrar && <button onClick={onCerrar} aria-label="Cerrar" className="self-end -mb-4 w-11 h-11 flex items-center justify-center text-muted"><X size={22} /></button>}
+        {lista ? (
           <>
-            <div className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-muted uppercase tracking-wide">
-              <span className="text-[14px]">🍎</span>
-              En iPhone el proceso es distinto — es manual, no hay botón de un toque
+            <Check size={52} className="text-[#4ADE80]" strokeWidth={3} />
+            <div>
+              <h1 className="text-[28px] font-[800] leading-tight tracking-[-0.03em]">Ahora ábrela desde su ícono</h1>
+              <p className="text-[16px] text-muted leading-relaxed mt-2">{DONDE[so] || DONDE.compu} Dice “NiroAcademy”.</p>
+              {so === "ios" && <p className="text-[16px] leading-relaxed mt-3">La primera vez te pedirá iniciar sesión otra vez. Usa <b>la misma cuenta</b>.</p>}
             </div>
-            <div className="rounded-card bg-surface border border-border px-4 py-3.5 text-left flex items-start gap-3">
-              <Share size={16} className="text-accent shrink-0 mt-0.5" />
-              <p className="text-[13px] text-white/90 leading-relaxed">
-                Toca el botón <b>Compartir</b> de Safari y luego <b>"Agregar a pantalla de inicio"</b>.
-              </p>
-            </div>
-            <button
-              onClick={cerrar}
-              className="w-full py-3.5 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98]"
-            >
-              Ya la agregué
-            </button>
-          </>
-        ) : prompt ? (
-          <>
-            <button
-              onClick={instalar}
-              className="w-full py-3.5 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98]"
-            >
-              Instalar ahora
-            </button>
-            {rechazado && (
-              <p className="text-[12px] text-[#FF3B5C] leading-relaxed flex items-center justify-center gap-1.5">
-                <RotateCcw size={12} />
-                Necesitas aceptar la instalación para continuar.
-              </p>
-            )}
+            <button onClick={seguir} className="w-full min-h-12 rounded-chip bg-surface border-2 border-border font-bold">Seguir aquí por ahora</button>
           </>
         ) : (
           <>
-            <div className="rounded-card bg-surface border border-border px-4 py-3.5 text-left">
-              <p className="text-[13px] text-white/90 leading-relaxed">
-                Busca <b>"Instalar app"</b> o <b>"Agregar a pantalla de inicio"</b> en el menú de tu navegador (⋮ o ⋯).
-              </p>
+            <div className="flex flex-col gap-4">
+              <img src="/icon-192.png" alt="" className="w-20 h-20" />
+              <h1 className="text-[28px] font-[800] leading-tight tracking-[-0.03em]">{onCerrar ? "Instala la app" : "Último paso: instala la app"}</h1>
+              <p className="text-[16px] text-muted leading-relaxed -mt-2">Así entras con un toque y te avisamos antes de perder tu racha. Ocupa muy poco espacio.</p>
             </div>
-            <button
-              onClick={cerrar}
-              className="w-full py-3.5 rounded-chip bg-accent text-black font-bold transition-transform active:scale-[0.98]"
-            >
-              Ya la instalé
-            </button>
+            {prompt && !rechazo ? (
+              <button onClick={instalar} className="w-full min-h-12 rounded-chip bg-accent text-black font-bold flex items-center justify-center gap-2"><Download size={18} />Instalar ahora</button>
+            ) : (
+              <>
+                {rechazo && <p role="alert" className="text-[15px] font-bold text-[#FF6B81]">No se instaló. Puedes hacerlo así:</p>}
+                <ol className="flex flex-col gap-4">
+                  {pasos.map((p, i) => (
+                    <li key={i} className="flex items-start gap-3 text-[16px] leading-relaxed">
+                      <span className="w-7 h-7 shrink-0 rounded-full bg-accent text-black text-[14px] font-[800] flex items-center justify-center">{i + 1}</span>
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ol>
+                <button onClick={() => setLista(true)} className="w-full min-h-12 rounded-chip bg-accent text-black font-bold">Ya la instalé</button>
+              </>
+            )}
           </>
         )}
       </div>

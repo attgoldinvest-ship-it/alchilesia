@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "NiroAcademy — Dasus",
+  title: "NiroAcademy",
   description: "Invertir y cripto, explicado sin choro.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {

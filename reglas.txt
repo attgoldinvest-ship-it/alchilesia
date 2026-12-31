@@ -1,4 +1,4 @@
-## REGLAS DEL DESARROLLO — proyecto Dasus (curso + plataforma)
+## REGLAS DEL DESARROLLO — proyecto NiroAcademy (curso)
 
 Reglas de trabajo para cualquiera que edite este proyecto (yo incluido).
 No es documentación del producto — es CÓMO se trabaja aquí. Se actualiza
@@ -15,15 +15,13 @@ cuando se detecta un problema real, no por anticipado.
 - Antes de borrar algo que no creaste tú en esta sesión, revisa qué es y
   avisa — no asumas que ya no sirve.
 
-### 2. Nunca inventar contenido de Dasus
+### 2. Nunca inventar datos
 
-- Cualquier dato de la plataforma (comisiones, features, arquitectura,
-  nombres de producto) se verifica contra `dasus.gitbook.io/dasus-docs` o
-  el PDF oficial ANTES de escribirlo — nunca por memoria ni suposición.
-- Si algo no está confirmado en una fuente real, se marca explícitamente
-  como "por definir" o "pendiente de decidir" — no se rellena a ciegas.
-- Cifras exactas (comisiones, topes, %) se citan tal cual aparecen en la
-  fuente, con la fuente anotada.
+- Cualquier dato concreto (comisiones, topes, plazos, leyes, casos reales) se
+  verifica en una fuente real ANTES de escribirlo, y se anota la fuente.
+- Si algo no está confirmado, se marca como "por definir" o se presenta como
+  ejemplo ("una plataforma cobra 0.05%"), nunca como dato de una empresa.
+- El curso no depende de ninguna plataforma: enseña conceptos generales.
 
 ### 3. Numeración continua, siempre verificada
 
@@ -45,9 +43,6 @@ cuando se detecta un problema real, no por anticipado.
 - Las lecciones tipo "INTERACCIÓN" son ejercicios funcionales (algo que el
   alumno hace de verdad), no solo teoría — llevan pasos numerados cuando
   aplica.
-- El Bloque 3 (Maestría) usa un formato distinto a propósito — tareas
-  cortas, sin "Ejemplo", evaluadas por resultado real, no por quiz. Esto
-  se explica en el propio bloque, no se asume que se entiende solo.
 
 ### 5. Contenido de producción (teoría + preguntas jugables)
 
@@ -57,14 +52,13 @@ cuando se detecta un problema real, no por anticipado.
   primera lección de la Unidad 7 — NO el número absoluto del temario
   maestro). Esto es a propósito: si el temario se renumera globalmente
   (ya pasó una vez, con v2), los archivos de producción no necesitan
-  tocarse mientras el orden relativo dentro de cada unidad no cambie.
-- Cada lección de TEORIA lleva un campo `contenedor` (uno de los 10 estilos
-  del constructor en React: clasico/pareja/caso/duelo/orden/slider/multi/
-  classify/interaccion). **Todas las preguntas de esa lección usan ese
-  mismo `tipo`** — no se mezclan estilos distintos dentro de un mismo nodo
-  (un nodo, un estilo visual consistente). Corregido 28 sep. 2026: antes se
-  variaba el tipo pregunta a pregunta dentro de la misma lección — eso ya
-  no aplica.
+  tocarse. Desde v3 una lección puede mostrarse en otra unidad: conserva su
+  id y se escribe `{ id, t }` en `src/data/temario.js`.
+- Desde v4 una lección puede mezclar tipos de pregunta: lo importante es que
+  al menos dos pidan decidir o calcular en una situación nueva.
+- Cada lección lleva `haz` ("Hazlo hoy"): una acción chica, gratis y segura.
+- La última lección de cada unidad trae un caso que junta lo visto.
+- `temario-maestro.txt` se genera del contenido: no se edita a mano.
 - Mínimo 3 preguntas por lección para contenedores de pregunta
   independiente (clasico/caso/duelo/interaccion). Para contenedores de
   "bloque único" (pareja/orden/clasificar), donde una sola pregunta ya
@@ -76,9 +70,6 @@ cuando se detecta un problema real, no por anticipado.
 
 ### 6. No construir lo que no se ha autorizado
 
-- El mecanismo de aplicación/acceso a la Maestría Dasus NO se construye
-  hasta que se autorice explícitamente — se deja el contenido ordenado,
-  nada más.
 - Cambios de alcance grande (ej. "hazlo un tema de aplicación exclusiva")
   se confirman con el usuario antes de ejecutarlos si hay ambigüedad real
   sobre qué tan lejos llevarlos.

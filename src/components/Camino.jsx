@@ -1,5 +1,5 @@
 "use client";
-import { memo, useMemo } from "react";
+import { memo, useEffect, useMemo, useRef } from "react";
 
 // Un solo camino continuo para TODO el curso — sin tarjetas separando
 // unidades (el usuario lo pidió explícito: "se ven separadas las cards,
@@ -28,7 +28,7 @@ function construirItems(unidades) {
       items.push({
         tipo: "nodo",
         leccion: l,
-        numero: indiceGlobal, // numeración continua 1..84 de todo el curso, no por unidad
+        numero: indiceGlobal, // numeración continua 1..N de todo el curso, no por unidad
         top: y,
         left: LADOS[(indiceGlobal - 1) % 3],
       });
@@ -55,7 +55,7 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, anchoBox = 4
   // renders, así que esto se calcula UNA sola vez en vez de en cada
   // render del padre (ej. cada 30s por el sondeo de corazones, o cada
   // vez que se toca cualquier otra parte de la app). Antes recalculaba
-  // las posiciones de los 84 nodos siempre, aunque nada hubiera cambiado.
+  // las posiciones de los nodos siempre, aunque nada hubiera cambiado.
   const { items, alto } = useMemo(() => construirItems(unidades), [unidades]);
   const nodos = useMemo(() => items.filter((i) => i.tipo === "nodo"), [items]);
   const puntosPx = useMemo(
@@ -63,13 +63,20 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, anchoBox = 4
     [nodos, anchoBox]
   );
 
+  // Al entrar, baja hasta la lección que sigue (con el camino largo había que buscarla).
+  const cajaRef = useRef(null);
+  const activa = nodos.findIndex((n) => estadoDe(n.leccion) === "active");
+  useEffect(() => {
+    if (activa > 1) cajaRef.current?.querySelector('[data-activa="true"]')?.scrollIntoView({ block: "center" });
+  }, [activa]);
+
   let ultimaHechaIdx = -1;
   nodos.forEach((n, i) => {
     if (estadoDe(n.leccion) === "done") ultimaHechaIdx = i;
   });
 
   return (
-    <div className="relative mx-auto" style={{ height: alto, maxWidth: anchoBox }}>
+    <div ref={cajaRef} className="relative mx-auto" style={{ height: alto, maxWidth: anchoBox }}>
       <svg
         className="absolute inset-0 w-full h-full pointer-events-none"
         viewBox={`0 0 ${anchoBox} ${alto}`}
@@ -113,7 +120,7 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, anchoBox = 4
   );
 }
 
-// memo() — sin esto, los 84 nodos se volvían a renderizar completos cada
+// memo() — sin esto, los nodos se volvían a renderizar completos cada
 // vez que el padre lo hacía (ej. cada 30s por el sondeo de corazones),
 // aunque su propio estado/número no hubiera cambiado en absoluto. Ahora
 // React se salta el re-render de un nodo si sus props son las mismas —
@@ -123,7 +130,6 @@ const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar }) {
   // Siempre muestra el número — decisión ya validada con el usuario en el
   // prototipo HTML ("solo números", extendido a todos los estados incluido
   // el bloqueado). El estado se comunica por color/borde, no por ícono.
-  const deshabilitado = estado === "locked";
   const onClick = () => onSeleccionar(leccion);
   const base = "w-14 h-14 rounded-full flex items-center justify-center text-lg font-bold border-2 shadow-[0_8px_24px_rgba(0,0,0,0.5)] transition-transform hover:scale-105 tabular-nums";
   const porEstado = {
@@ -137,10 +143,10 @@ const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar }) {
   };
 
   return (
-    <button onClick={onClick} disabled={deshabilitado} className="flex flex-col items-center gap-2">
+    <button onClick={onClick} aria-disabled={estado === "locked"} data-activa={estado === "active"} aria-label={`Lección ${numero}: ${leccion.titulo}. ${{ done: "Terminada, puedes repasarla", active: "Es la que sigue", default: "Disponible", locked: "Bloqueada" }[estado]}`} className="flex flex-col items-center gap-2">
       <div className={`${base} ${porEstado[estado]}`}>{numero}</div>
-      <div className="text-[10px] font-bold tracking-widest text-center text-muted">
-        {String(numero).padStart(2, "0")}
+      <div className="h-4 text-[13px] font-bold text-center text-accent">
+        {estado === "active" ? "Sigue" : ""}
       </div>
     </button>
   );

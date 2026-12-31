@@ -10,9 +10,9 @@ import { admin, enviarPushAUsuario } from "@/lib/server/pushAdmin";
 // mensaje, el que más aplica a su situación real.
 function diasInactivo(ultimaActividad) {
   if (!ultimaActividad) return null;
-  const hoy = new Date();
-  const ultima = new Date(ultimaActividad + "T00:00:00");
-  return Math.floor((hoy.setHours(0, 0, 0, 0) - ultima.getTime()) / 86400000);
+  // El día se cuenta con hora del centro de México, igual que la racha en la base.
+  const hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
+  return Math.round((Date.parse(hoy) - Date.parse(ultimaActividad)) / 86400000);
 }
 
 export async function GET(req) {

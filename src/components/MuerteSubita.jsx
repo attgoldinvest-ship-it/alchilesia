@@ -4,18 +4,10 @@ import { Flame, Heart } from "lucide-react";
 import Ejercicio from "./ejercicios/Ejercicio";
 import Mascota from "./Mascota";
 import { PREGUNTAS } from "@/data/contenido";
-import { sumarXp, ajustarCorazones } from "@/lib/progreso";
+import { barajar, mezclarOpciones } from "@/lib/preguntas";
+import { sumarXp } from "@/lib/progreso";
 
 const SEGUNDOS_POR_PREGUNTA = 12;
-
-function barajar(arr) {
-  const copia = [...arr];
-  for (let i = copia.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copia[i], copia[j]] = [copia[j], copia[i]];
-  }
-  return copia;
-}
 
 // Pantalla de invitación — se muestra una vez por cada múltiplo de 5 días
 // de racha (ver el useEffect en page.js que la dispara).
@@ -31,7 +23,7 @@ export function InvitacionMuerteSubita({ racha, onAceptar, onRechazar }) {
         <div>
           <h1 className="text-[21px] font-[800] leading-tight">¡Racha de {racha} días! 🔥</h1>
           <p className="text-[13px] text-muted leading-relaxed mt-2">
-            Desbloqueaste <b className="text-white">Muerte Súbita</b>: preguntas al azar de todo lo que ya aprendiste, {SEGUNDOS_POR_PREGUNTA}s cada una. Usa tus corazones reales — si los pierdes todos, el reto se acaba ahí. Una vez dentro, no hay vuelta atrás hasta terminarlo.
+            Desbloqueaste <b className="text-white">Muerte Súbita</b>: preguntas al azar de todo lo que ya aprendiste, {SEGUNDOS_POR_PREGUNTA}s cada una. Tienes 3 vidas solo para el reto: no gastas las del curso.
           </p>
         </div>
         <div className="w-full flex flex-col gap-2.5">
@@ -53,18 +45,13 @@ export function InvitacionMuerteSubita({ racha, onAceptar, onRechazar }) {
   );
 }
 
-// El reto — usa los MISMOS 3 corazones de todo el juego (no un conteo
-// aparte): cada error o cada timer agotado cuesta un corazón real vía la
-// misma RPC que usa Practica.jsx. Si llegan a 0, el reto termina ahí
-// mismo — el riesgo es real, no cosmético. Sin botón de cerrar mientras
-// está en curso: una vez aceptado, se compromete hasta perder o sobrevivir
-// todo el pool. onCerrar solo se llama al terminar (perdió o sobrevivió),
-// nunca antes.
-export default function MuerteSubita({ userId, completadas, corazonesIniciales = 3, corazonPerdidoEnInicial = null, onCerrar }) {
+// El reto tiene sus propias 3 vidas: perder aquí nunca te impide seguir estudiando.
+// El reloj se detiene al responder, para leer la explicación con calma.
+export default function MuerteSubita({ userId, completadas, onCerrar }) {
   const [preguntas] = useState(() => {
     const pool = [];
     for (const leccionId of completadas) {
-      for (const p of PREGUNTAS[leccionId] || []) pool.push(p);
+      for (const p of PREGUNTAS[leccionId] || []) pool.push(mezclarOpciones(p));
     }
     return barajar(pool).slice(0, 15);
   });
@@ -73,8 +60,8 @@ export default function MuerteSubita({ userId, completadas, corazonesIniciales =
   const [terminado, setTerminado] = useState(false); // false | "perdio" | "sobrevivio"
   const [guardando, setGuardando] = useState(false);
   const [xpGanado, setXpGanado] = useState(0);
-  const [corazonesLocal, setCorazonesLocal] = useState(corazonesIniciales);
-  const [corazonPerdidoEnLocal, setCorazonPerdidoEnLocal] = useState(corazonPerdidoEnInicial);
+  const [corazonesLocal, setCorazonesLocal] = useState(3);
+  const [respondida, setRespondida] = useState(false);
   const [segundosLeft, setSegundosLeft] = useState(SEGUNDOS_POR_PREGUNTA);
   const procesandoRef = useRef(false);
 
@@ -88,14 +75,19 @@ export default function MuerteSubita({ userId, completadas, corazonesIniciales =
   useEffect(() => {
     if (terminado) return;
     setSegundosLeft(SEGUNDOS_POR_PREGUNTA);
+    setRespondida(false);
+  }, [idx, terminado]);
+
+  useEffect(() => {
+    if (terminado || respondida) return;
     const id = setInterval(() => {
       setSegundosLeft((s) => Math.max(0, s - 1));
     }, 1000);
     return () => clearInterval(id);
-  }, [idx, terminado]);
+  }, [idx, terminado, respondida]);
 
   useEffect(() => {
-    if (segundosLeft === 0 && !terminado) continuar(false);
+    if (segundosLeft === 0 && !terminado && !respondida) continuar(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [segundosLeft]);
 
@@ -107,10 +99,8 @@ export default function MuerteSubita({ userId, completadas, corazonesIniciales =
     if (ok) setCorrectas(correctasFinal);
 
     if (!ok) {
-      const real = userId ? await ajustarCorazones(userId, -1) : null;
-      const restantes = real ? real.corazones : Math.max(0, corazonesLocal - 1);
+      const restantes = corazonesLocal - 1;
       setCorazonesLocal(restantes);
-      if (real?.corazon_perdido_en) setCorazonPerdidoEnLocal(real.corazon_perdido_en);
 
       if (restantes <= 0) {
         const xp = correctasFinal * 3;
@@ -136,7 +126,7 @@ export default function MuerteSubita({ userId, completadas, corazonesIniciales =
   }
 
   function salir() {
-    onCerrar({ corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal });
+    onCerrar();
   }
 
   if (!preguntas.length) {
@@ -181,18 +171,18 @@ export default function MuerteSubita({ userId, completadas, corazonesIniciales =
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-6 max-w-[480px] w-full mx-auto">
-        {!terminado && <Ejercicio key={idx} pregunta={preguntas[idx]} onContinuar={continuar} />}
+        {!terminado && <Ejercicio key={idx} pregunta={preguntas[idx]} onContinuar={continuar} onRespondido={() => setRespondida(true)} />}
 
         {terminado === "perdio" && (
           <div className="flex flex-col items-center text-center gap-4 pt-16">
             <Mascota mood="triste" size={100} />
-            <h1 className="text-[24px] font-[800]">Te quedaste sin corazones</h1>
+            <h1 className="text-[24px] font-[800]">Se acabó el reto</h1>
             <p className="text-muted text-[15px]">
               {correctas} de {preguntas.length} correctas
               {xpGanado > 0 && ` · +${xpGanado} XP`}
             </p>
             <p className="text-[12px] text-muted max-w-[280px] leading-relaxed">
-              Tus 3 corazones se recargan solos con el tiempo, igual que en el resto del curso.
+              Tus vidas del curso siguen intactas.
             </p>
             <button onClick={salir} className="w-full py-3.5 rounded-chip bg-accent text-black font-bold mt-4">
               Volver al curso
