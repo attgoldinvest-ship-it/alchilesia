@@ -134,6 +134,13 @@ export const UNIDADES = [
 
 export const TODAS = UNIDADES.flatMap((u) => u.lecciones.map((l) => ({ ...l, unidad: u })));
 
+// La que sigue: después de la más avanzada, o si no, la primera que falte.
+// Las lecciones que se agregan en medio no regresan a quien ya pasó por ahí.
+export function siguienteDe(hechas) {
+  const tope = TODAS.reduce((m, l, i) => (hechas.has(l.id) ? i : m), -1);
+  return TODAS.find((l, i) => i > tope && !hechas.has(l.id)) || TODAS.find((l) => !hechas.has(l.id));
+}
+
 // ids con contenido de producción real (teoría + preguntas) ya escrito —
 // ver contenido/MAPA_PRODUCCION.md. El resto se muestra como "Próximamente",
 // nunca se inventa contenido que todavía no existe (regla #2/#7).

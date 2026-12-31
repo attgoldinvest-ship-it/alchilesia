@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Mcq from "./Mcq";
 import DosCartas from "./DosCartas";
 import Fill from "./Fill";
@@ -54,6 +54,14 @@ export default function Ejercicio({ pregunta, onContinuar, onRespondido, nota })
   const enviado = useRef(false); // dos toques en "Continuar" cuentan como uno
   const [ok, setOk] = useState(null); // null = sin responder, true/false = resultado
 
+  // Que la explicación y el botón se vean sin tener que bajar.
+  const boton = useRef(null);
+  useEffect(() => {
+    if (ok === null) return;
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    boton.current?.scrollIntoView({ block: "end", behavior: quieto ? "auto" : "smooth" });
+  }, [ok]);
+
   const Comp = COMPONENTES[pregunta.tipo] || Mcq;
   const mostrarQ = pregunta.tipo !== "fill"; // fill ya muestra la frase con el hueco
 
@@ -87,15 +95,16 @@ export default function Ejercicio({ pregunta, onContinuar, onRespondido, nota })
           <div>
             <b className="block text-[14px] mb-1">{ok ? "¡Correcto!" : "No es esa"}</b>
             <p className="text-[14px] text-white/85 leading-relaxed">{pregunta.expl}</p>
-            {!ok && nota && <p className="text-[13px] font-bold mt-2">{nota}</p>}
+            {!ok && nota && <p className="text-[15px] font-bold mt-2.5 flex items-start gap-2">{nota}</p>}
           </div>
         </div>
       )}
 
       {ok !== null && (
         <button
+          ref={boton}
           onClick={() => { if (enviado.current) return; enviado.current = true; onContinuar(ok); }}
-          className={`w-full py-3.5 rounded-chip font-bold ${ok ? "bg-[#4ADE80] text-black" : "bg-[#FF3B5C] text-white"}`}
+          className={`w-full py-3.5 scroll-mb-6 rounded-chip font-bold ${ok ? "bg-[#4ADE80] text-black" : "bg-[#FF3B5C] text-white"}`}
         >
           Continuar
         </button>

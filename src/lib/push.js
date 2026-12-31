@@ -64,6 +64,8 @@ export async function activarNotificaciones(userId) {
       { onConflict: "endpoint" }
     );
     if (error) return { ok: false, motivo: error.message };
+    // Una de prueba: confirma que sí llegan.
+    enviarPush(userId, { title: "Listo, así te avisaremos 🔔", body: "Tu lección del día, tus giros y tu racha.", url: "/" });
     return { ok: true };
   } catch (e) {
     // Antes esto no se capturaba en ningún lado — si subscribe() lanzaba

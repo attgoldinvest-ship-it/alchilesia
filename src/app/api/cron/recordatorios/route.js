@@ -1,74 +1,44 @@
 import { admin, enviarPushAUsuario } from "@/lib/server/pushAdmin";
+import { mensajePara } from "@/lib/server/recordatorios";
 
-// Cron diario (ver vercel.json) — manda recordatorios ESTRATÉGICOS según
-// qué tan inactivo está cada usuario, no un mensaje genérico para todos:
-//   - Racha en riesgo (practicó ayer, no hoy, racha>0): urgencia alta,
-//     se pierde esta misma noche si no entra.
-//   - Inactivo 3-6 días: invitación suave a retomar.
-//   - Inactivo 7+ días: reenganche, más directo.
-// Nunca manda más de un recordatorio por usuario por corrida — un solo
-// mensaje, el que más aplica a su situación real.
-function diasInactivo(ultimaActividad) {
-  if (!ultimaActividad) return null;
-  // El día se cuenta con hora del centro de México, igual que la racha en la base.
-  const hoy = new Date().toLocaleDateString("en-CA", { timeZone: "America/Mexico_City" });
-  return Math.round((Date.parse(hoy) - Date.parse(ultimaActividad)) / 86400000);
-}
+// Recordatorios (ver vercel.json, horas del centro de México):
+//   manana 9:00  → la lección que le toca, por su nombre
+//   tarde  14:00 → un giro sin usar, o le falta una lección para la ruleta
+//   noche  20:00 → racha a punto de perderse
+// Nunca a quien ya terminó una lección hoy (salvo el giro). Quien lleva días
+// sin entrar recibe cada vez menos, y después de 60 días ninguno.
+const TURNOS = new Set(["manana", "tarde", "noche"]);
 
 export async function GET(req) {
-  // Vercel Cron manda este header automático en producción; también se
-  // acepta el CRON_SECRET como query param para poder probarlo a mano.
-  const auth = req.headers.get("authorization");
-  const esVercelCron = auth === `Bearer ${process.env.CRON_SECRET}`;
+  // Vercel Cron manda este encabezado; el secreto en la URL es para probar a mano.
   const url = new URL(req.url);
-  const secretoManual = url.searchParams.get("secret") === process.env.CRON_SECRET;
-  if (!esVercelCron && !secretoManual) {
+  const secreto = process.env.CRON_SECRET;
+  if (!secreto || (req.headers.get("authorization") !== `Bearer ${secreto}` && url.searchParams.get("secret") !== secreto)) {
     return Response.json({ error: "No autorizado" }, { status: 401 });
   }
+  const turno = url.searchParams.get("turno") || "noche";
+  if (!TURNOS.has(turno)) return Response.json({ error: "Turno desconocido" }, { status: 400 });
 
-  const { data: usuarios, error } = await admin
-    .from("profiles")
-    .select("id, nombre, racha, ultima_actividad")
-    .neq("nombre", "Estudiante"); // cuentas que nunca completaron el registro, se saltan
-  if (error) return Response.json({ error: error.message }, { status: 500 });
-
-  // Solo a quien de verdad tiene una suscripción push activa — evita
-  // consultas de más para el resto.
-  const { data: subs } = await admin.from("push_subscriptions").select("user_id");
-  const conPush = new Set((subs || []).map((s) => s.user_id));
-
-  let enviados = { rachaEnRiesgo: 0, inactivo3: 0, inactivo7: 0 };
-
-  await Promise.all(
-    usuarios
-      .filter((u) => conPush.has(u.id))
-      .map(async (u) => {
-        const d = diasInactivo(u.ultima_actividad);
-
-        if (d === 1 && u.racha > 0) {
-          await enviarPushAUsuario(u.id, {
-            title: `🔥 Tu racha de ${u.racha} días está en riesgo`,
-            body: "No has practicado hoy — entra antes de medianoche para no perderla.",
-            url: "/",
-          });
-          enviados.rachaEnRiesgo++;
-        } else if (d !== null && d >= 7) {
-          await enviarPushAUsuario(u.id, {
-            title: "Te extrañamos en NiroAcademy 👋",
-            body: `${u.nombre}, llevas ${d} días sin entrar — retoma donde te quedaste, no se te olvide lo que ya aprendiste.`,
-            url: "/",
-          });
-          enviados.inactivo7++;
-        } else if (d !== null && d >= 3) {
-          await enviarPushAUsuario(u.id, {
-            title: "¿Seguimos con el curso? 📚",
-            body: "Unos minutos hoy bastan para no perder el hilo.",
-            url: "/",
-          });
-          enviados.inactivo3++;
-        }
-      })
-  );
-
-  return Response.json({ ok: true, enviados });
+  // Solo quien tiene avisos activos y ya puso su nombre.
+  const { data: subs, error: e1 } = await admin.from("push_subscriptions").select("user_id");
+  if (e1) return Response.json({ error: e1.message }, { status: 500 });
+  const ids = [...new Set(subs.map((s) => s.user_id))];
+  let enviados = 0;
+  // En grupos chicos: cabe en los límites de filas y de tiempo.
+  for (let i = 0; i < ids.length; i += 10) {
+    const grupo = ids.slice(i, i + 10);
+    const [perfiles, avance, juegos] = await Promise.all([
+      admin.from("profiles").select("id, nombre, racha, ultima_actividad, created_at").in("id", grupo).neq("nombre", "Estudiante"),
+      admin.from("progreso").select("user_id, leccion_id").in("user_id", grupo).eq("completada", true),
+      turno === "tarde" ? admin.from("portafolios").select("user_id, estado").in("user_id", grupo) : { data: [] },
+    ]);
+    if (perfiles.error || avance.error) return Response.json({ error: (perfiles.error || avance.error).message, enviados }, { status: 500 });
+    const n = await Promise.all(perfiles.data.map(async (u) => {
+      const hechas = new Set(avance.data.filter((f) => f.user_id === u.id).map((f) => f.leccion_id));
+      const m = mensajePara(turno, { u, hechas, juego: juegos.data?.find((j) => j.user_id === u.id)?.estado });
+      return m && (await enviarPushAUsuario(u.id, m)) ? 1 : 0;
+    }));
+    enviados += n.reduce((a, b) => a + b, 0);
+  }
+  return Response.json({ ok: true, turno, enviados });
 }

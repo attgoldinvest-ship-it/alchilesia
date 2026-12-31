@@ -1,8 +1,7 @@
 {
   "crons": [
-    {
-      "path": "/api/cron/recordatorios",
-      "schedule": "0 2 * * *"
-    }
+    { "path": "/api/cron/recordatorios?turno=manana", "schedule": "0 15 * * *" },
+    { "path": "/api/cron/recordatorios?turno=tarde", "schedule": "0 20 * * *" },
+    { "path": "/api/cron/recordatorios?turno=noche", "schedule": "0 2 * * *" }
   ]
 }

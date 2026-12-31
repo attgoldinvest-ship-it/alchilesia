@@ -2,7 +2,7 @@
 // Versión del caché subida a propósito — fuerza a los dispositivos ya
 // instalados a tomar esta versión nueva del SW (y de este archivo) en su
 // próxima apertura, en vez de seguir sirviendo una copia vieja cacheada.
-const CACHE = "cc-v4";
+const CACHE = "cc-v5";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -65,6 +65,8 @@ self.addEventListener("push", (event) => {
       body: datos.body,
       icon: "/icon-192.png",
       badge: "/icon-192.png",
+      tag: "recordatorio", // el nuevo reemplaza al anterior: no se amontonan
+      renotify: true,
       data: { url: datos.url || "/" },
     })
   );
@@ -76,7 +78,10 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: "window" }).then((clientsArr) => {
       const existente = clientsArr.find((c) => c.url.includes(self.location.origin));
-      if (existente) return existente.focus();
+      if (existente) {
+        existente.postMessage({ ir: new URL(url, self.location.origin).searchParams.get("ir") });
+        return existente.focus();
+      }
       return self.clients.openWindow(url);
     })
   );

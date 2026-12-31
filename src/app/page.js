@@ -22,13 +22,13 @@ import Cargando from "@/components/Cargando";
 import Ayuda from "@/components/Ayuda";
 import AbrirEnNavegador from "@/components/AbrirEnNavegador";
 import MuerteSubita, { InvitacionMuerteSubita } from "@/components/MuerteSubita";
-import { UNIDADES, TODAS, LECCIONES_CON_CONTENIDO, BLOQUES } from "@/data/temario";
+import { UNIDADES, TODAS, LECCIONES_CON_CONTENIDO, BLOQUES, siguienteDe } from "@/data/temario";
 import { useSesion } from "@/lib/useSesion";
 import { useJuego } from "@/lib/useJuego";
 import { patrimonio, quebro } from "@/lib/juego";
 import { cargarProgreso, cargarPerfil, regenerarCorazones } from "@/lib/progreso";
 import { registrarServiceWorker } from "@/lib/pwa";
-import { enviarPush } from "@/lib/push";
+import VidasPanel from "@/components/Vidas";
 import { dentroDeOtraApp } from "@/lib/dispositivo";
 
 const ID_CERT_BLOQUE1 = "tm_u6l4"; // "Repaso final + certificado" de la Unidad 7
@@ -70,6 +70,8 @@ export default function Home() {
   const [verInstalar, setVerInstalar] = useState(false);
   const [aviso, setAviso] = useState("");
   const [otraApp, setOtraApp] = useState(false);
+  const [verVidas, setVerVidas] = useState(false);
+  const [ir, setIr] = useState(null); // a dónde manda la notificación: "leccion" | "juego"
   const [leccionAbierta, setLeccionAbierta] = useState(null);
   const [modoRepaso, setModoRepaso] = useState(false);
   const [ruleta, setRuleta] = useState(null); // { leccionId } mientras la ruleta está en pantalla
@@ -88,6 +90,13 @@ export default function Home() {
   useEffect(() => {
     registrarServiceWorker();
     setOtraApp(dentroDeOtraApp());
+    // Se llega desde una notificación: con la app cerrada viene en la dirección,
+    // con la app abierta lo avisa el service worker.
+    const destino = new URLSearchParams(window.location.search).get("ir");
+    if (destino) { setIr(destino); window.history.replaceState(null, "", "/"); }
+    const oir = (e) => e.data?.ir && setIr(e.data.ir);
+    navigator.serviceWorker?.addEventListener("message", oir);
+    return () => navigator.serviceWorker?.removeEventListener("message", oir);
   }, []);
 
   useEffect(() => {
@@ -176,19 +185,12 @@ export default function Home() {
   }, []);
 
   // Regenera corazones al entrar y cada 30s mientras la pestaña esté abierta.
-  // Si pasaron de <3 a 3, manda una notificación push real (llega aunque la
-  // app esté cerrada en otro dispositivo con la suscripción activa).
   useEffect(() => {
     if (!usuarioReal || !perfilCargado) return;
-    let corazonesAntes = null;
     async function tick() {
       await regenerarCorazones(usuarioReal.id, 5);
       const p = await cargarPerfil(usuarioReal.id);
       ponerPerfil(p);
-      if (p && corazonesAntes !== null && corazonesAntes < 3 && p.corazones >= 3) {
-        enviarPush(usuarioReal.id, { title: "¡Corazones llenos! ❤️", body: "Ya tienes tus 3 vidas de vuelta — a practicar.", url: "/" });
-      }
-      if (p) corazonesAntes = p.corazones;
     }
     tick();
     const id = setInterval(tick, 30000);
@@ -205,10 +207,7 @@ export default function Home() {
   // Hasta dónde llegó. Las lecciones que se agregan en medio del curso quedan
   // abiertas para quien ya pasó por ahí, sin regresarle su avance.
   const tope = useMemo(() => TODAS.reduce((m, l, i) => (completadas.has(l.id) ? i : m), -1), [completadas]);
-  const siguienteGlobal = useMemo(
-    () => TODAS.find((l, i) => i > tope && !completadas.has(l.id)) || TODAS.find((l) => !completadas.has(l.id)),
-    [completadas, tope]
-  );
+  const siguienteGlobal = useMemo(() => siguienteDe(completadas), [completadas]);
   const saltadas = tope + 1 - completadas.size;
 
   const bloqueActual = BLOQUES[siguienteGlobal?.unidad?.bloque ?? 1];
@@ -259,6 +258,15 @@ export default function Home() {
     setModoRepaso(esRepaso);
     setLeccionAbierta(leccion);
   }, [estadoDe, completadas, esPreview, perfil, siguienteGlobal]);
+
+  // Desde la notificación se entra directo a la lección (o al portafolio).
+  useEffect(() => {
+    if (!ir || !perfilCargado || !perfil || necesitaNombre || onboardingOn || instalarAppOn) return;
+    setIr(null);
+    if (leccionAbierta || muerteSubitaOn) return; // no se interrumpe lo que está haciendo
+    if (ir === "juego") setTab("juego");
+    else if (siguienteGlobal) seleccionar(siguienteGlobal);
+  }, [ir, perfilCargado, perfil, necesitaNombre, onboardingOn, instalarAppOn, leccionAbierta, muerteSubitaOn, siguienteGlobal, seleccionar]);
 
   // Aplica de inmediato el conteo de corazones que Practica.jsx YA conoce
   // (se actualizó en vivo con cada respuesta) — así el header cambia en el
@@ -408,7 +416,7 @@ export default function Home() {
           VISTA PREVIA — datos de ejemplo, no se guarda nada
         </div>
       )}
-      <TopBar racha={perfil?.racha ?? 0} gemas={perfil?.xp ?? 0} vidas={perfil?.corazones ?? 3} saldo={juego.visible ? patrimonio(juego.visible) : null} onSaldo={() => setTab("juego")} onAyuda={setAyuda} />
+      <TopBar racha={perfil?.racha ?? 0} gemas={perfil?.xp ?? 0} vidas={perfil?.corazones ?? 3} saldo={juego.visible ? patrimonio(juego.visible) : null} onSaldo={() => setTab("juego")} onAyuda={setAyuda} onVidas={() => setVerVidas(true)} />
 
       <main key={tab} className="flex-1 min-h-0 overflow-y-auto max-w-[480px] mx-auto px-5 pt-7 w-full">
         {tab === "aprender" && (
@@ -540,6 +548,7 @@ export default function Home() {
         />
       )}
       {verInstalar && <InstalarApp prompt={installPrompt} onTerminar={() => setVerInstalar(false)} onCerrar={() => setVerInstalar(false)} />}
+      {verVidas && !leccionAbierta && <VidasPanel vidas={perfil?.corazones ?? 3} corazonPerdidoEn={perfil?.corazon_perdido_en} onCerrar={() => setVerVidas(false)} onRepasar={completadas.size ? () => { setVerVidas(false); repasarParaVida(); } : undefined} />}
       {ayuda !== null && <Ayuda abrir={ayuda} onCerrar={() => setAyuda(null)} onIntro={() => { setAyuda(null); setOnboardingOn(true); }} />}
       {aviso && (
         <div role="status" className="fade-in fixed left-4 right-4 bottom-24 z-40 mx-auto max-w-[400px] rounded-chip bg-white text-black text-[15px] font-bold text-center px-4 py-3">{aviso}</div>

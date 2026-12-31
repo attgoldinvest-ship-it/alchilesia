@@ -145,8 +145,8 @@ const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar }) {
   return (
     <button onClick={onClick} aria-disabled={estado === "locked"} data-activa={estado === "active"} aria-label={`Lección ${numero}: ${leccion.titulo}. ${{ done: "Terminada, puedes repasarla", active: "Es la que sigue", default: "Disponible", locked: "Bloqueada" }[estado]}`} className="flex flex-col items-center gap-2">
       <div className={`${base} ${porEstado[estado]}`}>{numero}</div>
-      <div className="h-4 text-[13px] font-bold text-center text-accent">
-        {estado === "active" ? "Sigue" : ""}
+      <div className="h-6 text-[13px] font-bold text-center">
+        {estado === "active" && <span className="inline-block px-2.5 py-0.5 rounded-full bg-accent text-black animate-bounce motion-reduce:animate-none">Vas aquí</span>}
       </div>
     </button>
   );

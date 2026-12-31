@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { partirPorTerminos } from "@/data/glosario";
-import { Bell, X } from "lucide-react";
+import { Bell, Heart, HeartCrack } from "lucide-react";
 import Ejercicio from "./ejercicios/Ejercicio";
 import SinCorazones from "./SinCorazones";
 import Mascota from "./Mascota";
+import VidasPanel, { Corazones } from "./Vidas";
+import { borrarAvance, guardarAvance, leerAvance } from "@/lib/avance";
 import SimuladorInversion, { SIMULADOR_EN } from "./SimuladorInversion";
 import { TEORIA, PREGUNTAS } from "@/data/contenido";
 import { barajar, mezclarOpciones } from "@/lib/preguntas";
@@ -49,15 +51,18 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
   // orden, se siente distinto/más difícil de memorizar cada vez.
   // Cola: si fallas, la pregunta vuelve al final con las opciones en otro orden.
   // La vida se pierde solo al fallar la MISMA pregunta por segunda vez.
-  const [cola, setCola] = useState(() => barajar(PREGUNTAS[leccion.id] || []).map((p) => ({ p: mezclarOpciones(p), fallos: 0 })));
-  const [total] = useState(cola.length);
+  // Si se salió a la mitad, sigue donde se quedó (con sus fallos: salirse no los borra).
+  const banco = PREGUNTAS[leccion.id] || [];
+  const total = banco.length;
+  const [previo] = useState(() => (repaso ? null : leerAvance(userId, leccion.id, total)));
+  const [cola, setCola] = useState(() => (previo?.faltan ?? barajar(banco.map((_, i) => ({ i, fallos: 0 })))).map((f) => ({ ...f, p: mezclarOpciones(banco[f.i]) })));
   // La teoría se muestra SIEMPRE que exista, incluso en repaso — repasar es
   // justo para reforzar el concepto, no solo repetir preguntas de memoria.
   // Lo único que cambia en repaso es que no cuesta corazones ni da XP.
-  const [fase, setFase] = useState(teoria ? "teoria" : "practica");
+  const [fase, setFase] = useState(teoria && previo?.fase !== "practica" ? "teoria" : "practica");
   const [idx, setIdx] = useState(0);
   const tarjetas = tarjetasDe(teoria, leccion.id);
-  const [paso, setPaso] = useState(0);
+  const [paso, setPaso] = useState(() => Math.min(previo?.paso ?? 0, Math.max(0, tarjetas.length - 1)));
   const [saberMas, setSaberMas] = useState(false);
   const tarjeta = tarjetas[paso];
   const [palabra, setPalabra] = useState(null); // definición abierta
@@ -69,8 +74,8 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
         <button key={i} onClick={() => setPalabra(palabra?.palabra === p.termino.palabra ? null : p.termino)} aria-expanded={palabra?.palabra === p.termino.palabra} className="inline text-left font-[inherit] underline decoration-dotted decoration-accent decoration-2 underline-offset-4">{p.texto}</button>
       ) : p.texto
     );
-  const [correctas, setCorrectas] = useState(0);
-  const [errores, setErrores] = useState(0); // preguntas que no salieron a la primera
+  const [correctas, setCorrectas] = useState(() => total - cola.length);
+  const [errores, setErrores] = useState(previo?.errores ?? 0); // preguntas que no salieron a la primera
   const [recuperada, setRecuperada] = useState(false);
   const [guardando, setGuardando] = useState(false);
   // Corazones en vivo durante la sesión — el perfil global tarda un poco en
@@ -84,11 +89,14 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
   // dónde partir sin esperar a refrescar el perfil completo.
   const [corazonPerdidoEnLocal, setCorazonPerdidoEnLocal] = useState(corazonPerdidoEn);
   const [sinCorazones, setSinCorazones] = useState(false);
-  // Aviso de notificaciones — a propósito solo en la pantalla de teoría de
-  // un quiz real (no repaso), que es cuando el usuario está más
-  // comprometido con la sesión. Nunca se dispara el permiso nativo solo;
-  // requiere el toque del usuario en "Activar", como exigen los
-  // navegadores para no auto-rechazar el prompt.
+  const [verVidas, setVerVidas] = useState(false);
+
+  useEffect(() => {
+    if (repaso || fase === "resultado") return;
+    const faltan = cola.slice(idx).map(({ i, fallos }) => ({ i, fallos }));
+    if (faltan.length && (paso || fase === "practica")) guardarAvance(userId, leccion.id, { total, fase, paso, errores, faltan });
+  }, [repaso, fase, cola, idx, paso, errores, userId, leccion.id, total]);
+  // Se ofrece al terminar la lección. El permiso del celular solo sale si toca el botón.
   const [avisoNotif, setAvisoNotif] = useState(false);
   const [pidiendoNotif, setPidiendoNotif] = useState(false);
 
@@ -109,6 +117,7 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
     if (r.ok) setAvisoNotif(false);
   }
 
+  const otraVez = (x) => ({ i: x.i, p: mezclarOpciones(x.p), fallos: x.fallos + 1 });
   async function continuar(ok) {
     const actual = cola[idx];
     if (!ok) {
@@ -119,9 +128,15 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
         const restantes = real ? real.corazones : Math.max(0, corazonesLocal - 1);
         setCorazonesLocal(restantes);
         if (real?.corazon_perdido_en) setCorazonPerdidoEnLocal(real.corazon_perdido_en);
-        if (restantes <= 0) { setSinCorazones(true); return; }
+        if (restantes <= 0) {
+          // La pregunta fallada se queda pendiente para cuando vuelva.
+          setCola((c) => [...c, otraVez(actual)]);
+          setIdx((i) => i + 1);
+          setSinCorazones(true);
+          return;
+        }
       }
-      setCola((c) => [...c, { p: mezclarOpciones(actual.p), fallos: actual.fallos + 1 }]);
+      setCola((c) => [...c, otraVez(actual)]);
       setIdx((i) => i + 1);
       return;
     }
@@ -142,6 +157,7 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
         setNoGuardo(true);
         return;
       }
+      borrarAvance(userId, leccion.id);
       await sumarXp(userId, errores === 0 ? 15 : 10);
       await registrarActividad(userId);
     } else if (userId) {
@@ -178,32 +194,14 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
               <div className="h-full bg-accent transition-all" style={{ width: `${fase === "teoria" ? Math.round(((paso + 1) / tarjetas.length) * 100) : pct}%` }} />
             </div>
           )}
+          {!repaso && fase !== "resultado" && (
+            <button onClick={() => setVerVidas(true)} aria-label={`Te quedan ${corazonesLocal} de 3 vidas. Ver cómo funcionan`} className="min-h-11 shrink-0 flex items-center"><Corazones vidas={corazonesLocal} /></button>
+          )}
           {repaso && <span className="text-[13px] font-bold text-muted shrink-0">Repaso, sin perder vidas</span>}
         </div>
       </div>
 
       <div className="flex-1 overflow-y-auto px-5 py-6 max-w-[480px] w-full mx-auto">
-        {avisoNotif && fase === "teoria" && paso === 0 && (
-          <div className="flex items-center gap-3 rounded-card bg-surface border border-accent/30 px-4 py-3.5 mb-4">
-            <div className="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center shrink-0">
-              <Bell size={14} className="text-accent" />
-            </div>
-            <p className="flex-1 text-[14px] text-white/90 leading-snug">
-              ¿Te avisamos antes de perder tu racha?
-            </p>
-            <button
-              onClick={activarNotifsDesdeQuiz}
-              disabled={pidiendoNotif}
-              className="shrink-0 px-3 min-h-11 rounded-chip bg-accent text-black text-[13px] font-bold transition-transform active:scale-95 disabled:opacity-50"
-            >
-              {pidiendoNotif ? "…" : "Activar"}
-            </button>
-            <button onClick={() => setAvisoNotif(false)} aria-label="Ahora no" className="shrink-0 w-11 h-11 -mr-3 flex items-center justify-center text-muted">
-              <X size={14} />
-            </button>
-          </div>
-        )}
-
         {fase === "teoria" && teoria && (
           <div className="flex flex-col gap-4">
             <h1 className="text-[26px] font-[800] leading-tight mb-1">{teoria.titulo}</h1>
@@ -235,7 +233,7 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
               onClick={() => (paso + 1 < tarjetas.length ? irA(paso + 1) : setFase("practica"))}
               className="w-full py-3.5 rounded-chip bg-accent text-black font-bold mt-2"
             >
-              {paso + 1 < tarjetas.length ? "Siguiente" : total ? "Empezar práctica" : "Cerrar"}
+              {paso + 1 < tarjetas.length ? "Siguiente" : !total ? "Cerrar" : correctas || idx ? "Volver a las preguntas" : "Empezar práctica"}
             </button>
             {paso > 0 && <button onClick={() => irA(paso - 1)} className="min-h-11 text-[14px] font-semibold text-muted">Atrás</button>}
           </div>
@@ -251,13 +249,17 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
 
         {fase === "practica" && !guardando && !noGuardo && cola[idx] && (
           <>
-            {cola[idx].fallos > 0 && <p className="text-[13px] font-bold text-accent mb-3">Otra oportunidad</p>}
+            {previo?.fase === "practica" && idx === 0 && !cola[0].fallos && <p className="text-[15px] font-bold text-accent mb-3">Seguimos donde te quedaste</p>}
+            {cola[idx].fallos > 0 && <p className="text-[15px] font-bold text-[#FF6B81] mb-3 flex items-center gap-2"><Heart size={18} fill="currentColor" className="shrink-0" />{repaso ? "Otra oportunidad" : "Esta ya la fallaste. Si fallas otra vez, pierdes 1 vida."}</p>}
             <Ejercicio
               key={idx}
               pregunta={cola[idx].p}
               onContinuar={continuar}
-              nota={cola[idx].fallos === 0 || repaso ? "No pierdes vida. Te la pregunto otra vez al final." : "Segunda vez: pierdes una vida."}
+              nota={cola[idx].fallos === 0 || repaso
+                ? <><Heart size={18} fill="currentColor" className="shrink-0" />No pierdes vida. Te la preguntamos otra vez al final.</>
+                : <><HeartCrack size={18} className="shrink-0" />Pierdes 1 vida. {corazonesLocal <= 1 ? "Era la última." : `Te ${corazonesLocal === 2 ? "queda 1" : `quedan ${corazonesLocal - 1}`}.`}</>}
             />
+            {teoria && <button onClick={() => { setPaso(0); setFase("teoria"); }} className="w-full min-h-11 mt-4 text-[14px] font-semibold text-muted">Leer la lección otra vez</button>}
           </>
         )}
 
@@ -276,6 +278,13 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
                 <p className="text-[16px] leading-relaxed mt-1">{conNegritas(teoria.haz)}</p>
               </div>
             )}
+            {avisoNotif && (
+              <div className="w-full rounded-card bg-surface border border-border px-5 py-4 text-left flex items-center gap-3">
+                <Bell size={22} className="text-accent shrink-0" />
+                <p className="flex-1 text-[15px] leading-snug">¿Te recordamos tu lección de mañana?</p>
+                <button onClick={activarNotifsDesdeQuiz} disabled={pidiendoNotif} className="shrink-0 min-h-11 px-4 rounded-chip bg-white text-black text-[14px] font-bold disabled:opacity-50">{pidiendoNotif ? "…" : "Sí, avísame"}</button>
+              </div>
+            )}
             <button
               onClick={() => onTerminada({ correctas: total - errores, total, corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal })}
               className="w-full py-3.5 rounded-chip font-bold mt-4 bg-accent text-black"
@@ -288,6 +297,7 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
         {guardando && <p className="text-center text-muted text-sm mt-4">Guardando…</p>}
       </div>
 
+      {verVidas && !sinCorazones && <VidasPanel vidas={corazonesLocal} corazonPerdidoEn={corazonPerdidoEnLocal} onCerrar={() => setVerVidas(false)} />}
       {sinCorazones && <SinCorazones corazonPerdidoEn={corazonPerdidoEnLocal} onCerrar={cerrar} onRepasar={onRepasar && (() => onRepasar({ corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal }))} />}
     </div>
   );

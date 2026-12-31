@@ -6,7 +6,7 @@ import { TODAS } from "@/data/temario";
 
 // Si cambia una regla de la app, se cambia aquí también.
 const PREGUNTAS = [
-  { id: "empezar", q: "¿Cómo avanzo?", r: ["En Aprender, toca Continuar. Cada lección dura unos 3 minutos: primero lees, luego contestas.", "Al terminar una se abre la siguiente. Puedes repetir las que ya hiciste cuando quieras."] },
+  { id: "empezar", q: "¿Cómo avanzo?", r: ["En Aprender, toca Continuar. Cada lección dura unos 3 minutos: primero lees, luego contestas.", "Al terminar una se abre la siguiente. Si te sales a la mitad, sigues donde te quedaste."] },
   { id: "vidas", q: "¿Cómo funcionan las vidas?", r: ["Tienes 3. Si fallas una pregunta no pierdes nada: te la hacemos otra vez al final.", "Si fallas la misma por segunda vez, pierdes una vida.", "Regresa una cada 5 minutos. También recuperas una al repasar una lección que ya hiciste."] },
   { id: "xp", q: "¿Qué es el XP?", r: ["Son tus puntos. Ganas 10 por lección, o 15 si aciertas todo a la primera. Con ellos subes en el Ranking."] },
   { id: "racha", q: "¿Qué es la racha?", r: ["Los días seguidos que terminas una lección, nueva o de repaso. Si un día no terminas ninguna, vuelve a empezar.", "El día cambia a la medianoche del centro de México."] },
@@ -15,7 +15,7 @@ const PREGUNTAS = [
   { id: "muerte", q: "¿Qué es Muerte Súbita?", r: ["Un reto que aparece cada 5 días de racha. Tienes 12 segundos por pregunta y 3 vidas propias: no gastas las del curso."] },
   { id: "certificados", q: "¿Cómo gano los certificados?", r: ["Hay dos: uno al terminar el Bloque 1 y otro al terminar todo el curso. Los ves en Perfil."] },
   { id: "instalar", q: "¿Cómo instalo la app?", r: ["En Perfil, toca “Cómo instalar la app”. Ahí salen los pasos para tu celular o computadora."] },
-  { id: "avisos", q: "¿Cómo activo los recordatorios?", r: ["En Perfil, toca Activar notificaciones y acepta el permiso.", "En iPhone solo funciona si abres la app desde el ícono de tu pantalla de inicio."] },
+  { id: "avisos", q: "¿Cómo activo los recordatorios?", r: ["En Perfil, toca Activar notificaciones y acepta el permiso. Te avisamos de tu lección del día, tus giros y tu racha: 3 al día como mucho.", "En iPhone solo funciona si abres la app desde el ícono de tu pantalla de inicio."] },
   { id: "celular", q: "¿Y si cambio de celular?", r: ["Entra con la misma cuenta. Tus lecciones, puntos y racha siguen ahí.", "La práctica con precios en vivo se queda en el celular donde la hiciste."] },
   { id: "real", q: "¿La app maneja mi dinero?", r: ["No. Aquí no depositas ni compras nada. Es para aprender, no es consejo para invertir. Nadie de la app te va a pedir dinero ni contraseñas."] },
 ];

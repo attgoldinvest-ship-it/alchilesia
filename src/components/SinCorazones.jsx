@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Mascota from "./Mascota";
 
-function tiempoRestante(corazonPerdidoEn, recargaMin) {
+export function tiempoRestante(corazonPerdidoEn, recargaMin) {
   if (!corazonPerdidoEn) return null;
   const msPorVida = recargaMin * 60 * 1000;
   const pasado = Date.now() - new Date(corazonPerdidoEn).getTime();
