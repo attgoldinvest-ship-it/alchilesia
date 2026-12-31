@@ -8,58 +8,58 @@ const TEORIA_TM_B1_U3_U6 = {
       "Los CETES son préstamos que le haces al gobierno mexicano por 28, 91, 182 días o cerca de un año. Al terminar te regresa tu dinero más un interés. Es de lo más seguro que hay en México.",
       "Se compran en cetesdirecto.com desde $100: 1) abres tu cuenta con tu CURP y tu cuenta de banco, 2) pasas dinero, 3) eliges el plazo, 4) al vencer lo retiras o lo reinviertes."
     ],
-    "dato": "Seguridad y rendimiento casi siempre van en direcciones opuestas — no esperes que lo más seguro también sea lo que más rinde.",
-    "ejemplo": "Guardas $30,000 de fondo de emergencia en CETES a 28 días. No te vas a hacer rico con eso, pero si te quedas sin trabajo en 3 meses, ahí está intacto y disponible, sin haber apostado ese dinero a que el mercado no bajara justo cuando más lo necesitabas.",
-    "error": "Meter el fondo de emergencia completo a algo más volátil 'porque rinde más' — si el mercado cae justo cuando pierdes el trabajo, terminas vendiendo en el peor momento posible para cubrir un gasto urgente.",
+    "dato": "Lo más seguro casi nunca es lo que más paga. Para tu colchón, lo seguro gana.",
+    "ejemplo": "Pones $30,000 de tu colchón en CETES a 28 días. No te haces rico, pero si te quedas sin trabajo, ahí está completo.",
+    "error": "Pasar tu colchón a algo que sube y baja “porque paga más”. Si cae justo cuando pierdes el trabajo, vendes barato.",
     "contexto": "El interés se anuncia por año. Si dice 8% y tu plazo es de 28 días, ganas solo la parte de esos 28 días.",
     "haz": "Entra a cetesdirecto.com y mira cuánto pagan hoy los CETES a 28 días. No tienes que comprar."
   },
   "tm_u3l2": {
-    "titulo": "Fondos indexados / ETFs",
+    "titulo": "Fondos y ETF: muchas empresas en una compra",
     "texto": [
-      "Un fondo indexado o ETF es una canasta que junta muchas empresas. En vez de adivinar cuál va a ganar, compras un pedacito de todas a la vez.",
-      "Un ETF del S&P 500, por ejemplo, es comprar una rebanada de las 500 empresas más grandes de EE.UU. de un solo jalón — la forma más simple de diversificar sin estudiar empresa por empresa."
+      "Un fondo indexado es una canasta con muchas empresas. No adivinas cuál va a ganar: compras un pedacito de todas. Un ETF es un fondo así que se compra en la bolsa, como una acción.",
+      "El más conocido sigue al S&P 500: las 500 empresas más grandes de Estados Unidos. Una sola compra y ya repartiste tu dinero."
     ],
-    "dato": "Un ETF sigue subiendo y bajando con el mercado que replica, pero al estar diversificado amortigua el golpe de que una sola empresa se hunda.",
-    "ejemplo": "Compras $5,000 de un ETF del S&P 500. Sin saberlo, ya tienes un pedacito de Apple, Microsoft, Amazon y otras 497 empresas más, todo en una sola operación — sin haber analizado ninguna por separado.",
-    "error": "Pensar que un ETF 'no tiene riesgo' porque está diversificado. Sí baja cuando el mercado completo baja — la diversificación amortigua el golpe de UNA empresa, no te protege de una caída generalizada.",
-    "contexto": "Existen ETFs de casi cualquier tipo: de un país, de un sector (tecnología, energía), o globales — el S&P 500 es solo el más conocido, no el único.",
+    "dato": "Si una empresa de la canasta quiebra, casi ni lo notas. Si baja toda la bolsa, tu fondo también baja.",
+    "ejemplo": "Pones $5,000 en un ETF del S&P 500. Ya tienes un pedacito de Apple, Microsoft, Amazon y casi 500 más, sin estudiar ninguna.",
+    "error": "Creer que no tiene riesgo porque está repartido. Te cuida de que falle una empresa, no de un mal año para todas.",
+    "contexto": "Hay fondos de un país, de un tipo de negocio o de todo el mundo. Fíjate qué trae la canasta antes de comprar.",
     "haz": "Busca un fondo que siga al S&P 500 y encuentra dos datos: qué empresas trae y cuánto cobra al año."
   },
   "tm_u3l3": {
     "titulo": "Acciones individuales",
     "texto": [
-      "Comprar acciones de UNA empresa concentra tu riesgo: si a esa empresa le va mal, tu inversión completa se ve golpeada, sin nada que lo amortigüe.",
-      "Requiere investigar de verdad —no solo que te guste la marca o el producto— y tolerancia a que el valor se mueva fuerte."
+      "Una acción es un pedacito de una empresa. Si le va bien, vale más. Si le va mal, todo lo que pusiste ahí baja.",
+      "Antes de comprar hay que estudiarla: cuánto vende, cuánto gana y contra quién compite. Que te guste la marca no basta."
     ],
-    "dato": "Comprar una acción 'porque te caía bien la marca' y verla bajar 30% es de las lecciones más caras de aprender de golpe.",
-    "ejemplo": "Dos personas invierten $10,000: una en una sola acción, otra en un ETF de 500 empresas. Si la empresa de la primera tiene un mal trimestre, puede perder 30% de golpe; si una de las 500 empresas del ETF de la segunda tiene un mal trimestre, el efecto sobre su inversión total es mínimo.",
-    "error": "Confundir 'me gusta el producto de esta empresa' con 'analicé sus números y su competencia'. Ser cliente feliz de una marca no te dice nada sobre si sus acciones son una buena inversión.",
-    "contexto": "Analizar una empresa a fondo (finanzas, competencia, riesgos) toma tiempo real — por eso muchos inversionistas particulares prefieren fondos indexados para la mayoría de su portafolio, y reservan acciones individuales solo para una porción chica.",
+    "dato": "Comprar “porque me cae bien la marca” y ver cómo baja 30% sale caro.",
+    "ejemplo": "Eva pone $10,000 en una sola empresa y Raúl los pone en un fondo de 500. Si la empresa de Eva cae 30%, ella pierde $3,000. A Raúl casi ni se le nota.",
+    "error": "Creer que ser buen cliente es conocer el negocio. Puedes amar unos tenis y que la empresa esté perdiendo dinero.",
+    "contexto": "Estudiar empresas toma tiempo. Por eso muchas personas ponen casi todo en fondos y dejan solo una parte chica para acciones sueltas.",
     "haz": "Elige una marca que te guste y busca si ganó o perdió dinero el año pasado."
   },
   "tm_u3l4": {
     "titulo": "Bienes raíces",
     "texto": [
-      "La plusvalía es cuánto sube el valor de una propiedad con el tiempo, aparte de lo que ganes rentándola.",
-      "'Pasivo' es relativo: hay mantenimiento, vacancia, inquilinos que se atrasan, y no se vende de un día para otro — vender una propiedad puede tardar semanas o meses, a diferencia de una acción que vendes en segundos."
+      "Con una propiedad puedes ganar de dos formas: con la renta y si sube de valor. A eso último le dicen plusvalía.",
+      "Pero da trabajo: arreglos, meses vacíos e inquilinos que se atrasan. Y si necesitas el dinero, venderla puede tardar meses."
     ],
-    "dato": "Antes de comprar para rentar, calcula el rendimiento neto (renta menos mantenimiento, predial, posible vacancia) — no solo la renta bruta.",
-    "ejemplo": "Un depa renta en $12,000/mes ($144,000 al año), pero entre predial, mantenimiento, un mes vacío y una reparación imprevista, el gasto real del año fue de $38,000. El rendimiento neto real es $106,000, no los $144,000 que suenan en la renta bruta.",
-    "error": "Calcular el rendimiento de una propiedad solo con la renta bruta, sin restar mantenimiento, predial, posibles meses vacíos y el tiempo que tú mismo le dedicas a administrarla.",
-    "contexto": "A diferencia de un ETF o una acción, que puedes vender en segundos desde una app, una propiedad puede tardar semanas o meses en encontrar comprador — eso se llama 'iliquidez', y es un factor de riesgo real, no solo un detalle.",
+    "dato": "Haz la cuenta con lo que te queda, no con lo que cobras de renta.",
+    "ejemplo": "Rentas un depa en $12,000 al mes: $144,000 al año. Pagas predial, arreglos y un mes vacío: $38,000. Te quedan $106,000.",
+    "error": "Contar solo la renta y olvidar arreglos, predial, meses vacíos y tu tiempo.",
+    "contexto": "Una acción se vende en segundos. Una casa no. Por eso no guardes ahí el dinero que quizá necesites pronto.",
     "haz": "Calcula la renta de un depa de tu zona por 12 meses y réstale dos meses de gastos."
   },
   "tm_u3l5": {
     "titulo": "Cripto en tu portafolio",
     "texto": [
-      "Todo lo que ya viste — riesgo y ganancia pegados, interés compuesto, diversificación, volatilidad — aplica igual dentro de cripto. Solo cambia el nivel de volatilidad y la forma de custodia.",
-      "Aquí es donde arranca el Bloque 2 de este curso: cripto no es el centro de una estrategia sana, es una porción especulativa dentro de un portafolio ya diversificado."
+      "Las reglas que ya viste también sirven en cripto: más ganancia posible es más riesgo, y conviene repartir. Lo que cambia es que sube y baja mucho más.",
+      "Por eso va en una parte chica, con dinero que puedas perder sin que cambie tu vida. En otro bloque la ves a fondo."
     ],
-    "dato": "Con $100,000 invertidos en total, una porción especulativa razonable en cripto sería del orden de $5,000-$10,000 (5-10%), no la mayoría del portafolio.",
-    "ejemplo": "Alguien con $80,000 ya repartidos entre CETES, un ETF y su fondo de emergencia decide meter $6,000 (7.5%) a cripto. Si esa porción sube mucho, gana sin arriesgar el resto; si cae fuerte, no compromete su plan general.",
-    "error": "Meter la mayoría o todo el capital disponible a cripto por su potencial de subida, sin haber armado primero un colchón de emergencia ni diversificado el resto — convertir 'la porción especulativa' en el centro de la estrategia.",
-    "contexto": "Cripto todavía se mueve con más volatilidad que la mayoría de los instrumentos tradicionales — no es 'más riesgo por ser nuevo o poco confiable', es simplemente un activo cuyo precio puede subir o bajar porcentajes más grandes en menos tiempo.",
+    "dato": "Una idea común es entre 5% y 10% de lo que inviertes. De $100,000 serían entre $5,000 y $10,000.",
+    "ejemplo": "Sara ya tiene su colchón y $80,000 en CETES y un fondo. Pone $6,000 en cripto. Si se va a cero, le duele, pero su plan sigue.",
+    "error": "Meter todo a cripto porque “puede subir mucho”, sin tener colchón.",
+    "contexto": "En un solo año puede subir al doble o bajar a la mitad. Si eso no te deja dormir, pon menos o no pongas.",
     "haz": "Escribe el porcentaje máximo que pondrías en cripto. Que no pase de 10%."
   },
   "tm_u4l1": {
@@ -68,122 +68,122 @@ const TEORIA_TM_B1_U3_U6 = {
       "Antes de meter un peso a una app o casa de bolsa, revisa que esté autorizada. En México puedes buscarla gratis en el SIPRES, el registro de la CONDUSEF.",
       "Hazlo así: 1) busca el nombre legal de la empresa, 2) revisa que esté activa, 3) compara que la página y el teléfono sean los mismos, 4) abre tu cuenta y empieza con poco."
     ],
-    "dato": "Verificar la regulación es el primer filtro contra estafas — antes incluso de ver qué rendimientos promete.",
-    "ejemplo": "Antes de meter dinero a una app nueva, buscas su nombre en el sitio de la CNBV o revisas si menciona su número de registro como Casa de Bolsa o Institución de Tecnología Financiera (ITF). Si no aparece en ningún lado, es una alerta, no un detalle menor.",
-    "error": "Asumir que una app está regulada solo porque se ve profesional, tiene buenas calificaciones en la tienda de apps o la usan muchos conocidos — ninguna de esas cosas sustituye la verificación real ante el regulador.",
-    "contexto": "En México, la CNBV (Comisión Nacional Bancaria y de Valores) regula casas de bolsa y bancos; las Instituciones de Tecnología Financiera (ITFs, que incluyen algunas apps de cripto) están reguladas bajo la Ley Fintech — cada tipo de plataforma tiene su propio marco.",
+    "dato": "Buscar si está autorizada va primero. Lo que promete pagar va después.",
+    "ejemplo": "Quieres usar una app nueva. La buscas en el SIPRES y no aparece. Ahí te detienes, aunque se vea muy bonita.",
+    "error": "Confiar porque se ve profesional, tiene cinco estrellas o la usan tus amigos. Nada de eso prueba que esté autorizada.",
+    "contexto": "La CNBV vigila bancos y casas de bolsa. A las apps financieras las regula la Ley Fintech. En el SIPRES puedes buscar a todas.",
     "haz": "Elige una app de inversión y revísala en el SIPRES antes de bajarla."
   },
   "tm_u4l2": {
     "titulo": "Comisiones: el ladrón silencioso",
     "texto": [
-      "Un 1% anual de comisión suena a poco, pero compuesto durante 30 años se come una parte enorme de tu ganancia final — el mismo efecto del interés compuesto, jugando en tu contra.",
-      "Comparar comisiones entre opciones similares es tan importante como comparar rendimientos: una comisión más alta reduce tu rendimiento neto real, año tras año."
+      "Una comisión de 1% al año suena a poquito. Pero la pagas cada año sobre todo tu dinero, y en 30 años se come una parte enorme.",
+      "Antes de escoger un fondo compara dos cosas: cuánto ha pagado y cuánto cobra. Entre dos fondos iguales, gana el más barato."
     ],
     "dato": "$1,000,000 que crece 8% al año durante 30 años: con 0.1% de comisión llegas a unos $9.8 millones; con 1%, a unos $7.6 millones. La diferencia pasa de $2 millones.",
-    "ejemplo": "Dos ETFs siguen exactamente el mismo índice: uno cobra 0.1% anual, otro 1%. Con $500,000 invertidos a 25 años y el mismo rendimiento bruto, la diferencia de comisión sola puede representar cientos de miles de pesos menos al final, sin que hicieras nada distinto en la estrategia.",
-    "error": "Elegir un fondo o plataforma solo por su rendimiento pasado, sin revisar la comisión anual que cobra — un rendimiento un poco menor con comisión baja casi siempre le gana en el largo plazo a uno mayor con comisión alta.",
+    "ejemplo": "Dos fondos iguales: uno cobra 0.1% y otro 1% al año. Con $500,000 en 25 años y ganando 8% al año, el caro te deja unos $600,000 menos.",
+    "error": "Escoger el fondo que más ganó el año pasado sin ver cuánto cobra. Lo que ganó puede no repetirse. La comisión sí se repite.",
     "contexto": "Busca 'comisión de administración' o 'gastos totales'. En cuentas de ahorro mira la GAT: es la ganancia al año después de comisiones. La GAT real también descuenta la inflación.",
     "haz": "Busca la comisión de tu Afore o de tu fondo. Anótala."
   },
   "tm_u4l3": {
     "titulo": "Aportar cada mes (DCA)",
     "texto": [
-      "DCA (aportación periódica) es invertir una cantidad fija cada mes, sin importar si el precio subió o bajó. En vez de adivinar el mejor momento, promedias tu costo con el tiempo.",
-      "Nadie predice el mercado de forma confiable, ni los profesionales. Esperar 'el momento perfecto' casi siempre cuesta más que haber empezado ya."
+      "Invierte la misma cantidad cada mes, sin importar si el precio subió o bajó. A eso le dicen DCA. Así no tienes que adivinar el mejor día.",
+      "Nadie sabe cuándo está más barato, ni los expertos. Esperar “el momento perfecto” casi siempre cuesta más que empezar."
     ],
-    "dato": "Llevar 8 meses 'esperando el mejor momento' para invertir $2,000/mes normalmente cuesta más que haber empezado desde el primer mes.",
-    "ejemplo": "Inviertes $1,000 el mismo día de cada mes durante un año. Algunos meses el precio está alto y compras menos unidades; otros está bajo y compras más. Al final del año tu costo promedio queda suavizado, sin haber tenido que adivinar en qué mes 'estaba barato'.",
-    "error": "Pausar tus aportaciones mensuales cuando el mercado baja 'para esperar a que se estabilice' — justo ese es el momento en que DCA compra más unidades al mismo dinero, y pausarlo elimina esa ventaja.",
-    "contexto": "DCA no es una estrategia exclusiva de acciones o ETFs: funciona igual comprando cripto poco a poco cada mes en vez de meter todo de golpe — el mismo principio de suavizar el costo promedio aplica en ambos casos.",
+    "dato": "Si llevas 8 meses esperando el mejor día, ya perdiste 8 meses.",
+    "ejemplo": "Pones $1,000 cada mes durante un año. Cuando está caro compras menos y cuando está barato compras más. Al final pagaste un precio promedio.",
+    "error": "Dejar de poner cuando baja. Justo ahí tus $1,000 compran más.",
+    "contexto": "Programa el pago automático para tu día de quincena. Así no depende de tus ganas.",
     "haz": "Decide una cantidad que puedas invertir cada mes sin sentirla, aunque sean $200."
   },
   "tm_u4l4": {
-    "titulo": "Rebalanceo",
+    "titulo": "Rebalancear: regresa a tu plan",
     "texto": [
-      "Tu mezcla de riesgo (ej. 70% acciones / 30% CETES) no se queda fija sola — si las acciones suben mucho, sin darte cuenta terminas con más riesgo del que planeaste.",
-      "Rebalancear es vender un poco de lo que creció de más y comprar lo que se quedó atrás, para regresar a tu mezcla original. No es una reacción al miedo, es mantenimiento programado."
+      "Decidiste tener 70% en acciones y 30% en CETES. Si las acciones suben mucho, terminas con 85% en acciones. Ya tienes más riesgo del que querías.",
+      "Rebalancear es regresar a tu reparto: vendes un poco de lo que creció y compras de lo otro. Es mantenimiento, como el del coche."
     ],
-    "dato": "Si tu meta era 70/30 y ahora es 85/15 porque las acciones subieron mucho, rebalancear regresa el riesgo real a lo que habías decidido tolerar.",
-    "ejemplo": "Empezaste el año con $70,000 en acciones y $30,000 en CETES (70/30). Las acciones tuvieron un buen año y ahora valen $95,000, mientras los CETES siguen en $32,000 — tu mezcla real ya es casi 75/25 sin que hicieras nada. Rebalancear significa vender algo de esas acciones y pasarlo a CETES para volver a 70/30.",
-    "error": "Ver que una parte del portafolio 'va muy bien' y dejarla crecer sin límite, sin notar que eso también está creciendo el riesgo total que estás cargando — no es lo mismo 'le está yendo bien' que 'sigue siendo la mezcla de riesgo que decidiste tolerar'.",
-    "contexto": "No hay una frecuencia única obligatoria para rebalancear — muchas personas lo hacen una o dos veces al año, o solo cuando la mezcla se desvía más de un cierto porcentaje (por ejemplo, 5 puntos) de su meta original.",
+    "dato": "Si tu plan era 70 y 30 y ya va en 85 y 15, una mala racha te va a doler más de lo que planeaste.",
+    "ejemplo": "Empiezas con $70,000 en acciones y $30,000 en CETES. Un año después tienes $95,000 y $32,000: ya es 75 y 25. Vendes $6,000 de acciones y los pasas a CETES.",
+    "error": "Dejarlo crecer porque “va muy bien”. También está creciendo lo que puedes perder.",
+    "contexto": "Con una o dos veces al año basta. También puedes hacerlo solo cuando te alejes más de 5 puntos de tu plan.",
     "haz": "Pon un recordatorio en tu celular, una vez al año: 'Revisar mi reparto'."
   },
   "tm_u5l1": {
-    "titulo": "Señales de estafa/pirámide",
+    "titulo": "Señales de una estafa",
     "texto": [
-      "Entre más te prometen ganar, más puedes perder. Ganancia alta + garantizada + sin riesgo es una combinación que no existe en inversiones reales — en ningún instrumento, tradicional o cripto.",
-      "Verifica siempre si la plataforma está regulada (en México, CNBV) antes de meter un peso, sin importar qué tan convincente suene la persona que te la ofrece."
+      "Mucha ganancia, garantizada y sin riesgo: esas tres cosas juntas no existen. Ni en la bolsa, ni en cripto, ni en ningún lado.",
+      "Antes de meter un peso, busca si la empresa está autorizada en el SIPRES de CONDUSEF. No importa qué tan bien hable quien te invita."
     ],
-    "dato": "Una app que promete duplicar tu dinero en 30 días con 'trading automático' es la señal más clásica de estafa — sin excepción.",
-    "ejemplo": "Un grupo de WhatsApp promete 20% mensual 'garantizado' con un bot de trading. Haciendo cuentas simples, eso son más de 790% al año compuesto — ningún instrumento financiero legítimo del mundo, ni el más agresivo, sostiene un rendimiento así de forma consistente.",
-    "error": "Pensar que como ya varios conocidos 'llevan meses cobrando puntual', la plataforma es segura — las pirámides pagan puntual al principio con el dinero de los nuevos que entran; eso es precisamente lo que las sostiene, hasta que colapsan.",
-    "contexto": "En México, la CONDUSEF mantiene un listado público de instituciones NO reguladas de las que ha recibido reportes — es una consulta rápida antes de meter dinero a cualquier plataforma que no reconozcas.",
+    "dato": "Una app que promete duplicar tu dinero en 30 días es estafa.",
+    "ejemplo": "Un grupo de WhatsApp promete 20% al mes “garantizado” con un robot. Eso sería casi 800% al año. Nadie en el mundo paga eso.",
+    "error": "Confiar porque tus conocidos “llevan meses cobrando”. Al principio sí pagan, con el dinero de los que van entrando.",
+    "contexto": "CONDUSEF tiene una lista de empresas falsas o reportadas. Revisarla te toma dos minutos.",
     "haz": "Mándale a un familiar las tres señales: ganancia alta, garantizada y sin riesgo."
   },
   "tm_u5l2": {
-    "titulo": "FOMO y pánico",
+    "titulo": "Miedo a quedarte fuera y pánico",
     "texto": [
-      "El FOMO es el miedo a quedarte fuera: te empuja a comprar cuando el precio ya subió mucho y todos hablan de eso.",
+      "FOMO es el miedo a quedarte fuera. Te empuja a comprar cuando algo ya subió mucho y todos hablan de eso.",
       "El pánico hace lo contrario: te empuja a vender cuando todo cae. Juntos hacen que compres caro y vendas barato."
     ],
-    "dato": "Comprar algo porque 'todo mundo en el grupo de WhatsApp ya se hizo rico' es el ejemplo #1 de FOMO — y de los más caros de aprender.",
-    "ejemplo": "Un activo sube 300% en dos meses y las noticias hablan de él todo el día. Alguien que compra hasta arriba, empujado por FOMO, y luego vende en pánico cuando corrige 40%, convierte una subida real en una pérdida real — no por el activo, sino por el momento en que entró y salió.",
-    "error": "Confundir 'todos están ganando dinero con esto' con 'es un buen momento para entrar yo' — cuando una tendencia ya es noticia masiva, buena parte de la subida fácil probablemente ya ocurrió.",
-    "contexto": "Este patrón (comprar en euforia, vender en pánico) se repite en cualquier mercado con suficiente historia — bolsa, bienes raíces, cripto — no es exclusivo de ningún activo en particular, es psicología humana.",
+    "dato": "“Todos en el grupo ya ganaron” es la frase que más caro sale.",
+    "ejemplo": "Algo sube al triple y sale en las noticias. Compras arriba. Luego baja 40%, te asustas y vendes. Subió mucho y aun así perdiste.",
+    "error": "Creer que si todos ganan es buen momento para entrar. Cuando ya salió en las noticias, casi siempre llegas tarde.",
+    "contexto": "Pasa igual con acciones, casas y cripto. No es la inversión: somos las personas.",
     "haz": "Hazte esta regla: ninguna compra de inversión el mismo día que me entero."
   },
   "tm_u5l3": {
     "titulo": "Influencers de dinero fácil",
     "texto": [
-      "Mucho contenido de finanzas en redes no vende información, vende un curso o una mentoría. Eso no lo hace automáticamente falso, pero sí cambia el incentivo de quien te habla.",
-      "Si el 'análisis' siempre termina en 'inscríbete a mi mentoría de $5,000', el producto que se está vendiendo no es la inversión — eres tú."
+      "Muchas cuentas de dinero en redes no ganan invirtiendo: ganan vendiéndote un curso. Eso no las hace falsas, pero cambia por qué te hablan.",
+      "Si cada video termina en “inscríbete a mi curso de $5,000”, el negocio eres tú."
     ],
-    "dato": "Pregúntate siempre: ¿esta persona gana más si YO gano dinero invirtiendo, o si YO le compro algo a ELLA? Son incentivos distintos.",
-    "ejemplo": "Dos creadores hablan de inversión: uno comparte su portafolio real con capturas de pantalla verificables y no vende nada; otro muestra autos y relojes y termina cada video invitando a su 'academia'. El segundo puede ganar más dinero con su contenido que con cualquier inversión real que haga.",
-    "error": "Asumir que un estilo de vida visiblemente lujoso en redes es prueba de que la estrategia que enseña esa persona funciona — el lujo puede venir de venderte el curso, no de la inversión que dice practicar.",
-    "contexto": "Esto no significa que todo contenido educativo de pago sea una estafa — existen cursos y mentorías legítimas. La señal de alerta es cuando la única evidencia de resultados es lo que la misma persona afirma, sin nada verificable.",
+    "dato": "Pregúntate: ¿gana cuando yo gano, o cuando yo le compro?",
+    "ejemplo": "Una persona enseña sus resultados completos, con todo y pérdidas, y no vende nada. Otra enseña coches y te invita a su “academia”. La segunda puede ganar más con el curso que invirtiendo.",
+    "error": "Creer que el lujo prueba que sabe. El coche puede ser rentado o pagado por sus alumnos.",
+    "contexto": "Hay cursos buenos. Desconfía cuando la única prueba es lo que dice la misma persona.",
     "haz": "Revisa a quién sigues que habla de dinero. ¿Qué te vende?"
   },
   "tm_u5l4": {
-    "titulo": "Sesgos mentales",
+    "titulo": "Las trampas de tu mente",
     "texto": [
-      "El anclaje te hace aferrarte a un número (el precio al que compraste) como si fuera sagrado, aunque el mercado ya no tenga relación con él.",
-      "La aversión a la pérdida te hace sentir el dolor de perder más fuerte que el placer de ganar lo mismo — por eso cuesta tanto vender algo que va en rojo, incluso cuando es lo correcto."
+      "Tu mente te pone trampas. Una es aferrarte al precio que pagaste, como si algo tuviera que regresar a ese número.",
+      "Otra: perder duele más de lo que alegra ganar lo mismo. Por eso cuesta tanto vender algo que va mal, aunque ya no creas en eso."
     ],
-    "dato": "Aferrarte a vender solo cuando 'recupere lo que pagué' es aversión a la pérdida jugándote en contra, no una estrategia real.",
-    "ejemplo": "Compraste algo a $100 y ahora vale $60. Racionalmente ya no crees en esa inversión, pero te dices 'lo vendo cuando regrese a $100 para no perder'. El mercado no sabe ni le importa a qué precio compraste tú — esa cifra solo existe en tu cabeza, no en la decisión que deberías estar tomando hoy.",
-    "error": "Tomar decisiones de venta basadas en tu precio de compra en vez de en si la inversión sigue siendo buena idea HOY — son dos preguntas distintas, y solo la segunda importa para decidir qué hacer de aquí en adelante.",
-    "contexto": "Estos sesgos (anclaje, aversión a la pérdida) están documentados en economía conductual desde hace décadas — no son una debilidad personal tuya, le pasan a casi todos; la diferencia es reconocerlos a tiempo.",
+    "dato": "“Lo vendo cuando recupere” no es un plan. Es una esperanza.",
+    "ejemplo": "Compraste en $100 y vale $60. Ya no crees en esa empresa, pero esperas a que regrese a $100. El precio no sabe cuánto pagaste tú.",
+    "error": "Decidir por lo que pagaste. La pregunta buena es: ¿hoy la compraría?",
+    "contexto": "Le pasa a casi todos. Ayuda escribir desde antes cuándo vas a vender.",
     "haz": "Piensa en algo que no vendes por orgullo. ¿Hoy lo comprarías otra vez?"
   },
   "tm_u6l1": {
     "titulo": "Arma tu regla simple",
     "texto": [
-      "Una regla simple reparte tu ingreso en: % a gastos, % a fondo de emergencia (hasta completarlo), % a pagar deuda cara, % a inversión — ajustada a tu edad y meta.",
-      "Alguien de 25 años ahorrando para dentro de 30 años puede tolerar más riesgo en su porción de inversión que alguien que necesita ese dinero en 2 años."
+      "Reparte lo que ganas con porcentajes: una parte para gastos, otra para tu colchón, otra para deudas y otra para invertir.",
+      "Ajústala a tu vida. Si tienes 25 años y ahorras para dentro de 30, aguantas más subidas y bajadas que quien usará el dinero en 2 años."
     ],
-    "dato": "No existe una regla única para todos — la tuya depende de tu horizonte de tiempo y de qué tanto riesgo real toleras sin entrar en pánico.",
-    "ejemplo": "Una regla común de punto de partida es 50/30/20 (50% gastos esenciales, 30% gastos personales, 20% ahorro/inversión) — pero si tienes deuda de tarjeta de crédito al 40% anual, mover más de ese 20% a pagar esa deuda primero casi siempre rinde más que cualquier inversión.",
-    "error": "Copiar exactamente la regla de reparto de otra persona sin ajustarla a tu situación — su edad, su nivel de deuda y su horizonte de tiempo pueden ser completamente distintos a los tuyos.",
-    "contexto": "Ninguna regla de reparto es permanente: revisarla una vez al año (o cuando cambie tu ingreso o tus metas) es normal, no significa que la hiciste mal la primera vez.",
+    "dato": "No hay una regla igual para todos. La tuya depende de cuándo vas a usar el dinero y de qué tanto te asustan las bajas.",
+    "ejemplo": "Una regla conocida es 50, 30 y 20: 50% para lo básico, 30% para gustos y 20% para ahorrar. Si ganas $10,000, son $5,000, $3,000 y $2,000.",
+    "error": "Copiar la regla de otra persona. Quizá no tiene tus deudas ni tu edad.",
+    "contexto": "Revísala una vez al año o cuando cambie lo que ganas.",
     "haz": "Escribe tu reparto en una línea: __% gastos, __% colchón, __% deudas, __% inversión."
   },
   "tm_u6l2": {
     "titulo": "Impuestos: lo básico",
     "texto": [
-      "Las ganancias que obtienes al invertir suelen estar sujetas a ISR, aunque la forma en que se cobra cambia según el instrumento: en algunos el banco/casa de bolsa retiene automático, en otros lo declaras tú.",
-      "No es el tema más divertido, pero ignorarlo puede salirte caro después. Esto es un mapa general, no consejo fiscal — para tu caso específico, un contador es tu mejor aliado."
+      "Cuando ganas dinero invirtiendo, casi siempre pagas un impuesto llamado ISR. A veces te lo descuentan solo y a veces lo declaras tú.",
+      "Ignorarlo puede salir caro después. Esto es una guía general: para tu caso, pregunta a un contador."
     ],
     "dato": "En CETES y cuentas de ahorro, el banco ya descuenta una parte del impuesto. En la venta de acciones, normalmente te toca a ti.",
     "ejemplo": "Vendes acciones en la bolsa mexicana y ganas $50,000. En general el impuesto es de 10% sobre esa ganancia: $5,000. La casa de bolsa te da la constancia, pero tú lo incluyes en tu declaración anual.",
-    "error": "Asumir 'no le muevo nada porque no le entiendo' y evitar el tema por completo — no declarar o manejar mal una ganancia fiscalmente puede generar un problema con el SAT más adelante, incluso si no fue intencional.",
-    "contexto": "Este es un mapa general, no consejo fiscal personalizado — las reglas cambian según el instrumento, el monto y tu situación particular; un contador es quien puede decirte exactamente qué aplica en tu caso.",
+    "error": "No declarar “porque no le entiendo”. El SAT puede cobrarte después, con multas.",
+    "contexto": "Las reglas cambian según en qué inviertes y cuánto ganas. Guarda las constancias que te mandan cada año.",
     "haz": "Haz una carpeta para tus constancias de inversión de este año."
   },
   "tm_u6l3": {
-    "titulo": "Retiro: Afore vs. invertir por tu cuenta",
+    "titulo": "AFORE o invertir por tu cuenta",
     "texto": [
       "El Afore es tu ahorro obligatorio para el retiro: una parte de tu sueldo (y de tu patrón, si eres empleado) se va ahí automático, cobra una comisión, y tú eliges la Afore que lo administra.",
       "El problema: para la mayoría, lo que junta el Afore por sí solo no alcanza para mantener el mismo nivel de vida al retirarte. Por eso conviene complementarlo con aportaciones voluntarias o inversión por tu cuenta."
@@ -195,15 +195,15 @@ const TEORIA_TM_B1_U3_U6 = {
     "haz": "Entra al sitio de la CONSAR y compara tu Afore con las demás."
   },
   "tm_u6l4": {
-    "titulo": "Repaso final + certificado",
+    "titulo": "Repaso: el orden de tu dinero",
     "texto": [
       "El orden que protege: 1) presupuesto, 2) pagar deudas caras mientras juntas un colchón chico, 3) completar tu fondo de emergencia, 4) definir para cuándo quieres el dinero, 5) repartir e invertir cada mes.",
-      "El plan que funciona casi siempre es aburrido: tiempo, repartir y ser constante. Con estas mismas reglas entras al Bloque 2."
+      "El plan que funciona casi siempre es aburrido: tiempo, repartir y ser constante."
     ],
-    "dato": "Si alguien te ofrece ganancia alta y garantizada sin riesgo, ya sabes reconocer la alarma — esa es la prueba real de que terminaste el Bloque 1.",
-    "ejemplo": "Dos personas empiezan a invertir el mismo mes: una sigue el orden completo (colchón, deuda cara, horizonte, diversificar, cuidar comisiones) y aporta constante; otra salta directo a 'la oportunidad del momento' sin colchón ni plan. A 10 años, la diferencia no suele estar en quién encontró la inversión más emocionante, sino en quién se mantuvo constante sin descarrilarse por una emergencia o un mal mes.",
-    "error": "Pensar que este orden solo aplica una vez, al principio — la realidad cambia (sube tu sueldo, cambia tu deuda, se completa tu colchón), así que revisar este orden periódicamente es parte del plan, no un evento único.",
-    "contexto": "Todo lo que viste en el Bloque 1 —riesgo y ganancia pegados, diversificación, comisiones, sesgos mentales, señales de estafa— es la base con la que vas a entrar al Bloque 2 (cripto): los principios no cambian, solo el instrumento.",
+    "dato": "Si te ofrecen mucho, garantizado y sin riesgo, ya sabes que es una alarma.",
+    "ejemplo": "Dos personas empiezan el mismo mes. Una junta su colchón, paga su tarjeta y pone $1,000 cada mes. La otra mete todo a la moda del momento. Llega una emergencia, y solo la segunda tiene que vender perdiendo.",
+    "error": "Hacerlo una vez y olvidarlo. Si cambia tu sueldo, tu deuda o tu familia, revisa tu plan.",
+    "contexto": "Estas mismas reglas sirven en cripto. Cambia en qué inviertes, no cómo te cuidas.",
     "haz": "Escribe en qué paso del orden estás y cuál es el siguiente."
   }
 };
@@ -264,7 +264,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     {
       "tipo": "case",
       "q": "Quieres invertir en bolsa sin estudiar empresa por empresa. ¿Qué opción se acomoda mejor?",
-      "ctx": "Buscas algo simple, diversificado, de bajo mantenimiento.",
+      "ctx": "Buscas algo simple, repartido y que no te quite tiempo.",
       "opciones": [
         "Elegir 3 acciones porque las conoces",
         "Un fondo indexado amplio",
@@ -272,7 +272,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "No invertir nunca en bolsa"
       ],
       "correcta": 1,
-      "expl": "Diversificación amplia sin tener que elegir empresa por empresa."
+      "expl": "Reparte tu dinero en muchas empresas sin que tengas que escoger."
     },
     {
       "tipo": "tf",
@@ -282,7 +282,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "Falso"
       ],
       "correcta": 0,
-      "expl": "Correcto, pero al estar diversificado amortigua el golpe de que una sola empresa se hunda."
+      "expl": "Verdadero. Te cuida de que falle una empresa, no de que baje toda la bolsa."
     }
   ],
   "tm_u3l3": [
@@ -309,7 +309,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "Fue mala suerte, nada que aprender"
       ],
       "correcta": 1,
-      "expl": "Invertir en acciones individuales exige investigar, no solo simpatía."
+      "expl": "Para comprar una sola empresa hay que estudiarla, no solo que te caiga bien."
     },
     {
       "tipo": "case",
@@ -348,7 +348,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "No genera ingreso nunca"
       ],
       "correcta": 1,
-      "expl": "'Pasivo' es relativo: hay mantenimiento, vacancia, e iliquidez."
+      "expl": "Hay arreglos, meses vacíos y tarda en venderse. Sí deja dinero, pero también da trabajo."
     },
     {
       "tipo": "tf",
@@ -377,24 +377,24 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     },
     {
       "tipo": "slider",
-      "q": "Con $100,000 invertidos en total, ¿cuánto sería una porción especulativa razonable en cripto (5-10%)?",
+      "q": "Tienes $100,000 invertidos. ¿Cuánto sería una parte razonable en cripto?",
       "min": 0,
       "max": 30000,
       "step": 1000,
       "unidad": "$",
       "correcta": 7500,
       "tolerancia": 2500,
-      "expl": "Entre $5,000 y $10,000 (5-10% de $100,000). Más que eso empieza a convertir 'la porción especulativa' en el centro de tu estrategia."
+      "expl": "Entre $5,000 y $10,000, que es de 5% a 10%. Con más, una mala racha ya te cambia la vida."
     },
     {
       "tipo": "tf",
-      "q": "Las mismas reglas de riesgo/ganancia, diversificación y comisiones que aplican a inversión tradicional también aplican dentro de cripto.",
+      "q": "En cripto también aplica lo que ya aprendiste: a más ganancia más riesgo, repartir y cuidar comisiones.",
       "opciones": [
         "Verdadero",
         "Falso"
       ],
       "correcta": 0,
-      "expl": "Verdadero — solo cambia el nivel de volatilidad y la forma de custodia, no los principios."
+      "expl": "Verdadero. Solo cambia que sube y baja más, y quién guarda las llaves."
     },
     {
       "tipo": "case",
@@ -413,15 +413,15 @@ const PREGUNTAS_TM_B1_U3_U6 = {
   "tm_u4l1": [
     {
       "tipo": "mcq",
-      "q": "¿Cuál es el primer filtro antes de meter dinero a una casa de bolsa o app de inversión en México?",
+      "q": "¿Qué revisas primero antes de meter dinero a una app de inversión en México?",
       "opciones": [
         "Que tenga muchos seguidores en redes",
-        "Que esté regulada (CNBV)",
+        "Que esté autorizada",
         "Que la app se vea bonita",
         "Que un amigo ya la use"
       ],
       "correcta": 1,
-      "expl": "La regulación es el primer filtro contra estafas, antes incluso de ver rendimientos."
+      "expl": "Búscala en el SIPRES. Si no está, no sigas, prometa lo que prometa."
     },
     {
       "tipo": "case",
@@ -438,16 +438,16 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     },
     {
       "tipo": "case",
-      "q": "Una app de inversión no aparece registrada ante ningún regulador financiero. ¿Qué haces?",
+      "q": "Una app de inversión no aparece registrada en ningún lado. ¿Qué haces?",
       "ctx": "Su página se ve profesional y tiene buenas reseñas.",
       "opciones": [
         "Invierto de todos modos, se ve confiable",
-        "No meto dinero hasta verificar su regulación",
+        "No meto dinero hasta confirmar que está autorizada",
         "Solo invierto un poco, por si acaso",
         "Le pregunto a la misma app si es segura"
       ],
       "correcta": 1,
-      "expl": "Verse profesional no reemplaza la verificación real de regulación."
+      "expl": "Verse bien no prueba nada. El registro oficial sí."
     }
   ],
   "tm_u4l2": [
@@ -477,13 +477,13 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     },
     {
       "tipo": "tf",
-      "q": "Comparar comisiones entre opciones similares es tan importante como comparar rendimientos.",
+      "q": "Entre dos fondos parecidos, comparar cuánto cobran es tan importante como comparar cuánto pagan.",
       "opciones": [
         "Verdadero",
         "Falso"
       ],
       "correcta": 0,
-      "expl": "Correcto. Una comisión más alta reduce tu rendimiento neto real, año tras año."
+      "expl": "Verdadero. La comisión te la quitan cada año, ganes o no."
     }
   ],
   "tm_u4l3": [
@@ -503,7 +503,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     {
       "tipo": "case",
       "q": "Quieres invertir $2,000/mes pero llevas 8 meses esperando 'el mejor momento'. ¿Qué pasó?",
-      "ctx": "El mercado ha subido y bajado varias veces en esos 8 meses.",
+      "ctx": "El precio ha subido y bajado varias veces en esos 8 meses.",
       "opciones": [
         "Hiciste bien en esperar el momento perfecto",
         "Te perdiste 8 meses de crecimiento por intentar adivinar",
@@ -511,7 +511,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "Esperar siempre es lo mejor"
       ],
       "correcta": 1,
-      "expl": "Nadie predice el mercado de forma confiable. DCA evita quedarte paralizado."
+      "expl": "Nadie sabe cuál es el mejor día. Poner lo mismo cada mes te quita esa duda."
     },
     {
       "tipo": "tf",
@@ -539,7 +539,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     {
       "tipo": "case",
       "q": "Tu meta era 70% acciones / 30% CETES. Las acciones subieron mucho y ahora es 85/15. ¿Qué haces?",
-      "ctx": "Tu tolerancia al riesgo no cambió, solo el precio de las acciones.",
+      "ctx": "Tú no cambiaste de opinión. Solo subió el precio de las acciones.",
       "opciones": [
         "Nada, dejar que siga así para siempre",
         "Rebalancear: vender algo de acciones, comprar CETES, volver a 70/30",
@@ -547,7 +547,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "Meter todavía más a acciones, van bien"
       ],
       "correcta": 1,
-      "expl": "Rebalancear regresa el riesgo real a lo que habías decidido tolerar — no es reaccionar al miedo, es mantenimiento."
+      "expl": "Regresas al riesgo que habías escogido. No es miedo, es mantenimiento."
     },
     {
       "tipo": "case",
@@ -566,12 +566,12 @@ const PREGUNTAS_TM_B1_U3_U6 = {
   "tm_u5l1": [
     {
       "tipo": "case",
-      "q": "Tu compa te ofrece 15% mensual garantizado, con contrato firmado. ¿Le entras?",
+      "q": "Un vecino te ofrece 15% cada mes y te enseña el contrato. ¿Qué haces?",
       "ctx": "Dice que ya varios conocidos están cobrando puntual.",
       "opciones": [
-        "Sí, viene por escrito",
-        "Sí, seguro rinde muchísimo",
-        "No, eso es una estafa",
+        "Le entro, viene por escrito",
+        "Le entro, rinde muchísimo",
+        "No le entro, es una estafa",
         "Solo le doy la mitad, por si acaso"
       ],
       "correcta": 2,
@@ -623,22 +623,22 @@ const PREGUNTAS_TM_B1_U3_U6 = {
       "ctx": "Tu plan original era a 20 años.",
       "opciones": [
         "Vender de inmediato",
-        "Recordar tu horizonte original y si algo real cambió",
-        "Meter más deuda para comprar más",
-        "Dejar de revisar todo para siempre"
+        "Para cuándo quería el dinero y si algo de verdad cambió",
+        "Pedir prestado para comprar más",
+        "Nada, dejo de ver mi cuenta para siempre"
       ],
       "correcta": 1,
       "expl": "El pánico empuja a vender justo en el peor momento."
     },
     {
       "tipo": "tf",
-      "q": "El inversionista promedio suele obtener peores resultados que el mercado en general, por comprar y vender guiado por emociones.",
+      "q": "Muchas personas ganan menos que el fondo donde invierten, porque compran y venden por emoción.",
       "opciones": [
         "Verdadero",
         "Falso"
       ],
       "correcta": 0,
-      "expl": "Correcto — comprar en euforia y vender en pánico cuesta más que quedarse quieto con un plan."
+      "expl": "Verdadero. Comprar con euforia y vender con miedo sale más caro que quedarte quieto."
     }
   ],
   "tm_u5l3": [
@@ -666,7 +666,7 @@ const PREGUNTAS_TM_B1_U3_U6 = {
         "Solo aplica a expertos"
       ],
       "correcta": 1,
-      "expl": "Si gana más vendiéndote el curso que compartiendo información gratis, ese es su verdadero negocio."
+      "expl": "Si gana más vendiéndote el curso que invirtiendo, su negocio es el curso."
     },
     {
       "tipo": "tf",
@@ -695,16 +695,16 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     },
     {
       "tipo": "case",
-      "q": "Tu inversión vale menos de lo que pagaste. Te niegas a venderla 'hasta que regrese a lo que pagué', aunque ya no crees en ella.",
+      "q": "Tu inversión vale menos de lo que pagaste. No la vendes “hasta que regrese”, aunque ya no crees en ella. ¿Qué está pasando?",
       "ctx": "Sigues sosteniéndola solo por ese número.",
       "opciones": [
-        "Es una estrategia inteligente",
-        "Es aversión a la pérdida jugándote en contra",
-        "Es diversificación",
-        "Es DCA"
+        "Es una decisión inteligente",
+        "Me duele aceptar la pérdida",
+        "Estoy repartiendo mi riesgo",
+        "Estoy poniendo lo mismo cada mes"
       ],
       "correcta": 1,
-      "expl": "Aferrarte al precio de entrada en vez de evaluar la inversión hoy es un sesgo, no una estrategia."
+      "expl": "Pregúntate si hoy la comprarías. Lo que pagaste ya no importa."
     },
     {
       "tipo": "case",
@@ -723,15 +723,15 @@ const PREGUNTAS_TM_B1_U3_U6 = {
   "tm_u6l1": [
     {
       "tipo": "mcq",
-      "q": "¿Qué determina principalmente cómo debe verse TU regla simple de reparto de dinero?",
+      "q": "¿De qué depende tu regla para repartir tu dinero?",
       "opciones": [
-        "Lo que le funcionó a tu vecino",
-        "Tu edad, horizonte de tiempo y tolerancia real al riesgo",
-        "Siempre debe ser igual para todos",
-        "El consejo de un influencer"
+        "De lo que le funcionó a mi vecino",
+        "De cuándo lo voy a usar y cuánto aguanto que baje",
+        "De nada, es igual para todos",
+        "De lo que diga un influencer"
       ],
       "correcta": 1,
-      "expl": "No hay una regla única — depende de cuándo vas a usar el dinero y qué tanto riesgo real toleras."
+      "expl": "No hay una regla única. Cambia con tu edad, tus deudas y tus planes."
     },
     {
       "tipo": "case",
@@ -739,12 +739,12 @@ const PREGUNTAS_TM_B1_U3_U6 = {
       "ctx": "Ambas quieren invertir con cabeza.",
       "opciones": [
         "Sí, exactamente igual",
-        "No, tú puedes tolerar más riesgo en tu porción de inversión que ella",
+        "No, yo puedo arriesgar más que ella",
         "No importa, la edad no influye",
         "Ella debería arriesgar más que tú"
       ],
       "correcta": 1,
-      "expl": "A mayor horizonte, más margen para tolerar riesgo. Tu prima, más cerca de necesitar el dinero, conviene que sea más conservadora."
+      "expl": "Tú tienes 30 años para recuperarte de una baja. Ella solo 3, así que le conviene algo más seguro."
     },
     {
       "tipo": "slider",
@@ -764,12 +764,12 @@ const PREGUNTAS_TM_B1_U3_U6 = {
       "q": "¿Qué pasa en general con las ganancias que obtienes al invertir en México?",
       "opciones": [
         "Siempre llegan libres de cualquier impuesto",
-        "Pueden estar sujetas a ISR, según el instrumento",
+        "Muchas pagan un impuesto llamado ISR",
         "Solo pagan impuesto los millonarios",
         "Es ilegal que te cobren algo"
       ],
       "correcta": 1,
-      "expl": "Depende del instrumento: a veces la retención es automática, a veces la declaras tú."
+      "expl": "A veces te lo descuentan solo y a veces lo declaras tú."
     },
     {
       "tipo": "case",
@@ -840,15 +840,15 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     {
       "tipo": "case",
       "q": "Repaso final: tienes 28 años, fondo de emergencia listo, sin deudas caras. ¿Cuál es el orden correcto para seguir?",
-      "ctx": "Ya completaste todo el Bloque 1.",
+      "ctx": "Ya sabes ordenar tu dinero.",
       "opciones": [
         "Invertir todo primero, colchón después",
-        "Colchón → pagar deuda cara → definir horizonte/riesgo → diversificar e invertir constante",
+        "Decidir para cuándo es el dinero, repartirlo e invertir cada mes",
         "Meter todo a una sola acción de moda",
-        "Esperar 'el momento perfecto'"
+        "Esperar “el momento perfecto”"
       ],
       "correcta": 1,
-      "expl": "Ese orden protege primero lo urgente (colchón, deuda cara) y luego construye con cabeza."
+      "expl": "Ya tienes lo urgente: colchón y sin deudas caras. Ahora sigue lo de largo plazo, poco a poco."
     },
     {
       "tipo": "case",
@@ -866,15 +866,15 @@ const PREGUNTAS_TM_B1_U3_U6 = {
     {
       "tipo": "case",
       "q": "Alguien te ofrece 'la oportunidad de tu vida', ganancia garantizada del 20% mensual. ¿Qué haces con todo lo que aprendiste?",
-      "ctx": "Última pregunta del Bloque 1 — de aquí sigue el Bloque 2, cripto.",
+      "ctx": "Última pregunta de esta parte.",
       "opciones": [
         "Le entro, ya aprendí bastante para arriesgarme",
-        "Reconozco la señal de alarma y no meto un peso sin verificar regulación real",
-        "Le pregunto a mis amigos primero, si ellos entran yo también",
-        "Meto solo mis ahorros de emergencia, por si acaso"
+        "Es una alarma: no meto ni un peso",
+        "Si mis amigos entran, yo también",
+        "Meto solo mi ahorro de emergencia"
       ],
       "correcta": 1,
-      "expl": "¡Aprobado! Ganancia alta + garantizada = alarma, siempre. Con esto certificas el Bloque 1 completo."
+      "expl": "¡Aprobado! Mucha ganancia y garantizada es la señal más clara de estafa."
     }
   ]
 };

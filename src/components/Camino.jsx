@@ -1,6 +1,7 @@
 "use client";
 import { memo, useEffect, useMemo, useRef } from "react";
-import { LoaderPinwheel, Target } from "lucide-react";
+import { LoaderPinwheel, Lock, Medal, RotateCcw, Target } from "lucide-react";
+import { BLOQUES } from "@/data/temario";
 
 // Un solo camino continuo para TODO el curso — sin tarjetas separando
 // unidades (el usuario lo pidió explícito: "se ven separadas las cards,
@@ -12,6 +13,8 @@ const ALTO_NODO = 108;
 // del último nodo de la unidad anterior como del primer nodo de esta.
 const GAP_ANTES_HEADER = 52; // último nodo de la unidad previa → texto del título
 const GAP_DESPUES_HEADER = 56; // texto del título → primer nodo de esta unidad
+const ALTO_BLOQUE = 64; // nombre del bloque, arriba de su primera unidad
+const ALTO_EXAMEN = 128;
 const LADOS = [50, 66, 34];
 
 function construirItems(unidades) {
@@ -19,9 +22,11 @@ function construirItems(unidades) {
   let y = 8;
   let indiceGlobal = 0;
   unidades.forEach((u, i) => {
+    const abre = unidades[i - 1]?.bloque !== u.bloque; // primera unidad de su bloque
     // La primera unidad no necesita el gap "de separación del nodo anterior"
     // (no hay nodo anterior) — evita un hueco enorme antes de "UNIDAD 1".
-    const gapAntes = i === 0 ? 8 : GAP_ANTES_HEADER;
+    const gapAntes = (i === 0 ? 8 : GAP_ANTES_HEADER) + (abre ? ALTO_BLOQUE : 0);
+    if (abre) items.push({ tipo: "bloque", bloque: u.bloque, top: y + gapAntes - ALTO_BLOQUE });
     items.push({ tipo: "header", unidad: u, top: y + gapAntes });
     y += gapAntes + GAP_DESPUES_HEADER;
     u.lecciones.forEach((l) => {
@@ -35,6 +40,10 @@ function construirItems(unidades) {
       });
       y += ALTO_NODO;
     });
+    if (unidades[i + 1]?.bloque !== u.bloque) {
+      items.push({ tipo: "examen", bloque: u.bloque, top: y + 6 });
+      y += ALTO_EXAMEN;
+    }
   });
   return { items, alto: y };
 }
@@ -51,7 +60,7 @@ function curva(puntos) {
   return d;
 }
 
-export default function Camino({ unidades, estadoDe, onSeleccionar, ruletaEn = null, metaEn = null, anchoBox = 400 }) {
+export default function Camino({ unidades, estadoDe, onSeleccionar, vueltas = {}, repetir, examenDe, onExamen, ruletaEn = null, metaEn = null, anchoBox = 400 }) {
   // unidades es un import estático de temario.js — nunca cambia entre
   // renders, así que esto se calcula UNA sola vez en vez de en cada
   // render del padre (ej. cada 30s por el sondeo de corazones, o cada
@@ -91,7 +100,11 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, ruletaEn = n
       </svg>
 
       {items.map((it) =>
-        it.tipo === "header" ? (
+        it.tipo === "bloque" ? (
+          <h2 key={`b-${it.bloque}`} className="absolute left-0 right-0 px-2 text-[21px] font-[800] tracking-[-0.03em]" style={{ top: it.top }}>{BLOQUES[it.bloque].nombre}</h2>
+        ) : it.tipo === "examen" ? (
+          <div key={`x-${it.bloque}`} className="absolute left-0 right-0 px-2" style={{ top: it.top }}><Examen bloque={it.bloque} estado={examenDe(it.bloque).estado} onClick={() => onExamen(it.bloque)} /></div>
+        ) : it.tipo === "header" ? (
           <div
             key={`h-${it.unidad.id}`}
             className="absolute left-0 right-0 px-2"
@@ -115,11 +128,40 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, ruletaEn = n
               onSeleccionar={onSeleccionar}
               ruleta={it.leccion.id === ruletaEn}
               meta={!!metaEn?.has(it.leccion.id)}
+              vueltas={vueltas[it.leccion.id] ?? 0}
+              repite={!!repetir?.has(it.leccion.id)}
             />
           </div>
         )
       )}
     </div>
+  );
+}
+
+// Cierra cada bloque: 10 preguntas y el certificado.
+function Examen({ bloque, estado, onClick }) {
+  const n = BLOQUES[bloque].nombre;
+  const estilo = { done: "bg-accent border-accent text-black", listo: "bg-surface border-accent", locked: "bg-surface border-border border-dashed text-muted" }[estado];
+  return (
+    <button onClick={onClick} aria-disabled={estado === "locked"} className={`w-full min-h-[84px] px-4 py-3 rounded-card border-2 flex items-center gap-4 text-left active:scale-[0.98] transition-transform ${estilo}`}>
+      <span className={`w-12 h-12 rounded-full shrink-0 flex items-center justify-center ${estado === "done" ? "bg-black/15" : "bg-bg"}`}>{estado === "locked" ? <Lock size={20} /> : <Medal size={24} className={estado === "listo" ? "text-accent" : ""} />}</span>
+      <span className="flex-1 min-w-0">
+        <span className="block text-[16px] font-[800] leading-snug">{estado === "done" ? "Certificado ganado" : `Examen: ${n}`}</span>
+        <span className="block text-[14px] leading-snug mt-0.5">{estado === "done" ? `${n}. Toca para verlo` : estado === "listo" ? "10 preguntas. Con 8 bien ganas tu certificado" : "Se abre al terminar este bloque"}</span>
+      </span>
+    </button>
+  );
+}
+
+// Anillo de 3 partes alrededor del número: una por vuelta.
+const ARCO = 2 * Math.PI * 33;
+function Anillo({ van }) {
+  return (
+    <svg viewBox="0 0 72 72" className="absolute -inset-2 w-[72px] h-[72px] -rotate-90 pointer-events-none" aria-hidden="true">
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx="36" cy="36" r="33" fill="none" strokeWidth="4" strokeLinecap="round" stroke={i < van ? "#FF6B2D" : "#3A3A40"} strokeDasharray={`${ARCO / 3 - 9} ${ARCO}`} strokeDashoffset={-(ARCO / 3) * i - 4.5} />
+      ))}
+    </svg>
   );
 }
 
@@ -129,7 +171,7 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, ruletaEn = n
 // React se salta el re-render de un nodo si sus props son las mismas —
 // requiere que `leccion` y `onSeleccionar` tengan identidad estable entre
 // renders (vienen de un import estático y de useCallback en page.js).
-const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar, ruleta, meta }) {
+const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar, ruleta, meta, vueltas, repite }) {
   // Siempre muestra el número — decisión ya validada con el usuario en el
   // prototipo HTML ("solo números", extendido a todos los estados incluido
   // el bloqueado). El estado se comunica por color/borde, no por ícono.
@@ -146,10 +188,11 @@ const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar, ruleta
   };
 
   return (
-    <button onClick={onClick} aria-disabled={estado === "locked"} data-activa={estado === "active"} aria-label={`Lección ${numero}: ${leccion.titulo}. ${{ done: "Terminada, puedes repasarla", active: "Es la que sigue", default: "Disponible", locked: "Bloqueada" }[estado]}${ruleta ? ". Aquí puede salir la ruleta" : ""}${meta ? ". Es parte de tu meta" : ""}`} className="relative flex flex-col items-center gap-2">
+    <button onClick={onClick} aria-disabled={estado === "locked"} data-activa={estado === "active"} aria-label={`Lección ${numero}: ${leccion.titulo}. ${{ done: `${vueltas} de 3 vueltas${repite ? ". Te toca repetirla" : ""}`, active: "Es la que sigue", default: "Disponible", locked: "Bloqueada" }[estado]}${ruleta ? ". Aquí puede salir la ruleta" : ""}${meta ? ". Es parte de tu meta" : ""}`} className="relative flex flex-col items-center gap-2">
+      {repite && <span className="absolute left-[calc(50%+42px)] top-3 flex items-center gap-1 whitespace-nowrap pl-1.5 pr-2.5 py-1 rounded-full bg-[#FFC24B] text-black text-[13px] font-bold"><RotateCcw size={15} strokeWidth={3} />Repetir</span>}
       {ruleta && <span className="absolute left-[calc(50%+34px)] top-3 flex items-center gap-1 whitespace-nowrap pl-1 pr-2.5 py-1 rounded-full bg-white text-black text-[13px] font-bold"><LoaderPinwheel size={18} />Ruleta</span>}
       {meta && !ruleta && estado !== "done" && <span className="absolute left-[calc(50%+34px)] top-3 flex items-center gap-1 whitespace-nowrap pl-1.5 pr-2.5 py-1 rounded-full bg-surface border border-accent text-[13px] font-bold"><Target size={16} className="text-accent" />Tu meta</span>}
-      <div className={`${base} ${porEstado[estado]}`}>{numero}</div>
+      <div className="relative">{estado === "done" && <Anillo van={vueltas} />}<div className={`${base} ${porEstado[estado]}`}>{numero}</div></div>
       <div className="h-6 text-[13px] font-bold text-center">
         {estado === "active" && <span className="inline-block px-2.5 py-0.5 rounded-full bg-accent text-black animate-bounce motion-reduce:animate-none">Vas aquí</span>}
       </div>

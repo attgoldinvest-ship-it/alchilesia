@@ -30,13 +30,13 @@ const TEORIA_TM_B2_U8_U15 = {
   "tm_u8l5": {
     "titulo": "Ver números en rojo sin entrar en pánico",
     "texto": [
-      "Ver un número en rojo en tu posición abierta es tu 'PnL no realizado' — la ganancia o pérdida marcada al precio actual, mientras la posición sigue abierta.",
-      "Con una posición larga: PnL = (precio actual − tu precio de entrada) × tamaño. Con corta, al revés. Ese número cambia todo el tiempo — solo se vuelve real (PnL 'realizado') cuando cierras."
+      "Si compraste algo y hoy vale menos, ves un número en rojo. Es lo que perderías si vendieras en este momento. A esa ganancia o pérdida le dicen PnL.",
+      "Mientras no vendas, el número cambia todo el tiempo. Se vuelve definitivo cuando cierras."
     ],
-    "dato": "Ejemplo: compras 1 ETH a $3,000 y luego 1 ETH más a $3,100 → tu precio de entrada promedio queda en $3,050 para las 2 ETH juntas.",
-    "ejemplo": "Ves tu posición marcando −$80 en PnL no realizado. Eso no significa que ya perdiste $80 de forma definitiva — significa que, si cerraras la posición justo en este momento al precio actual, perderías eso. Si el precio se recupera antes de que cierres, ese número también se recupera.",
-    "error": "Cerrar una posición en pánico solo por ver un número en rojo, sin evaluar si tu razón original para entrar sigue siendo válida — el PnL no realizado es información del momento, no una sentencia final sobre tu decisión.",
-    "contexto": "Este mismo concepto (ganancia/pérdida 'marcada al mercado' mientras no vendes) ya lo viste con acciones en el Bloque 1 — en perpetuos se ve reflejado en tiempo real y con más frecuencia, pero la idea de fondo es la misma.",
+    "dato": "Una pregunta antes de cerrar: ¿cambió la razón por la que entré, o solo me asusté?",
+    "ejemplo": "Tu pantalla dice −$80. Si vendes ya, pierdes $80. Si esperas, puede mejorar o empeorar. Lo que ayuda es haber decidido antes hasta dónde aguantas.",
+    "error": "Vender solo por ver rojo. O lo contrario: no vender nunca y dejar que la pérdida crezca.",
+    "contexto": "Si compras algo a $3,000 y otra vez a $3,100, tu precio promedio es $3,050. Contra ese número se calcula si vas ganando.",
     "haz": "Escribe tu límite antes de practicar: 'Salgo si pierdo __%'."
   },
   "tm_u9l1": {
@@ -45,22 +45,22 @@ const TEORIA_TM_B2_U8_U15 = {
       "Comprar en 'spot' es comprar de verdad: pagas y la cripto es tuya hasta que la vendas. No vence y no usas dinero prestado.",
       "Si compras $600 y sube 10%, tienes $660. Si baja 10%, tienes $540. Lo más que puedes perder es lo que pusiste."
     ],
-    "dato": "Spot es el punto de partida más simple en cripto — antes de complicarte con perpetuos, apalancamiento o margen.",
+    "dato": "Spot es lo más simple que hay en cripto. Si vas a empezar, empieza aquí.",
     "ejemplo": "Compras $600 de Bitcoin en spot. Baja 30% y te quedan $420. Duele, pero sigue siendo tuyo y nadie te obliga a vender.",
-    "error": "Pensar que 'cripto' siempre implica apalancamiento y riesgo de liquidación — spot es exactamente igual de simple que comprar una acción en el Bloque 1, sin ninguna de esas complicaciones adicionales.",
-    "contexto": "Empezar por spot antes de tocar perpetuos es un orden lógico, no una regla obligatoria — te deja familiarizarte con cómo se mueve el precio de un activo antes de añadir apalancamiento y margen a la ecuación.",
+    "error": "Creer que comprar cripto siempre es con dinero prestado. En spot no debes nada, igual que cuando compras una acción.",
+    "contexto": "Practica primero en spot. Así conoces cómo se mueve el precio sin que te puedan sacar de golpe.",
     "haz": "Busca el precio de Bitcoin hoy y anótalo. Míralo otra vez mañana: ¿cuánto cambió?"
   },
   "tm_u9l2": {
-    "titulo": "Qué es un perpetuo (perp)",
+    "titulo": "Perpetuos: apostar al precio sin comprar",
     "texto": [
-      "Un perpetuo es un contrato que sigue el precio de algo, sin que lo compres. No tiene fecha de vencimiento, por eso se llama así.",
+      "Un perpetuo es una apuesta sobre el precio de algo, sin comprarlo. Se llama así porque no tiene fecha para terminar.",
       "Casi siempre se usa con dinero prestado. Eso quiere decir que puedes perder todo lo que pusiste en minutos, aunque el precio después regrese."
     ],
     "dato": "En spot tienes la moneda. En un perpetuo tienes una apuesta sobre su precio.",
-    "ejemplo": "Crees que un activo va a subir esta semana, pero no quieres pasar por el proceso de comprarlo y custodiarlo de verdad. Un perpetuo largo te da exposición a ese movimiento de precio sin necesidad de poseer el activo — como apostar al resultado sin comprar el producto.",
-    "error": "Confundir un perpetuo con 'una versión más del mismo activo' — es un contrato distinto, cuyo precio se mantiene pegado al del activo real gracias al funding rate, no porque sea el mismo instrumento.",
-    "contexto": "Para que el contrato no se aleje del precio real existe el funding, un pago entre quienes apuestan a que sube y quienes apuestan a que baja. Lo ves más adelante.",
+    "ejemplo": "Crees que Bitcoin va a subir. Con spot compras un pedacito y es tuyo. Con un perpetuo solo apuestas: si subió ganas, si bajó pierdes, y nunca tuviste Bitcoin.",
+    "error": "Creer que es otra forma de comprar la moneda. No es tuya, no la puedes mandar a tu wallet ni guardarla por años.",
+    "contexto": "Hay un pago llamado funding entre los que apuestan a que sube y los que apuestan a que baja. Lo ves en el próximo bloque.",
     "haz": "Di con tus palabras la diferencia entre tener Bitcoin y tener un perpetuo de Bitcoin."
   },
   "tm_u9l3": {
@@ -69,176 +69,176 @@ const TEORIA_TM_B2_U8_U15 = {
       "'Long' es apostar a que el precio sube. 'Short' es apostar a que baja.",
       "Si estás en long y sube, ganas; si baja, pierdes. En short es al revés."
     ],
-    "dato": "En un long, el precio no puede bajar de cero. En un short, puede subir sin límite: por eso el short puede salir más caro.",
-    "ejemplo": "Alguien piensa que un activo está sobrevalorado y va a caer. Se pone 'short'. Si el precio efectivamente baja 15%, esa persona gana — exactamente lo opuesto de lo que le pasaría a alguien 'long' con la misma caída.",
-    "error": "Ponerte 'short' pensando que funciona igual que 'vender' una posición larga — son cosas distintas: cerrar un long es salir de una apuesta al alza, abrir un short es entrar a una apuesta nueva a la baja, con su propio riesgo de liquidación si el precio sube en tu contra.",
-    "contexto": "En inversión tradicional (Bloque 1), apostarle a la baja de una acción existe pero es mucho menos accesible para una persona normal (requiere pedir prestadas las acciones, entre otros pasos) — en perpetuos, long y short son igual de directos, es solo un botón distinto.",
+    "dato": "Si apuestas a que sube, lo peor es que llegue a cero. Si apuestas a que baja, el precio puede subir sin límite. Por eso el short puede salir más caro.",
+    "ejemplo": "Dani cree que algo está muy caro y abre un short. Baja 15% y gana. Si hubiera subido 15%, habría perdido lo mismo.",
+    "error": "Confundir vender con abrir un short. Vender es salirte. Un short es entrar a una apuesta nueva, y también puedes perder.",
+    "contexto": "En la bolsa apostar a que algo baja es más complicado. En estas apps es solo otro botón, y por eso mucha gente entra sin entenderlo.",
     "haz": "Busca si Bitcoin subió o bajó hoy. Di en voz alta si un long iría ganando."
   },
   "tm_u9l4": {
-    "titulo": "Fees: el ladrón silencioso, versión cripto",
+    "titulo": "Comisiones: lo que pagas sin notarlo",
     "texto": [
-      "Cada operación paga una comisión, casi siempre un porcentaje del total. Suele haber dos tarifas: 'taker', cuando compras o vendes al instante, y 'maker', cuando dejas tu orden esperando. La maker suele ser más barata.",
-      "Suena a nada por operación, hasta que operas seguido. Cada plataforma tiene su tabla: revísala antes de empezar."
+      "Cada vez que compras o vendes pagas comisión. Casi siempre es un porcentaje del total.",
+      "Suele haber dos precios. Comprar al instante cuesta más: le dicen taker. Dejar tu orden esperando cuesta menos: le dicen maker."
     ],
-    "dato": "0.05% no suena a mucho, hasta que haces 200 operaciones al mes — es exactamente el mismo efecto de las comisiones que viste en el Bloque 1, solo que por operación en vez de por año.",
-    "ejemplo": "Una plataforma cobra 0.05% y tú haces 50 operaciones de $10,000 en un mes. Son $5 por operación: $250 al mes solo en comisiones, ganes o pierdas.",
+    "dato": "0.05% no suena a nada. Con 200 operaciones al mes, sí.",
+    "ejemplo": "Una app cobra 0.05%. Haces 50 operaciones de $10,000 en un mes. Son $5 cada una: $250, ganes o pierdas.",
     "error": "Ver solo si la operación ganó. Si ganaste $4 y pagaste $5 al entrar y $5 al salir, en realidad perdiste $6.",
-    "contexto": "Además de la comisión puede haber costo de red (gas), diferencia entre el precio de compra y el de venta, y funding en los perpetuos. Súmalos todos.",
+    "contexto": "Suma también el gas, que es lo que cobra la red, y la diferencia entre el precio de compra y el de venta.",
     "haz": "Calcula 0.05% de $10,000 y multiplícalo por 40 operaciones."
   },
   "tm_u10l1": {
     "titulo": "Tipos de orden: mercado, límite, stop",
     "texto": [
-      "Una orden es la instrucción que le das a la plataforma. 'Mercado' compra ya, al precio que haya. 'Límite' compra solo a tu precio o a uno mejor, aunque tarde o nunca pase.",
-      "'Stop' se queda dormida y despierta cuando el precio toca el nivel que elegiste. Se usa sobre todo para salir antes de perder más."
+      "Una orden es la instrucción que le das a la app. Mercado: compra ya, al precio que haya. Límite: compra solo si llega al precio que yo digo.",
+      "Stop: se queda esperando y se activa cuando el precio toca tu número. Sirve sobre todo para salirte antes de perder más."
     ],
-    "dato": "Una orden límite es como decirle al Uber 'solo lo pido si cuesta menos de $80' — puede que nunca llegue a ese precio, pero si llega, ya tienes tu condición puesta de antemano.",
-    "ejemplo": "Quieres comprar un activo solo si baja a $2,800 (hoy está en $2,950). Pones una orden límite en $2,800 y te vas a dormir — si el precio la toca durante la noche, se ejecuta sola; si nunca baja hasta ahí, simplemente no se ejecuta, sin que pierdas nada por no estar pendiente.",
-    "error": "Usar una orden de mercado cuando en realidad tenías tiempo de esperar tu precio — la orden de mercado prioriza velocidad, y en momentos de mucho movimiento eso puede significar ejecutarte a un precio peor del que viste en pantalla.",
-    "contexto": "Stop no es un tipo de orden que se activa 'siempre a favor tuyo' como TP — se usa tanto para limitar pérdidas (stop-loss) como para entrar a una posición cuando el precio confirma un movimiento (ruptura), dependiendo de cómo la configures.",
+    "dato": "Una orden límite es como decir “pido el taxi solo si cuesta menos de $80”. Puede que nunca pase.",
+    "ejemplo": "Algo vale $2,950 y tú lo quieres en $2,800. Pones una orden límite y te duermes. Si baja a $2,800, se compra sola. Si no, no pasa nada.",
+    "error": "Usar mercado cuando no tienes prisa. Si el precio se está moviendo rápido, pagas más caro de lo que viste.",
+    "contexto": "Un stop también se puede usar para comprar cuando algo sube a cierto precio. Para empezar, úsalo solo para cuidarte.",
     "haz": "Busca el precio de Bitcoin y escribe a cuánto lo comprarías con una orden límite."
   },
   "tm_u10l2": {
-    "titulo": "Take Profit / Stop Loss",
+    "titulo": "Decide tu salida antes de entrar",
     "texto": [
-      "Programar tu salida ANTES de entrar, no cuando ya estás en pánico o en euforia.",
-      "'Take Profit' cierra cuando llegas a tu meta de ganancia. 'Stop Loss' cierra cuando llegas a la pérdida máxima que aceptaste."
+      "Decide cuándo te sales antes de entrar, con la cabeza fría.",
+      "Take Profit cierra solo cuando ya ganaste lo que querías. Stop Loss cierra solo cuando perdiste lo máximo que aceptaste."
     ],
-    "dato": "Es como ponerte una alarma para irte de la fiesta a las 11pm ANTES de llegar — decidido con la cabeza fría, no a medianoche.",
-    "ejemplo": "Antes de abrir una posición, defines: 'cierro con ganancia si sube 8%, cierro con pérdida si baja 4%'. Sea cual sea el resultado, la decisión ya estaba tomada de antemano — no depende de cómo te sientas viendo el precio moverse en tiempo real.",
-    "error": "Mover tu Stop Loss más lejos 'para darle más espacio' justo cuando el precio ya se está acercando a él — eso no es ajustar una estrategia, es la misma emoción que el Stop Loss estaba diseñado para evitar, tomando el control de nuevo.",
+    "dato": "Es como poner la alarma para irte de la fiesta a las 11 antes de llegar.",
+    "ejemplo": "Compras $1,000 de algo. Decides: si sube 8% me salgo con $80 más, y si baja 4% me salgo con $40 menos. Pase lo que pase, ya no decides con miedo.",
+    "error": "Mover tu Stop Loss más lejos cuando el precio se acerca. Lo pusiste justo para ese momento.",
     "contexto": "Un Stop Loss ayuda, pero no es una garantía: si el precio salta de golpe, puede cerrarse a un precio peor que el que pusiste.",
     "haz": "Escribe tres números para una compra ficticia: entrada, ganancia y pérdida máxima."
   },
   "tm_u10l3": {
-    "titulo": "Scale Orders y TWAP: entrar/salir en partes",
+    "titulo": "Comprar en partes: Scale y TWAP",
     "texto": [
-      "'Scale' reparte tu orden en varias órdenes límite a distintos precios, en vez de meter todo a un solo precio.",
-      "'TWAP' reparte tu orden en el TIEMPO: compra o vende partes pequeñas cada cierto rato, para no mover el precio si es una orden grande."
+      "Cuando compras mucho de golpe, puedes empujar el precio tú mismo. Para evitarlo, compras en partes.",
+      "Scale reparte tu compra en varios precios. TWAP la reparte en el tiempo: un poco cada rato."
     ],
-    "dato": "Como comprar despensa poco a poco durante el mes en vez de gastar toda la quincena el primer día — reduces el riesgo de comprar todo justo en el peor momento.",
-    "ejemplo": "Quieres comprar un monto grande sin mover el precio de golpe. Con Scale, repartes esa compra en 10 órdenes límite a distintos precios dentro de un rango; con TWAP, repartes la misma compra en pequeñas partes a lo largo de 4 horas. Ambas evitan el impacto de meter todo en un solo instante.",
-    "error": "Usar una sola orden de mercado grande cuando el monto es considerable frente a la liquidez disponible — eso puede mover el precio en tu contra mientras se ejecuta, algo que Scale y TWAP están diseñados justamente para evitar.",
-    "contexto": "Con montos chicos casi no se nota la diferencia. Estas órdenes ayudan sobre todo cuando tu compra es grande para ese mercado.",
+    "dato": "Es como hacer la despensa en varias idas, no toda el primer día.",
+    "ejemplo": "Quieres comprar $50,000. Con Scale pones 10 compras de $5,000, cada una a un precio distinto. Con TWAP la app compra un poquito cada rato durante 4 horas.",
+    "error": "Meter una compra grande de un jalón en una moneda que casi nadie vende. Terminas pagando cada vez más caro.",
+    "contexto": "Con cantidades chicas casi no se nota. Basta con saber que existen.",
     "haz": "Divide una compra ficticia de $1,000 en cuatro partes y decide a qué precio va cada una."
   },
   "tm_u10l4": {
     "titulo": "Precio de entrada y ganancia real",
     "texto": [
-      "Si compras en varias partes, tu precio de entrada es el promedio de lo que pagaste. Compraste 1 en $3,000 y otra en $3,100: tu promedio es $3,050.",
-      "Tu ganancia o pérdida se llama PnL. Es lo que ganaste por el precio, menos las comisiones. Solo es definitiva cuando cierras."
+      "Si compras en partes, tu precio de entrada es el promedio de lo que pagaste. Compraste uno en $3,000 y otro en $3,100: tu promedio es $3,050.",
+      "Tu ganancia real es lo que subió el precio menos las comisiones. Y solo cuenta cuando ya vendiste."
     ],
-    "dato": "Una app puede mostrarte '+50%' cuando el precio subió 5%. Está contando solo lo que tú pusiste, no lo prestado. Con una baja pasa igual, pero en contra.",
+    "dato": "Una app puede decir +50% cuando el precio subió 5%. Cuenta solo lo que pusiste tú, no lo que te prestaron. Cuando baja, pasa igual en contra.",
     "ejemplo": "Pones $300 y la plataforma te presta para mover $3,000. El precio sube 5%: ganas $150, que es 50% de tus $300. Si baja 5%, pierdes esos mismos $150.",
     "error": "Comparar ese '+50%' con el 8% anual de un fondo. Uno arriesgó perder todo en una tarde y el otro no.",
     "contexto": "A ese porcentaje sobre lo que pusiste le dicen ROE.",
     "haz": "Calcula el promedio de dos compras: $80 y $100. Te debe dar $90."
   },
   "tm_u11l1": {
-    "titulo": "Margen y apalancamiento",
+    "titulo": "Operar con dinero prestado",
     "texto": [
-      "Apalancarte es operar con dinero prestado. Tú pones una parte, que se llama margen, y la plataforma completa el resto. Con 10x, $100 tuyos mueven $1,000.",
-      "Las ganancias y las pérdidas se calculan sobre los $1,000, no sobre tus $100. Por eso todo pasa 10 veces más rápido."
+      "Apalancarte es operar con dinero prestado. Tú pones una parte, que se llama margen, y la app pone el resto. Con 10x, tus $100 mueven $1,000.",
+      "Ganas o pierdes sobre los $1,000, no sobre tus $100. Todo pasa 10 veces más rápido."
     ],
-    "dato": "Con apalancamiento 10x, un movimiento de apenas 10% en tu contra puede acercarte mucho a perder el 100% de lo que pusiste de margen.",
-    "ejemplo": "Con $500 de margen y 10x de apalancamiento, controlas una posición de $5,000. Si el activo sube 10%, ganas $500 (duplicaste tu margen). Si baja 10%, pierdes esos mismos $500 — el mismo movimiento porcentual, pero amplificado 10 veces sobre tu capital real puesto.",
-    "error": "Elegir el apalancamiento máximo disponible 'porque se puede' sin calcular qué movimiento de precio te dejaría sin margen — el apalancamiento no es una opción que siempre convenga maximizar, es una herramienta que amplifica en ambas direcciones.",
-    "contexto": "El apalancamiento no es exclusivo de cripto — existe en bienes raíces (una hipoteca es apalancamiento) y en otros instrumentos tradicionales — lo que cambia en perpetuos es qué tan fácil y rápido es ajustarlo, y qué tan rápido se mueve el precio del activo subyacente.",
+    "dato": "Con 10x, basta que el precio baje 10% para que pierdas casi todo lo que pusiste.",
+    "ejemplo": "Pones $500 con 10x y mueves $5,000. Si sube 10%, ganas $500. Si baja 10%, pierdes tus $500 completos.",
+    "error": "Usar el máximo “porque la app me deja”. Que te presten mucho no quiere decir que te convenga.",
+    "contexto": "Un crédito para comprar casa también es dinero prestado. La diferencia es que nadie te quita la casa porque el precio bajó un martes.",
     "haz": "Divide 100 entre 5, 10 y 20. Son los porcentajes de baja que borran tu dinero."
   },
   "tm_u11l2": {
-    "titulo": "Funding Rate",
+    "titulo": "Funding: el pago que casi nadie ve",
     "texto": [
-      "El funding es un pago periódico entre quienes tienen posiciones abiertas. Mantiene el precio del perpetuo pegado al precio real del activo.",
-      "Si el funding es positivo, los 'long' le pagan a los 'short'. Si es negativo, al revés. Solo pagas o recibes si tu posición está abierta cuando se aplica."
+      "El funding es un pago que se hacen entre sí las personas con perpetuos abiertos. Sirve para que el precio del perpetuo no se aleje del precio real.",
+      "Si es positivo, los que apuestan a que sube (long) les pagan a los que apuestan a que baja (short). Si es negativo, es al revés."
     ],
     "dato": "El funding no es la comisión de la plataforma: es otro costo aparte, que pagas o recibes de otros traders.",
-    "ejemplo": "Mantienes una posición 'long' abierta durante varios días con funding positivo constante. Cada vez que se aplica el pago, una pequeña parte de tu posición se va en funding a los 'short' — no es una comisión de la plataforma, es el costo de mantener esa posición abierta cuando el mercado está inclinado hacia un lado.",
-    "error": "Ignorar el funding rate en una posición que planeas mantener abierta mucho tiempo — en operaciones cortas apenas se nota, pero mantenida por semanas puede acumularse a un costo (o ganancia) considerable, sin que hayas movido el precio de entrada.",
-    "contexto": "El funding existe precisamente para mantener el precio del perpetuo pegado al precio real del activo — sin él, el contrato podría alejarse del precio spot sin ningún mecanismo que lo corrija.",
+    "ejemplo": "Dejas un long de $10,000 abierto un mes, con funding de 0.01% cada 8 horas. Pagas $1 tres veces al día. Al mes son $90, aunque el precio no se mueva.",
+    "error": "Olvidarlo cuando dejas algo abierto por semanas. En un rato casi no se nota. En un mes puede comerse tu ganancia.",
+    "contexto": "Solo pagas o recibes si tu operación está abierta a la hora del cobro. La app te muestra cuánto falta.",
     "haz": "Multiplica $1 por 3 y por 30. Así se acumula un pago que parece nada."
   },
   "tm_u11l3": {
-    "titulo": "Liquidación: lo que todo principiante ignora hasta que le pasa",
+    "titulo": "Liquidación: cuando te sacan de la operación",
     "texto": [
-      "Si el precio va muy en tu contra, tu margen ya no alcanza y la plataforma cierra tu operación sola. Eso es la liquidación: pierdes casi todo lo que pusiste.",
-      "Con margen 'aislado' solo arriesgas lo que pusiste en esa operación. Con margen 'cruzado', la plataforma puede tomar también el resto de tu cuenta."
+      "Si el precio va muy en tu contra, lo que pusiste ya no alcanza y la app cierra tu operación sola. Eso es la liquidación: pierdes casi todo lo que pusiste.",
+      "Con margen aislado solo arriesgas lo que pusiste en esa operación. Con margen cruzado, la app también puede tomar el resto de tu cuenta."
     ],
-    "dato": "Entre más apalancamiento uses, más cerca de tu precio de entrada está tu precio de liquidación — con poco apalancamiento, tienes mucho más margen de maniobra.",
-    "ejemplo": "Dos personas abren la misma posición 'long': una con 3x de apalancamiento, otra con 25x. Un mismo movimiento del precio en contra (digamos, −8%) puede no acercar a la primera a liquidación, mientras que a la segunda la liquida por completo — mismo activo, mismo movimiento, resultado totalmente distinto según el apalancamiento elegido.",
-    "error": "Operar en margen cruzado sin entender que una liquidación fuerte en una posición puede jalar del resto de tu saldo. Si quieres que el daño quede limitado a una sola posición, usa margen aislado.",
-    "contexto": "El margen de mantenimiento, el mínimo que dispara la liquidación, cambia según la plataforma y el mercado. Revisa cuál modo de margen trae activado la tuya y el precio de liquidación antes de confirmar.",
+    "dato": "Mientras más dinero prestado usas, menos tiene que moverse el precio para sacarte.",
+    "ejemplo": "Dos personas apuestan a que sube. Una usa 3x y la otra 25x. El precio baja 8%. La primera sigue dentro. La segunda perdió todo hace rato.",
+    "error": "Usar margen cruzado sin saberlo. Una sola mala operación puede llevarse también tu demás dinero.",
+    "contexto": "Antes de confirmar, revisa dos cosas en la pantalla: si dice aislado o cruzado, y el precio de liquidación.",
     "haz": "Explícale a alguien por qué con 25x una baja de 4% te saca."
   },
   "tm_u11l4": {
-    "titulo": "Simulador de liquidación",
+    "titulo": "¿Cuánto tiene que bajar para sacarte?",
     "texto": [
-      "Regla aproximada: con apalancamiento 5x, una caída de alrededor de 20% (1 ÷ 5) en tu contra te deja sin margen. El número exacto cambia un poco según el mercado.",
-      "Muchas plataformas muestran el precio estimado de liquidación antes de confirmar la orden. Revisarlo es parte de decidir cuánto meter, no un dato de curiosidad."
+      "Una cuenta rápida: divide 100 entre lo que te prestan. Con 5x, 100 entre 5 son 20. Una baja de casi 20% te saca.",
+      "El número exacto cambia un poco. Muchas apps te lo muestran antes de confirmar. Míralo siempre."
     ],
-    "dato": "Con $100 de margen y apalancamiento 5x en un mercado cualquiera, una caída de aproximadamente 20% en tu contra te acerca a la liquidación — siempre revisa el precio exacto que te muestra la plataforma antes de confirmar.",
-    "ejemplo": "Antes de confirmar una posición con 5x de apalancamiento, la plataforma te muestra un precio de liquidación estimado. Si ese precio está muy cerca de tu precio de entrada (por ejemplo, a solo 18-20% de distancia), sabes de antemano exactamente qué tan poco margen de error tienes — no hace falta calcularlo tú mismo, pero sí entender qué significa.",
-    "error": "Confiar en la regla aproximada (1 ÷ apalancamiento) como si fuera el número exacto en todos los casos — es útil para tener una idea rápida, pero el margen de mantenimiento varía por mercado, así que el precio real que muestra la plataforma antes de confirmar es el dato que de verdad importa.",
-    "contexto": "Ningún simulador o regla aproximada sustituye revisar el precio de liquidación específico que la plataforma calcula para tu orden exacta, con el mercado, tamaño y apalancamiento que elegiste — ese es el número que se aplica de verdad.",
+    "dato": "2x: 50%. 5x: 20%. 10x: 10%. 20x: 5%. Eso es lo que tiene que moverse en tu contra para sacarte.",
+    "ejemplo": "Algo vale $1,000 y entras con 5x. La app te dice que te liquida cerca de $810. Piensa: ¿puede bajar a $810 esta semana? Si la respuesta es sí, usa menos.",
+    "error": "Creer que la cuenta rápida es exacta. La app te saca un poco antes, porque exige que siempre quede algo de tu dinero.",
+    "contexto": "Hay días en que una cripto se mueve 10%. Con 10x, un día así te deja sin nada.",
     "haz": "Escribe el préstamo más alto que aceptarías. Si dudas, la respuesta es cero."
   },
   "tm_u12l1": {
-    "titulo": "Grid Bots",
+    "titulo": "Robots que compran y venden (grid bots)",
     "texto": [
-      "Un grid bot es un programa que compra cuando el precio baja un poco y vende cuando sube un poco, dentro de un rango que tú eliges.",
-      "Funciona mientras el precio va y viene dentro del rango. Si se sale hacia arriba, ya vendió todo y deja de ganar. Si se sale hacia abajo, te quedas con lo que compró, ya más barato."
+      "Un grid bot es un programa que compra cuando baja un poquito y vende cuando sube un poquito, entre dos precios que tú eliges.",
+      "Gana mientras el precio va y viene entre esos dos números. Si sube de más, ya vendió todo y dejas de ganar. Si baja de más, te quedas con algo que vale menos."
     ],
-    "dato": "Un bot no es ganancia garantizada. Con apalancamiento, un precio que se sale del rango puede llevarte a liquidación.",
-    "ejemplo": "Configuras un grid bot entre $2,800 y $3,200 para un activo que hoy está en $3,000. Mientras el precio oscile dentro de ese rango, el bot compra bajo y vende alto una y otra vez. Si una noticia hace que el precio se dispare a $3,800, el bot ya vendió todo su inventario en $3,200 y se queda sin poder capturar la subida adicional.",
-    "error": "Configurar un grid bot con apalancamiento sin considerar qué tan probable es que el precio se salga del rango que elegiste — un grid sin apalancamiento tiene un riesgo distinto (dejar de ganar) al de un grid apalancado (riesgo de liquidación).",
-    "contexto": "Un grid bot funciona mejor en mercados que se mueven de lado (rango lateral) que en mercados con una tendencia fuerte y sostenida en una sola dirección — elegir bien el rango y el activo es tan importante como configurar el bot en sí.",
+    "dato": "Un robot no asegura ganancias. Y con dinero prestado, puede perder todo.",
+    "ejemplo": "Lo pones entre $2,800 y $3,200. Mientras el precio se mueva ahí, compra barato y vende caro. Si se va a $3,800, ya vendió todo en $3,200 y te perdiste lo demás.",
+    "error": "Ponerlo con dinero prestado sin pensar qué pasa si el precio se sale. Ahí ya no es dejar de ganar: es perder lo que pusiste.",
+    "contexto": "Sirve cuando el precio va y viene sin rumbo. Cuando sube o baja con fuerza, no ayuda.",
     "haz": "Elige un rango para Bitcoin y revisa en una semana si el precio se salió."
   },
   "tm_u12l2": {
-    "titulo": "Vaults",
+    "titulo": "Vaults: la alcancía compartida",
     "texto": [
-      "Un 'vault' es una alcancía compartida: metes tu cripto a una estrategia que maneja otra persona o un programa.",
-      "No es 'sin riesgo' solo porque no la manejas tú: si la estrategia pierde, tu parte baja igual. Quien la maneja puede usar apalancamiento, con riesgo de perder el fondo completo."
+      "Un vault es una alcancía compartida. Metes tu cripto y otra persona, o un programa, decide qué hacer con ella.",
+      "Que no la manejes tú no quita el riesgo. Si le va mal, tu parte baja igual. Y puede estar usando dinero prestado."
     ],
-    "dato": "Antes de meter dinero, revisa cuánto tarda el retiro. Muchos vaults tienen plazo de espera, y algunos lo reinician con cada depósito.",
-    "ejemplo": "Metes $1,000 a un vault con espera de 1 día para retirar. Dos semanas después agregas $200. Si ese vault reinicia el plazo con cada depósito, esperas otro día por los $1,200 completos.",
-    "error": "Meter dinero a un vault pensando que 'no lo manejo yo, entonces no hay riesgo real' — el líder del vault puede usar apalancamiento, y si su estrategia pierde o se liquida, el valor de tu parte baja exactamente igual que si hubieras operado tú mismo.",
+    "dato": "Antes de entrar, pregunta cuánto tarda en salir tu dinero. Algunos te hacen esperar días.",
+    "ejemplo": "Metes $1,000 a un vault que pide esperar 1 día para sacar. Luego agregas $200. Si el plazo empieza otra vez con cada depósito, esperas otro día por los $1,200.",
+    "error": "Pensar “como no lo muevo yo, no pierdo”. Si quien lo maneja pierde, tú también.",
     "contexto": "Tres preguntas antes de entrar: quién lo maneja, cuánto ha llegado a perder y cuánto cobra. Que haya ganado antes no asegura que gane después.",
     "haz": "Haz tres preguntas a cualquier vault: quién lo maneja, cuánto ha perdido y cuánto tarda el retiro."
   },
   "tm_u12l3": {
-    "titulo": "Staking",
+    "titulo": "Staking: te pagan por dejarla quieta",
     "texto": [
-      "'Staking' es apartar tu cripto para ayudar a que una red funcione, a cambio de una recompensa. La tasa cambia y nadie te la garantiza.",
-      "No es lo mismo que un plazo fijo del banco: la recompensa se paga en esa misma cripto, que puede bajar de precio. Y sacar tu dinero puede tardar días o semanas, según la red."
+      "Staking es dejar apartada tu cripto para ayudar a que una red funcione. A cambio te dan más de esa misma cripto. Cuánto te dan cambia, y nadie lo garantiza.",
+      "No es como el plazo fijo del banco: te pagan en una moneda que puede bajar de precio. Y sacarla puede tardar días o semanas."
     ],
-    "dato": "A diferencia de un banco (que en México tiene el respaldo del IPAB), staking no tiene ese tipo de seguro de depósito si algo sale mal con el protocolo.",
-    "ejemplo": "Delegas tokens a un validador y empiezas a recibir recompensas de staking cada cierto tiempo. Si el precio del token cae 30% mientras tu recompensa acumulada sube 5% en cantidad de tokens, tu valor total en dinero puede terminar por debajo de donde empezaste — la recompensa no protege contra la caída del precio del token.",
-    "error": "Comparar staking con un plazo fijo bancario tradicional solo porque ambos 'generan un rendimiento con el tiempo' — un plazo fijo no tiene riesgo de que el activo mismo pierda valor; el token que recibes de recompensa en staking sí puede subir o bajar de precio.",
+    "dato": "En un banco, el IPAB protege tus ahorros hasta cierto límite. En staking nadie te los protege.",
+    "ejemplo": "Dejas 100 monedas y al año tienes 105. Pero cada una bajó de $10 a $7. Empezaste con $1,000 y terminas con $735.",
+    "error": "Escogerlo solo porque dice “12% al año”. Si la moneda baja 30%, ese 12% no te salva.",
     "contexto": "Antes de hacer staking, pregunta cuánto tarda la salida en esa red. No uses dinero que podrías necesitar pronto.",
     "haz": "Busca cuántos días tarda en salir el staking de una red."
   },
   "tm_u12l4": {
-    "titulo": "Copy Trading",
+    "titulo": "Copiar a otra persona (copy trading)",
     "texto": [
-      "Copiar operaciones es que tu cuenta haga lo mismo que otra persona, en proporción a tu dinero. Si arriesga 10% de lo suyo, tú arriesgas 10% de lo que asignaste.",
-      "Tú pones los límites: cuánto dinero asignas, cuánto préstamo aceptas y en qué pérdida se detiene la copia."
+      "Copiar es que tu cuenta haga lo mismo que otra persona, según tu dinero. Si arriesga 10% de lo suyo, tú arriesgas 10% de lo que pusiste.",
+      "Tú pones los límites: cuánto dinero, cuánto préstamo y en qué pérdida se detiene."
     ],
     "dato": "Copiar no te quita el riesgo: puedes perder parte o todo lo que asignaste. Que a alguien le haya ido bien antes no garantiza nada.",
-    "ejemplo": "Asignas $2,000 a copiar a un trader que gestiona una posición mucho más grande. Cuando ese trader abre una posición al 10% de su capital, tu copia abre proporcionalmente al 10% de tus $2,000 — no una copia idéntica en dinero, sino proporcional a lo que tú asignaste.",
-    "error": "Copiar a un trader basándote solo en su desempeño de los últimos meses, sin fijar tus propios límites (apalancamiento máximo, stop automático) — el desempeño pasado no garantiza nada, y sin tus propios límites, el riesgo que asumes es exactamente el mismo que el del trader original.",
-    "contexto": "Tú mantienes el control de tus propios límites de riesgo en todo momento — puedes fijar hasta dónde estás dispuesto a copiar y un stop automático si tu copia pierde cierto porcentaje, sin depender de que el trader original haga lo mismo.",
+    "ejemplo": "Pones $2,000 para copiar a alguien que maneja $200,000. Mete 10%: son $20,000 suyos y $200 tuyos.",
+    "error": "Copiar a quien ganó mucho el último mes, sin poner límite de pérdida. Quizá tuvo suerte o arriesgó de más.",
+    "contexto": "A quien copias no le duele tu pérdida. A veces hasta cobra parte de lo que ganas.",
     "haz": "Escribe en qué pérdida dejarías de copiar a alguien, antes de empezar."
   },
   "tm_u14l1": {
     "titulo": "Los 4 riesgos que sí existen",
     "texto": [
-      "De mercado: el precio se mueve en tu contra y pierdes. De protocolo o plataforma: falla el sistema donde están tus fondos.",
-      "De la app: la pantalla se cae y no puedes operar por un rato. De tu propia wallet: si pierdes el acceso, pierdes tus fondos, sin 'recuperar contraseña'."
+      "Hay cuatro. Uno: el precio baja. Dos: falla o cierra la empresa o el programa donde tienes tu dinero.",
+      "Tres: se cae la app justo cuando la necesitas. Cuatro: pierdes la llave de tu wallet, y no hay botón de “olvidé mi contraseña”."
     ],
     "dato": "Cada riesgo se cuida distinto: el de mercado, con montos chicos; el de plataforma, sin poner todo en un lugar; el de tu wallet, con tu frase bien guardada.",
-    "ejemplo": "Ana usa mucho apalancamiento y se liquida: riesgo de mercado. A Beto se le pierde su frase semilla: riesgo de su wallet. A Carla se le cae la app una hora: riesgo de la app. Son problemas distintos y cada uno se previene de otra forma.",
+    "ejemplo": "Ana pidió mucho prestado y perdió todo: el precio. A Beto se le perdió su frase: su llave. A Carla se le cayó la app una hora: la app. Cada uno se previene distinto.",
     "error": "Pensar 'mi wallet es mía, entonces no hay riesgo'. Eso solo evita que una empresa se quede con tu dinero. El precio puede bajar igual y tú puedes perder tu llave.",
     "contexto": "Hay más riesgos, como cambios en las leyes o monedas que casi nadie compra. Estos 4 son los que conviene entender primero.",
     "haz": "Di cuál de los cuatro riesgos te preocupa más y qué harías hoy para bajarlo."
@@ -246,73 +246,73 @@ const TEORIA_TM_B2_U8_U15 = {
   "tm_u14l2": {
     "titulo": "Estafas específicas de cripto",
     "texto": [
-      "Rug pulls: el proyecto desaparece con el dinero de los inversionistas. Airdrops falsos: te piden conectar tu wallet a un sitio malicioso para 'reclamar' algo gratis. 'Soporte técnico' por DM que pide tu frase semilla o llave privada — ninguna tiene equivalente idéntico en la banca tradicional.",
-      "La regla es absoluta y sin excepciones: nadie legítimo — ni una plataforma, ni un banco, ni ningún soporte real — te va a pedir tu frase semilla o llave privada jamás, ni por chat, ni por correo, ni por teléfono."
+      "Las tres más comunes. Proyectos que desaparecen con el dinero: les dicen rug pull. Regalos falsos que te piden conectar tu wallet. Y “soporte técnico” que te escribe para pedirte tu frase semilla.",
+      "La regla no tiene excepciones: nadie de verdad te pide tu frase semilla. Ni por chat, ni por correo, ni por teléfono."
     ],
-    "dato": "Pedir tu frase semilla es, por sí solo, la prueba de que es una estafa — no hace falta ver nada más para saberlo.",
-    "ejemplo": "Recibes un DM de 'soporte técnico' pidiéndote tu frase semilla para 'verificar tu cuenta' o 'resolver un problema'. No importa qué tan urgente suene el mensaje, ni qué logo o nombre use — ningún soporte legítimo necesita jamás esa información para ayudarte.",
-    "error": "Bajar la guardia con un airdrop o promoción porque 'se ve del sitio oficial' — los sitios maliciosos suelen clonar la apariencia exacta del sitio real; verificar la URL letra por letra y nunca conectar tu wallet a un enlace que llegó por DM o correo no solicitado es el hábito que te protege.",
-    "contexto": "Estas estafas (rug pulls, airdrops falsos, soporte falso) no tienen un equivalente idéntico en la banca tradicional porque ahí un banco puede revertir una transacción fraudulenta — en cripto, una transacción confirmada es irreversible, lo que hace la prevención mucho más importante que la reacción después.",
+    "dato": "Si te piden la frase, ya no investigues más. Es estafa.",
+    "ejemplo": "Te escribe “Soporte” con todo y logo: “Tu cuenta será bloqueada hoy, mándanos tus 12 palabras”. Bloqueas y sigues con tu día.",
+    "error": "Confiar porque la página se ve igual a la original. Las copian completas. Escribe tú la dirección, no entres desde un enlace que te mandaron.",
+    "contexto": "En el banco a veces puedes reclamar un cargo. En cripto, lo que se mandó ya no regresa. Aquí todo es cuidarse antes.",
     "haz": "Manda a tu familia esta regla: nadie serio pide tu frase ni tus códigos."
   },
   "tm_u14l4": {
     "titulo": "Leer los términos y el aviso de riesgos",
     "texto": [
-      "No es letra chica de adorno. Ahí dice quién guarda tu dinero, qué comisiones hay, qué pasa si la plataforma cierra y a quién puedes reclamarle.",
-      "Las leyes sobre cripto cambian según el país y cambian rápido. Cumplir las de tu país te toca a ti, no a la plataforma."
+      "Ahí dice quién guarda tu dinero, cuánto cobran, qué pasa si la empresa cierra y a quién le reclamas.",
+      "Las leyes de cripto cambian en cada país y cambian rápido. Cumplir las de tu país te toca a ti."
     ],
-    "dato": "Leer esto antes de operar es como leer el contrato antes de firmar un crédito, no después de que ya te cobraron algo que no esperabas.",
+    "dato": "Es como leer el contrato antes de firmar un crédito, no cuando ya te cobraron.",
     "ejemplo": "Antes de aceptar, Lupita dedica 10 minutos a buscar cuatro palabras: 'comisión', 'retiro', 'riesgo' y 'reclamación'. Encuentra que los retiros pueden tardar varios días, y decide no meter ahí el dinero de la renta.",
-    "error": "Aceptar los términos como un trámite para llegar rápido a operar. Aquí hay dinero real en juego desde el primer depósito.",
+    "error": "Aceptar todo para entrar rápido. Desde el primer depósito es dinero de verdad.",
     "contexto": "Que una empresa esté registrada no significa que tenga permiso para dar servicios financieros. Son dos papeles distintos: busca los dos.",
     "haz": "Abre los términos de una app que ya usas y busca la palabra 'retiro'."
   },
   "tm_u15l1": {
-    "titulo": "Comparativa final: tradicional vs. cripto",
+    "titulo": "Lo que ya sabes también sirve en cripto",
     "texto": [
-      "Las reglas del Bloque 1 siguen igual en cripto: más ganancia posible significa más riesgo, conviene repartir y las comisiones cuentan.",
+      "Lo que aprendiste con CETES y fondos sirve igual en cripto: más ganancia posible es más riesgo, conviene repartir y las comisiones cuentan.",
       "Cambian dos cosas: el precio se mueve mucho más rápido, y si tú guardas tus llaves, nadie puede recuperarlas por ti."
     ],
-    "dato": "Las reglas no cambiaron de bloque a bloque — cripto solo las pone a prueba con más volatilidad y menos red de seguridad institucional.",
-    "ejemplo": "La misma regla de diversificación del Bloque 1 (no concentrar todo en un solo activo) aplica dentro de cripto: alguien que reparte su porción cripto entre 2-3 activos distintos, en vez de todo en uno, reduce el mismo tipo de riesgo de concentración que ya viste con acciones individuales.",
-    "error": "Tratar 'cripto' como una categoría completamente aparte con sus propias reglas desde cero — el riesgo/ganancia pegados, la diversificación, cuidar comisiones, y reconocer una promesa demasiado buena para ser real, son exactamente los mismos principios, solo aplicados a un activo más volátil.",
-    "contexto": "La diferencia real entre inversión tradicional y cripto no está en los principios de fondo, sino en dos cosas concretas: cuánto se mueve el precio en menos tiempo (volatilidad), y quién controla las llaves de acceso al activo (custodia).",
+    "dato": "Las reglas son las mismas. En cripto, equivocarte sale más caro y más rápido.",
+    "ejemplo": "Con acciones aprendiste a no poner todo en una sola empresa. En cripto es igual: repartir tu parte chica en 2 o 3 monedas conocidas es mejor que apostar todo a una.",
+    "error": "Creer que en cripto no aplican las reglas de siempre. “Garantizado y sin riesgo” también es mentira aquí.",
+    "contexto": "Si algo sale mal en un banco, hay a quién reclamarle. En tu wallet, no.",
     "haz": "Escribe qué parte de tu dinero va a lo tradicional y qué parte a cripto."
   },
   "tm_u15l2": {
-    "titulo": "Checklist antes de tu primera operación real",
+    "titulo": "Tu lista antes de la primera compra",
     "texto": [
-      "Antes de operar con dinero de verdad: fondos separados de tu día a día, stop loss puesto desde antes de entrar, entiendes cómo te afecta el apalancamiento que elegiste, verificaste la red del depósito, y leíste los riesgos reales (no solo los aceptaste sin leer).",
-      "Cinco minutos de checklist evitan horas de dolor de cabeza después — igual que el checklist de un piloto antes de despegar."
+      "Antes de tu primera compra revisa cinco cosas: 1) es dinero que puedo perder, 2) ya decidí en qué pérdida me salgo, 3) sé si estoy usando dinero prestado.",
+      "4) Revisé la moneda y la red. 5) Leí los riesgos. Son cinco minutos, como el piloto antes de despegar."
     ],
-    "dato": "Si no puedes marcar los 5 puntos con confianza, todavía no es momento de operar con dinero real — no hay urgencia real que valga la pena saltarse esto.",
-    "ejemplo": "Antes de su primera operación, alguien recorre la lista en voz alta: '¿Es dinero que puedo perder? Sí. ¿Ya definí mi Stop Loss? Sí. ¿Entiendo mi apalancamiento? Sí. ¿Revisé el token y la red? Sí. ¿Leí los riesgos? Sí.' Cinco preguntas, cinco minutos.",
-    "error": "Saltarse el checklist 'porque ya lo hice antes' o 'porque esta vez es solo un monto chico' — el valor del checklist está justamente en hacerlo cada vez, no en la cantidad de dinero en juego en esa operación específica.",
-    "contexto": "Este checklist no es exclusivo de cripto — el mismo hábito de revisar antes de comprometer dinero real aplica a cualquier instrumento del Bloque 1, solo que aquí las consecuencias de saltárselo llegan más rápido por la volatilidad.",
+    "dato": "Si no puedes decir que sí a las cinco, todavía no es momento. Nada se va a acabar hoy.",
+    "ejemplo": "Pau lee la lista en voz alta y se atora en la 2: no sabía en qué pérdida salirse. La define en $100 y entonces sí compra.",
+    "error": "Saltártela “porque ya lo hice antes” o “porque es poquito”. Los errores llegan el día que tienes prisa.",
+    "contexto": "Guárdala en tus notas y úsala cada vez.",
     "haz": "Copia la lista de cinco puntos en tus notas. Úsala cada vez."
   },
   "tm_u15l3": {
     "titulo": "Errores de principiante",
     "texto": [
-      "FOMO (entrar porque 'todo mundo ya se hizo rico'), apalancamiento excesivo sin entender el riesgo real, ignorar el funding rate en posiciones que mantienes abiertas mucho tiempo, mandar fondos a la red equivocada, y aceptar términos sin leerlos.",
-      "Ninguno de estos errores es exclusivo de cripto — son los mismos sesgos y descuidos del Bloque 1, solo que aquí las consecuencias llegan más rápido por la volatilidad y por ser irreversibles (sin contracargo, sin banco al que reclamar)."
+      "Los cinco más comunes: entrar porque todos entraron, pedir mucho prestado, olvidar el funding, mandar por la red equivocada y aceptar sin leer.",
+      "Con otras inversiones pasan cosas parecidas. La diferencia es que en cripto pasa rápido y no hay banco que te regrese el dinero."
     ],
-    "dato": "Comprar algo porque 'todo mundo en el grupo ya se hizo rico' es el ejemplo #1 de FOMO, versión cripto — y de los más caros de aprender.",
-    "ejemplo": "Alguien entra con 20x de apalancamiento en su primera semana 'porque puede', sin haber calculado antes qué movimiento de precio lo liquida. Un movimiento de apenas 5% en su contra lo saca por completo — el mismo error que evitar un checklist de 5 minutos habría prevenido.",
-    "error": "Pensar que estos errores 'ya no me van a pasar a mí porque ya los conozco' — reconocer un sesgo en teoría es distinto a resistirlo en el momento real, con dinero real y adrenalina real. La disciplina de definir reglas ANTES de operar sigue siendo necesaria, conocer el error no lo reemplaza.",
-    "contexto": "Ninguno de estos errores es exclusivo de cripto — son los mismos sesgos y descuidos del Bloque 1 (FOMO, apalancamiento excesivo, ignorar costos recurrentes, no leer antes de aceptar) — lo que cambia es la velocidad con la que llegan las consecuencias, y que aquí no hay contracargo ni banco al que reclamar.",
+    "dato": "Si vas a comprar porque “todos ya ganaron”, espera un día. Si mañana sigue siendo buena idea, no perdiste nada.",
+    "ejemplo": "Memo usa 20x en su primera semana. El precio baja 5% mientras come y pierde todo. Con 2x, seguiría dentro.",
+    "error": "Pensar “a mí ya no me pasa, porque ya lo leí”. Con dinero de verdad se siente distinto. Por eso las reglas se escriben antes.",
+    "contexto": "Haz tu lista de errores. Cada vez que cometas uno, apúntalo con lo que te costó.",
     "haz": "Elige el error que más fácil cometerías tú. Escribe qué harás cuando aparezca."
   },
   "tm_u15l4": {
-    "titulo": "Repaso final + certificado",
+    "titulo": "Repaso: tu plan completo",
     "texto": [
-      "De 'nunca toqué cripto' a entender cómo funciona la custodia, las comisiones, el margen y los riesgos reales — con un plan para operar con cabeza, no por impulso.",
-      "Cierre de los Bloques 1 y 2 completos: mismas reglas de siempre (riesgo y ganancia pegados, diversificar, cuidar comisiones, reconocer una promesa demasiado buena para ser real), aplicadas ahora también dentro de cripto."
+      "Ya sabes quién guarda tu dinero, cuánto cobran, qué pasa cuando te prestan y cómo te pueden estafar.",
+      "Son las mismas reglas de siempre: riesgo y ganancia van juntos, repartir, cuidar comisiones y desconfiar de lo demasiado bueno."
     ],
     "dato": "Terminar el curso no te hace experto: te da un plan y te enseña a reconocer cuándo decir que no.",
-    "ejemplo": "Alguien que empezó sin saber qué era un perpetuo ahora puede explicar por qué se liquida una posición, quién guarda su dinero y por qué no debe compartir su frase. Lo mismo que ya sabía hacer con CETES y fondos al cerrar el Bloque 1.",
-    "error": "Terminar el curso y saltar directo a operar montos grandes 'porque ya entendí la teoría' — entender los conceptos es el primer paso, pero la disciplina real (checklist, stop loss, tamaño de posición prudente) se construye con la práctica, empezando chico.",
-    "contexto": "Este es el cierre de ambos bloques, no solo del Bloque 2 — las mismas reglas de fondo (riesgo y ganancia pegados, diversificar, cuidar comisiones, reconocer una promesa demasiado buena) aplicaron igual en inversión tradicional y en cripto a lo largo de todo el curso.",
+    "ejemplo": "Antes Rosa creía que un perpetuo era comprar Bitcoin. Hoy sabe que es una apuesta, que la pueden sacar en minutos y que no le conviene. También aprender a decir que no es ganar.",
+    "error": "Terminar el curso y meter mucho “porque ya sé”. Empieza con poco y haz tu lista cada vez.",
+    "contexto": "Las reglas que usaste con CETES y fondos te sirven igual en cripto y en trading.",
     "haz": "Escribe tu plan en tres líneas: cuánto ahorro, dónde lo pongo y cuándo lo reviso."
   }
 };
@@ -476,15 +476,15 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "mcq",
-      "q": "¿Cuál de estas opciones usa apalancamiento por default?",
+      "q": "¿En cuál casi siempre se usa dinero prestado?",
       "opciones": [
-        "Comprar en spot",
-        "Un contrato perpetuo",
-        "Ambas usan apalancamiento por igual",
-        "Ninguna usa apalancamiento nunca"
+        "En comprar spot",
+        "En un perpetuo",
+        "En los dos por igual",
+        "En ninguno"
       ],
       "correcta": 1,
-      "expl": "Spot no usa apalancamiento por default; los perpetuos sí lo permiten, aunque tú decides cuánto usar."
+      "expl": "En spot pagas completo y es tuyo. En los perpetuos la app te presta."
     }
   ],
   "tm_u9l2": [
@@ -503,16 +503,16 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "case",
-      "q": "Crees que el precio de un activo va a subir mucho esta semana, pero no quieres comprarlo de verdad ni guardarlo. ¿Qué instrumento se ajusta a eso?",
-      "ctx": "Buscas exposición al movimiento del precio, nada más.",
+      "q": "Crees que algo va a subir esta semana, pero no quieres comprarlo ni guardarlo. ¿Qué es eso?",
+      "ctx": "Solo quieres apostar al precio.",
       "opciones": [
-        "Comprarlo en spot y guardarlo años",
-        "Un perpetuo 'long'",
-        "Un vault",
+        "Comprar en spot y guardarlo años",
+        "Un perpetuo long",
+        "Una cuenta de ahorro",
         "Staking"
       ],
       "correcta": 1,
-      "expl": "Un perpetuo largo (long) te da exposición al movimiento del precio sin necesidad de poseer ni custodiar el activo."
+      "expl": "Es una apuesta a que sube. Nunca tienes la moneda, y puedes perder todo lo que pusiste."
     },
     {
       "tipo": "case",
@@ -556,7 +556,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     {
       "tipo": "case",
       "q": "Te pones 'long' y el precio baja. ¿Qué pasó con tu posición?",
-      "ctx": "No usaste apalancamiento.",
+      "ctx": "No usaste dinero prestado.",
       "opciones": [
         "Ganaste, porque bajó",
         "Perdiste, porque apostaste a que subiera",
@@ -564,7 +564,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
         "Se convierte en short automático"
       ],
       "correcta": 1,
-      "expl": "Long gana cuando el precio sube y pierde cuando baja — lo opuesto exacto de short."
+      "expl": "Long gana cuando sube y pierde cuando baja. Short es al revés."
     }
   ],
   "tm_u9l4": [
@@ -629,7 +629,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
         "Ninguna funciona así"
       ],
       "correcta": 1,
-      "expl": "Una orden límite se queda esperando y solo se ejecuta a tu precio o mejor."
+      "expl": "La orden límite espera y solo compra a tu precio o a uno mejor."
     },
     {
       "tipo": "case",
@@ -646,30 +646,30 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "case",
-      "q": "Quieres que se cierre tu posición sola si el precio cae a cierto nivel, para no tener que estar viendo la pantalla. ¿Qué tipo de orden es esa?",
+      "q": "Quieres que se venda solo si el precio cae a cierto número. ¿Qué orden usas?",
       "ctx": "No quieres vender ya, solo protegerte de una caída fuerte.",
       "opciones": [
-        "Una orden Stop",
-        "Una orden Scale",
-        "Una orden TWAP",
+        "Stop",
+        "Mercado",
+        "Límite para comprar",
         "No existe esa función"
       ],
       "correcta": 0,
-      "expl": "Una orden Stop se activa sola cuando el precio toca tu nivel de disparo — la base de un stop-loss."
+      "expl": "El Stop se queda esperando y se activa cuando el precio toca tu número."
     }
   ],
   "tm_u10l2": [
     {
       "tipo": "mcq",
-      "q": "¿Cuándo conviene definir tu Take Profit y Stop Loss?",
+      "q": "¿Cuándo decides tu Take Profit y tu Stop Loss?",
       "opciones": [
-        "Después de que la posición ya va mal",
-        "Antes de entrar a la posición",
-        "Nunca, mejor decidir en el momento",
-        "Solo si usas apalancamiento"
+        "Cuando ya voy perdiendo",
+        "Antes de entrar",
+        "Nunca, mejor en el momento",
+        "Solo si uso dinero prestado"
       ],
       "correcta": 1,
-      "expl": "Definirlos antes de entrar evita decisiones tomadas en pánico o euforia, cuando ya es más difícil pensar con calma."
+      "expl": "Antes piensas con calma. Después decides con miedo o con emoción."
     },
     {
       "tipo": "case",
@@ -686,16 +686,16 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "case",
-      "q": "Entraste a una posición sin poner Stop Loss. El precio empieza a caer fuerte y sientes pánico. ¿Qué tan buena idea es decidir tu salida justo ahora?",
-      "ctx": "Estás viendo la pantalla en tiempo real, con el precio en rojo.",
+      "q": "Entraste sin Stop Loss, el precio cae fuerte y te da pánico. ¿Es buen momento para decidir tu salida?",
+      "ctx": "Estás viendo la pantalla y todo va en rojo.",
       "opciones": [
-        "Excelente momento, se piensa mejor con presión",
-        "Mala idea — por eso se define ANTES de entrar, con la cabeza fría",
+        "Sí, con presión se piensa mejor",
+        "No, por eso se decide antes de entrar",
         "Da igual cuándo se decida",
-        "Solo importa si usas apalancamiento"
+        "Solo importa si uso dinero prestado"
       ],
       "correcta": 1,
-      "expl": "Decidir en pánico es justo lo que Take Profit/Stop Loss buscan evitar, definiendo la salida de antemano."
+      "expl": "Con pánico casi siempre se decide mal. Para eso sirve ponerlo desde el principio."
     }
   ],
   "tm_u10l3": [
@@ -714,16 +714,16 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "case",
-      "q": "Quieres comprar una cantidad grande sin mover mucho el precio de golpe. ¿Qué tipo de orden se ajusta mejor?",
+      "q": "Quieres comprar mucho sin empujar el precio. ¿Qué haces?",
       "ctx": "No tienes prisa por completarla en un solo instante.",
       "opciones": [
-        "Mercado, todo de un jalón",
-        "Scale o TWAP, repartida en precio o en tiempo",
-        "Solo una orden límite gigante",
-        "No hay forma de evitar mover el precio"
+        "Compro todo de un jalón",
+        "Lo reparto en partes, con Scale o TWAP",
+        "Pongo una sola orden gigante",
+        "No se puede evitar"
       ],
       "correcta": 1,
-      "expl": "Repartir la orden (Scale en precio, TWAP en tiempo) reduce el impacto que tendría meter todo de golpe."
+      "expl": "Scale lo reparte en varios precios. TWAP lo reparte en el tiempo."
     },
     {
       "tipo": "tf",
@@ -802,14 +802,14 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "slider",
-      "q": "Con apalancamiento 20x, ¿cuánto margen necesitas para una posición de $2,000?",
+      "q": "Con 20x, ¿cuánto dinero tuyo necesitas para mover $2,000?",
       "min": 20,
       "max": 500,
       "step": 10,
       "unidad": "$",
       "correcta": 100,
       "tolerancia": 10,
-      "expl": "$2,000 ÷ 20 = $100 de margen — entre más apalancamiento, menos margen necesitas para el mismo tamaño de posición."
+      "expl": "$2,000 entre 20 son $100. Suena bien, pero una baja de 5% te los quita."
     }
   ],
   "tm_u11l2": [
@@ -839,7 +839,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "mcq",
-      "q": "Si el funding rate es negativo, ¿quién le paga a quién?",
+      "q": "Si el funding es negativo, ¿quién le paga a quién?",
       "opciones": [
         "Los longs a los shorts",
         "Los shorts a los longs",
@@ -847,7 +847,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
         "Nadie paga nada"
       ],
       "correcta": 1,
-      "expl": "Negativo significa que los short pagan a los long — el signo indica la dirección del pago."
+      "expl": "Con funding negativo pagan los que apostaron a que baja."
     }
   ],
   "tm_u11l3": [
@@ -866,20 +866,20 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     },
     {
       "tipo": "case",
-      "q": "Operas en margen cruzado y una posición se liquida fuerte. ¿Qué puede pasar con el resto de tu cuenta?",
+      "q": "Usas margen cruzado y una operación sale muy mal. ¿Qué puede pasar con el resto de tu cuenta?",
       "ctx": "Tenías otras posiciones abiertas al mismo tiempo.",
       "opciones": [
-        "Nada, siempre queda aislado",
-        "La pérdida puede jalar del resto de tu saldo de cuenta",
-        "Se cancelan tus otras posiciones automáticamente",
-        "Recuperas el dinero perdido"
+        "Nada, cada operación va aparte",
+        "También puede perder dinero",
+        "Se cierran mis otras operaciones sin costo",
+        "Recupero lo perdido"
       ],
       "correcta": 1,
-      "expl": "En margen cruzado, todas tus posiciones comparten el mismo saldo como respaldo — por eso el margen aislado limita el daño a una sola posición."
+      "expl": "En cruzado todo tu saldo respalda a todas tus operaciones. En aislado solo arriesgas lo de esa."
     },
     {
       "tipo": "tf",
-      "q": "Con más apalancamiento, tu precio de liquidación queda más cerca de tu precio de entrada.",
+      "q": "Mientras más dinero prestado usas, menos tiene que moverse el precio para sacarte.",
       "opciones": [
         "Verdadero",
         "Falso"
@@ -891,19 +891,19 @@ const PREGUNTAS_TM_B2_U8_U15 = {
   "tm_u11l4": [
     {
       "tipo": "slider",
-      "q": "Con apalancamiento 5x, ¿aproximadamente qué % de caída en tu contra te deja sin margen (1 ÷ apalancamiento)?",
+      "q": "Con 5x, ¿qué caída te saca, más o menos?",
       "min": 5,
       "max": 50,
       "step": 5,
       "unidad": "%",
       "correcta": 20,
       "tolerancia": 5,
-      "expl": "1 ÷ 5 = 20%. Es una aproximación — el número exacto varía un poco según el margen de mantenimiento de cada mercado, que siempre puedes ver antes de confirmar tu orden."
+      "expl": "100 entre 5 son 20%. El número exacto lo ves en la app antes de confirmar."
     },
     {
       "tipo": "case",
       "ctx": "El precio puede moverse 10% en un día.",
-      "q": "¿Con cuál apalancamiento un movimiento así en tu contra casi te deja sin margen?",
+      "q": "¿Con cuál un día así en tu contra casi te deja sin nada?",
       "opciones": [
         "2x",
         "3x",
@@ -911,20 +911,20 @@ const PREGUNTAS_TM_B2_U8_U15 = {
         "10x"
       ],
       "correcta": 3,
-      "expl": "1 ÷ 10 = 10%. Con 2x haría falta una caída de cerca de 50%."
+      "expl": "100 entre 10 son 10%. Con 2x tendría que caer cerca de 50%."
     },
     {
       "tipo": "case",
-      "q": "Vas a abrir una posición y ves que el precio de liquidación estimado está muy cerca de tu precio de entrada. ¿Qué te dice eso?",
+      "q": "La app te dice que te liquida muy cerca del precio al que vas a entrar. ¿Qué significa?",
       "ctx": "Antes de confirmar la orden.",
       "opciones": [
-        "Que es una posición muy segura",
-        "Que estás usando demasiado apalancamiento para tu comodidad",
-        "Que el mercado está manipulado",
-        "No significa nada importante"
+        "Que es muy seguro",
+        "Que estoy pidiendo demasiado prestado",
+        "Que alguien mueve el precio",
+        "Nada importante"
       ],
       "correcta": 1,
-      "expl": "Un precio de liquidación muy cercano es señal de que un movimiento pequeño en tu contra ya te saca — vale la pena bajar el apalancamiento."
+      "expl": "Con un movimiento chico ya estás fuera. Baja el préstamo."
     },
     {
       "tipo": "case",
@@ -943,15 +943,15 @@ const PREGUNTAS_TM_B2_U8_U15 = {
   "tm_u12l1": [
     {
       "tipo": "mcq",
-      "q": "¿Qué le pasa a un grid bot si el precio sube por encima de su rango configurado?",
+      "q": "El precio sube más allá del rango de tu grid bot. ¿Qué pasa?",
       "opciones": [
         "Sigue ganando igual",
-        "Se queda sin inventario para vender y deja de ganar mientras el precio sigue subiendo",
-        "Se cierra automáticamente sin pérdida",
-        "Duplica su rango solo"
+        "Ya vendió todo y deja de ganar",
+        "Te regresa la comisión",
+        "Cambia el rango solo"
       ],
       "correcta": 1,
-      "expl": "Todos los niveles de venta ya se activaron — el bot no tiene más que vender mientras el precio sigue su camino."
+      "expl": "Vendió en el camino. Lo que suba después ya no es tuyo."
     },
     {
       "tipo": "case",
@@ -1013,7 +1013,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
       "opciones": [
         "Nada, o muy poco que pueda perder",
         "Los $20,000",
-        "$15,000, por el rendimiento",
+        "$15,000, porque paga mucho",
         "Lo que me presten"
       ],
       "correcta": 0,
@@ -1131,7 +1131,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
         "Usar una contraseña más larga",
         "Repartir el dinero en más de un lugar",
         "Revisar el precio más seguido",
-        "Subir el apalancamiento"
+        "Pedir más prestado"
       ],
       "correcta": 1,
       "expl": "Si una falla, no pierdes todo. La contraseña ayuda, pero no evita que falle la plataforma."
@@ -1235,15 +1235,15 @@ const PREGUNTAS_TM_B2_U8_U15 = {
     {
       "tipo": "case",
       "q": "Alguien de 58 años que se retira en 3 pregunta si debería meter la misma proporción de cripto que alguien de 25 años. ¿Qué le dirías?",
-      "ctx": "Aplica la misma lógica de horizonte de tiempo del Bloque 1.",
+      "ctx": "Igual que con cualquier inversión: piensa cuándo usarás el dinero.",
       "opciones": [
         "Sí, exactamente la misma proporción",
-        "No — con menos tiempo por delante, conviene tolerar menos volatilidad, incluyendo menos cripto",
+        "No: le quedan 3 años, le conviene mucho menos cripto",
         "Debería meter más cripto que el joven",
         "La edad no tiene relación con esto"
       ],
       "correcta": 1,
-      "expl": "Misma lógica del Bloque 1: menos horizonte de tiempo, menos margen para tolerar movimientos fuertes."
+      "expl": "Si lo usas pronto, no hay tiempo de recuperarse de una baja fuerte."
     },
     {
       "tipo": "case",
@@ -1329,7 +1329,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
       "ctx": "No revisaste dos veces antes de confirmar.",
       "opciones": [
         "FOMO",
-        "Apalancamiento excesivo",
+        "Pedir demasiado prestado",
         "No verificar la red antes de depositar",
         "Ignorar el funding rate"
       ],
@@ -1344,9 +1344,9 @@ const PREGUNTAS_TM_B2_U8_U15 = {
       "ctx": "Repaso final de todo el curso.",
       "opciones": [
         "Que ya eres experto y nunca vas a perder dinero",
-        "Que entiendes cómo funciona el riesgo, la custodia, las comisiones y sabes reconocer una estafa — tradicional y en cripto",
+        "Que entiendes los riesgos y sabes reconocer una estafa",
         "Que puedes saltarte el fondo de emergencia",
-        "Que el apalancamiento alto siempre es buena idea"
+        "Que pedir mucho prestado siempre es buena idea"
       ],
       "correcta": 1,
       "expl": "El certificado marca que entiendes los principios y los riesgos reales — no que estás exento de perder dinero si tomas malas decisiones."
@@ -1371,7 +1371,7 @@ const PREGUNTAS_TM_B2_U8_U15 = {
       "opciones": [
         "Con una parte chica que pueda perder",
         "Con el fondo de emergencia",
-        "Con el máximo apalancamiento",
+        "Con lo máximo que me presten",
         "Con lo de la renta de este mes"
       ],
       "correcta": 0,

@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { partirPorTerminos } from "@/data/glosario";
-import { Bell, Heart, HeartCrack } from "lucide-react";
+import { Bell, BriefcaseBusiness, Heart, HeartCrack, Medal, RotateCcw } from "lucide-react";
 import Ejercicio from "./ejercicios/Ejercicio";
 import SinCorazones from "./SinCorazones";
 import Mascota from "./Mascota";
@@ -10,9 +10,11 @@ import VidasPanel, { Corazones } from "./Vidas";
 import { borrarAvance, guardarAvance, leerAvance } from "@/lib/avance";
 import SimuladorInversion, { SIMULADOR_EN } from "./SimuladorInversion";
 import { TEORIA, PREGUNTAS } from "@/data/contenido";
-import { LECCIONES_POR_GIRO } from "@/lib/juego";
+import { DIAS_QUINCENA, LECCIONES_POR_GIRO } from "@/lib/juego";
+import { NOMBRE_VUELTA, PARA_APROBAR, leCosto } from "@/lib/vueltas";
+import { TODAS } from "@/data/temario";
 import { barajar, mezclarOpciones } from "@/lib/preguntas";
-import { guardarProgreso, sumarXp, ajustarCorazones, registrarActividad, recuperarCorazon } from "@/lib/progreso";
+import { sumarXp, ajustarCorazones, registrarActividad, recuperarCorazon } from "@/lib/progreso";
 import { soportaPush, notificacionesActivas, activarNotificaciones } from "@/lib/push";
 
 // Convierte **negrita** a <strong> real, sin HTML crudo — seguro porque el
@@ -46,7 +48,10 @@ function tarjetasDe(t, id) {
 // Pantalla completa de lección: teoría → preguntas (los 10 estilos) → resultado.
 // Reemplaza el "márcalo completo al tocar el nodo" de la demo anterior —
 // esto ya guarda en Supabase de verdad (progreso, xp, corazones).
-export default function Practica({ leccion, userId, repaso = false, vanRuleta = null, meta = null, corazones = 3, corazonPerdidoEn = null, onCerrar, onTerminada, onRepasar }) {
+// modo: "nueva" (teoría y preguntas, con vidas) · "vuelta" (preguntas nuevas, sin perder vidas)
+//       "repaso" (la misma otra vez) · "examen" (10 preguntas, una oportunidad cada una)
+// guardar(resultado) escribe el avance y responde si se pudo.
+export default function Practica({ leccion, modo = "nueva", vuelta = null, preguntas = null, guardar, dias = null, userId, vanRuleta = null, meta = null, corazones = 3, corazonPerdidoEn = null, onCerrar, onTerminada, onRepasar }) {
   const teoria = TEORIA[leccion.id];
   // Se revuelve cada vez que se abre la lección (Practica se monta de nuevo
   // en cada intento) — así reintentar después de fallar no repite el mismo
@@ -54,14 +59,16 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
   // Cola: si fallas, la pregunta vuelve al final con las opciones en otro orden.
   // La vida se pierde solo al fallar la MISMA pregunta por segunda vez.
   // Si se salió a la mitad, sigue donde se quedó (con sus fallos: salirse no los borra).
-  const banco = PREGUNTAS[leccion.id] || [];
+  const repaso = modo !== "nueva"; // no cuesta vidas ni se guarda a medias
+  const examen = modo === "examen";
+  const [banco] = useState(() => preguntas ?? PREGUNTAS[leccion.id] ?? []);
   const total = banco.length;
   const [previo] = useState(() => (repaso ? null : leerAvance(userId, leccion.id, total)));
   const [cola, setCola] = useState(() => (previo?.faltan ?? barajar(banco.map((_, i) => ({ i, fallos: 0 })))).map((f) => ({ ...f, p: mezclarOpciones(banco[f.i]) })));
   // La teoría se muestra SIEMPRE que exista, incluso en repaso — repasar es
   // justo para reforzar el concepto, no solo repetir preguntas de memoria.
   // Lo único que cambia en repaso es que no cuesta corazones ni da XP.
-  const [fase, setFase] = useState(teoria && previo?.fase !== "practica" ? "teoria" : "practica");
+  const [fase, setFase] = useState(teoria && modo !== "vuelta" && previo?.fase !== "practica" ? "teoria" : "practica");
   const [idx, setIdx] = useState(0);
   const tarjetas = tarjetasDe(teoria, leccion.id);
   const [paso, setPaso] = useState(() => Math.min(previo?.paso ?? 0, Math.max(0, tarjetas.length - 1)));
@@ -78,6 +85,7 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
     );
   const [correctas, setCorrectas] = useState(() => total - cola.length);
   const [errores, setErrores] = useState(previo?.errores ?? 0); // preguntas que no salieron a la primera
+  const falladas = useRef([]); // de qué lección era cada pregunta fallada
   const [recuperada, setRecuperada] = useState(false);
   const [guardando, setGuardando] = useState(false);
   // Corazones en vivo durante la sesión — el perfil global tarda un poco en
@@ -122,6 +130,15 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
   const otraVez = (x) => ({ i: x.i, p: mezclarOpciones(x.p), fallos: x.fallos + 1 });
   async function continuar(ok) {
     const actual = cola[idx];
+    if (!ok && actual.fallos === 0) falladas.current.push(banco[actual.i].leccionId ?? leccion.id);
+    if (examen) {
+      // Una sola oportunidad por pregunta.
+      if (ok) setCorrectas((c) => c + 1);
+      else setErrores((n) => n + 1);
+      if (idx + 1 < cola.length) setIdx((i) => i + 1);
+      else await terminar();
+      return;
+    }
     if (!ok) {
       if (actual.fallos === 0) setErrores((n) => n + 1);
       else if (!repaso && userId) {
@@ -152,17 +169,19 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
   async function terminar() {
     setNoGuardo(false);
     setGuardando(true);
-    if (userId && !repaso) {
-      // Sin internet no se da por hecha: se avisa y se puede intentar otra vez.
-      if (!(await guardarProgreso(userId, leccion.id, { correctas: total, total }))) {
-        setGuardando(false);
-        setNoGuardo(true);
-        return;
-      }
-      borrarAvance(userId, leccion.id);
-      await sumarXp(userId, errores === 0 ? 15 : 10);
-      await registrarActividad(userId);
-    } else if (userId) {
+    const fallos = falladas.current.length + (previo?.errores ?? 0);
+    // Sin internet no se da por hecha: se avisa y se puede intentar otra vez.
+    if (userId && !(await guardar({ errores: fallos, total, falladas: falladas.current }))) {
+      setGuardando(false);
+      setNoGuardo(true);
+      return;
+    }
+    if (userId && (modo === "nueva" || modo === "vuelta" || (examen && total - fallos >= PARA_APROBAR))) {
+      if (modo === "nueva") borrarAvance(userId, leccion.id);
+      await sumarXp(userId, xpDe(fallos));
+    }
+    if (userId && !repaso) await registrarActividad(userId);
+    else if (userId && !examen) {
       await registrarActividad(userId); // repasar también cuida la racha
       const real = corazonesLocal < 3 ? await recuperarCorazon(userId) : null;
       if (real && real.corazones > corazonesLocal) {
@@ -174,9 +193,12 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
     setGuardando(false);
     setFase("resultado");
   }
+  const xpDe = (fallos) => (examen ? 30 : fallos === 0 ? 15 : 10);
+  const aprobado = !examen || total - errores >= PARA_APROBAR;
+  const cuenta = modo !== "repaso" && aprobado; // suma días, XP y giros
   function irA(n) { setPalabra(null); setPaso(n); }
 
-  const pct = total ? Math.round((correctas / total) * 100) : 0;
+  const pct = total ? Math.round(((examen ? idx : correctas) / total) * 100) : 0;
 
   // Manda el conteo real que YA conocemos aquí (se actualizó al instante en
   // cada respuesta) para que el header se actualice de inmediato al cerrar,
@@ -199,7 +221,7 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
           {!repaso && fase !== "resultado" && (
             <button onClick={() => setVerVidas(true)} aria-label={`Te quedan ${corazonesLocal} de 3 vidas. Ver cómo funcionan`} className="min-h-11 shrink-0 flex items-center"><Corazones vidas={corazonesLocal} /></button>
           )}
-          {repaso && <span className="text-[13px] font-bold text-muted shrink-0">Repaso, sin perder vidas</span>}
+          {repaso && <span className="text-[13px] font-bold text-muted shrink-0">{examen ? `Examen · ${Math.min(idx + 1, total)} de ${total}` : modo === "vuelta" ? `Vuelta ${vuelta} de 3 · ${NOMBRE_VUELTA[vuelta]}` : "Repaso, sin perder vidas"}</span>}
         </div>
       </div>
 
@@ -251,33 +273,41 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
 
         {fase === "practica" && !guardando && !noGuardo && cola[idx] && (
           <>
-            {!repaso && vanRuleta !== null && <RuletaEnLeccion van={vanRuleta} perfecta={errores === 0} />}
+            {(modo === "nueva" || modo === "vuelta") && vanRuleta !== null && <RuletaEnLeccion van={vanRuleta} perfecta={errores === 0} />}
             {previo?.fase === "practica" && idx === 0 && !cola[0].fallos && <p className="text-[15px] font-bold text-accent mb-3">Seguimos donde te quedaste</p>}
             {cola[idx].fallos > 0 && <p className="text-[15px] font-bold text-[#FF6B81] mb-3 flex items-center gap-2"><Heart size={18} fill="currentColor" className="shrink-0" />{repaso ? "Otra oportunidad" : "Esta ya la fallaste. Si fallas otra vez, pierdes 1 vida."}</p>}
             <Ejercicio
               key={idx}
               pregunta={cola[idx].p}
               onContinuar={continuar}
-              nota={cola[idx].fallos === 0 || repaso
+              nota={examen ? "Esta no suma. Sigue: necesitas 8 bien." : cola[idx].fallos === 0 || repaso
                 ? <><Heart size={18} fill="currentColor" className="shrink-0" />No pierdes vida. Te la preguntamos otra vez al final.</>
                 : <><HeartCrack size={18} className="shrink-0" />Pierdes 1 vida. {corazonesLocal <= 1 ? "Era la última." : `Te ${corazonesLocal === 2 ? "queda 1" : `quedan ${corazonesLocal - 1}`}.`}</>}
             />
-            {teoria && <button onClick={() => { setPaso(0); setFase("teoria"); }} className="w-full min-h-11 mt-4 text-[14px] font-semibold text-muted">Leer la lección otra vez</button>}
+            {teoria && !examen && <button onClick={() => { setPaso(0); setFase("teoria"); }} className="w-full min-h-11 mt-4 text-[14px] font-semibold text-muted">Leer la lección otra vez</button>}
           </>
         )}
 
         {fase === "resultado" && (
           <div className="flex flex-col items-center text-center gap-4 pt-4">
-            <Mascota mood="feliz" size={90} />
-            <h1 className="text-[24px] font-[800]">{repaso ? "Repaso completado" : errores === 0 ? "¡Lección perfecta!" : "¡Lección completada!"}</h1>
+            {examen && aprobado ? <Medal size={72} className="text-accent" /> : <Mascota mood={aprobado ? "feliz" : "triste"} size={90} />}
+            <h1 className="text-[24px] font-[800] leading-tight">{examen ? (aprobado ? "¡Aprobaste el examen!" : "Casi. Lo intentas otra vez") : modo === "vuelta" ? (vuelta === 3 ? "¡Tema dominado!" : "¡Segunda vuelta lista!") : repaso ? "Repaso completado" : errores === 0 ? "¡Lección perfecta!" : "¡Lección completada!"}</h1>
             <p className="text-muted text-[15px]">
-              {errores === 0 ? "Todas a la primera" : `${total - errores} de ${total} a la primera`}
-              {!repaso && ` · +${errores === 0 ? 15 : 10} XP`}
+              {examen ? `${total - errores} de ${total} bien` : errores === 0 ? "Todas a la primera" : `${total - errores} de ${total} a la primera`}
+              {cuenta && ` · +${xpDe(errores)} XP`}
             </p>
+            {cuenta && dias !== null && <Dias antes={dias} suma={total - errores} />}
+            {leCosto({ modo, leccion, errores, falladas: falladas.current }) && <p className="w-full rounded-chip bg-surface border-2 border-[#FFC24B] px-4 py-3 text-left text-[15px] leading-snug flex items-center gap-3"><RotateCcw size={20} className="shrink-0 text-[#FFC24B]" />Esta te costó. La marcamos en tu camino para que la repitas.</p>}
+            {examen && !aprobado && (
+              <div className="w-full rounded-card bg-surface border-2 border-[#FFC24B] px-5 py-4 text-left">
+                <p className="text-[15px] font-bold flex items-center gap-2"><RotateCcw size={18} className="text-[#FFC24B] shrink-0" />Necesitas {PARA_APROBAR}. Repite estas y vuelve:</p>
+                <ul className="mt-2 flex flex-col gap-1.5 text-[15px] leading-snug">{[...new Set(falladas.current)].map((id) => <li key={id}>{TODAS.find((l) => l.id === id)?.titulo}</li>)}</ul>
+              </div>
+            )}
             {meta && !repaso && <p className="text-[15px] font-bold text-accent">Te acerca a tu meta: {meta.toLowerCase()}</p>}
             {recuperada && <p className="text-[15px] font-bold text-[#FF6B81]">Recuperaste una vida. Tienes {corazonesLocal} de 3.</p>}
-            {!repaso && vanRuleta !== null && <RuletaResultado van={vanRuleta} perfecta={errores === 0} />}
-            {teoria?.haz && (
+            {(modo === "nueva" || modo === "vuelta") && vanRuleta !== null && <RuletaResultado van={vanRuleta} perfecta={errores === 0} />}
+            {teoria?.haz && modo !== "vuelta" && !examen && (
               <div className="w-full rounded-card bg-accent/10 border border-accent/30 px-5 py-4 text-left">
                 <p className="text-[14px] font-bold text-accent">Hazlo hoy</p>
                 <p className="text-[16px] leading-relaxed mt-1">{conNegritas(teoria.haz)}</p>
@@ -291,10 +321,10 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
               </div>
             )}
             <button
-              onClick={() => onTerminada({ correctas: total - errores, total, corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal })}
+              onClick={() => onTerminada({ correctas: total - errores, total, cuenta, corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal })}
               className="w-full py-3.5 rounded-chip font-bold mt-4 bg-accent text-black"
             >
-              {!repaso && vanRuleta === LECCIONES_POR_GIRO - 1 && errores === 0 ? "Girar la ruleta" : "Continuar"}
+              {cuenta && vanRuleta === LECCIONES_POR_GIRO - 1 && errores === 0 ? "Girar la ruleta" : "Continuar"}
             </button>
           </div>
         )}
@@ -304,6 +334,21 @@ export default function Practica({ leccion, userId, repaso = false, vanRuleta = 
 
       {verVidas && !sinCorazones && <VidasPanel vidas={corazonesLocal} corazonPerdidoEn={corazonPerdidoEnLocal} onCerrar={() => setVerVidas(false)} />}
       {sinCorazones && <SinCorazones corazonPerdidoEn={corazonPerdidoEnLocal} onCerrar={cerrar} onRepasar={onRepasar && (() => onRepasar({ corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal }))} />}
+    </div>
+  );
+}
+
+// Cada pregunta bien a la primera es un día trabajado.
+function Dias({ antes, suma }) {
+  const junta = antes + suma, llega = junta >= DIAS_QUINCENA;
+  const van = llega ? DIAS_QUINCENA : junta;
+  return (
+    <div className="w-full rounded-card bg-surface border border-border px-5 py-4 text-left">
+      <p className="text-[16px] font-bold flex items-center gap-2"><BriefcaseBusiness size={20} className="text-accent shrink-0" />{suma === 0 ? "Esta vez no sumaste días" : `+${suma} ${suma === 1 ? "día trabajado" : "días trabajados"}`}</p>
+      <div className="grid grid-cols-10 gap-1 mt-3" aria-hidden="true">
+        {Array.from({ length: DIAS_QUINCENA }, (_, i) => <span key={i} className={`h-2.5 rounded-full ${i >= van ? "bg-bg" : i >= antes ? "bg-accent" : "bg-accent/45"}`} />)}
+      </div>
+      <p className="text-[14px] text-muted mt-2.5 leading-snug">{llega ? <b className="text-white">¡Te llegó tu quincena!</b> : `${junta} de ${DIAS_QUINCENA} para tu quincena. Cada pregunta bien a la primera es 1 día.`}</p>
     </div>
   );
 }

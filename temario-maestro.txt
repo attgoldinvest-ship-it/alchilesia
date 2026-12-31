@@ -1,12 +1,11 @@
-## TEMARIO MAESTRO — NiroAcademy — v4
-## Un solo curso, en 2 bloques: Inversión tradicional → Cripto funcional
-## 77 lecciones, 15 unidades
+## TEMARIO MAESTRO — NiroAcademy — v5
+## Un solo curso, en 7 bloques con examen y certificado propios
+## 107 lecciones, 20 unidades
 
 Para cualquier persona, tenga o no experiencia en dinero/inversión. Español
 mexicano, cero tecnicismos sin explicar, un ejemplo o analogía cotidiana en
 CADA lección conceptual. Formato Duolingo: unidades = tramos del caminito,
-lecciones = nodos, cada lección cierra con una mini decisión (+XP) o un
-simulador. Numeración continua de unidades y lecciones de principio a fin —
+lecciones = nodos, cada lección cierra con una acción "Hazlo hoy". Numeración continua de unidades y lecciones de principio a fin —
 es UN curso, no varios cursos pegados.
 
 Historial: este documento nació de fusionar dos temarios sueltos —
@@ -28,8 +27,13 @@ cuánto arriesgar). Cada lección termina con una acción "Hazlo hoy" y cada uni
 cierra con un caso que junta lo visto (61 → 77 lecciones). Este resumen se genera
 de contenido/produccion-*.js, así nunca dicen cosas distintas.
 
+v5 (31 dic. 2026): 30 lecciones nuevas (seguros, retiro y PPR, inversiones seguras y
+riesgosas, divisas, trading, fraudes de todos los días, pirámides e historia de las
+criptos), textos en palabras más simples, 7 bloques con examen y certificado, y 3
+vueltas por lección (77 → 107 lecciones).
+
 ============================================================
-BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
+BLOQUE 1 — FINANZAS PERSONALES
 ============================================================
 
 ## Unidad 1 — Antes de invertir un peso
@@ -37,9 +41,9 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
 1. **Tu dinero se encoge**
    Guardaste $10,000 en una caja. Un año después siguen ahí, completitos. Suena
    seguro.
-   Ejemplo: Si guardas $50,000 en efectivo 10 años, con 5% de inflación anual
-   promedio, ese dinero compra como $30,700 de hoy al final — perdiste una
-   tercera parte de tu poder de compra sin que te robaran ni un peso.
+   Ejemplo: Guardas $50,000 en efectivo por 10 años. Si los precios suben 5% al
+   año, al final compras lo que hoy cuesta $30,700. Nadie te robó y ya no te
+   alcanza para lo mismo.
    Hazlo hoy: Busca cuánto paga tu cuenta de ahorro y compáralo con 5%. Si paga
    menos, tu dinero se encoge.
 
@@ -53,20 +57,18 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
    vas a apartar. Programa ese ahorro para tu día de pago.
 
 3. **El colchón antes que todo**
-   Antes de invertir un solo peso, necesitas un fondo de emergencia: dinero
-   fácil de sacar, sin arriesgarlo, para cuando algo sale mal.
-   Ejemplo: Si gastas $15,000 al mes en lo básico (renta, comida, transporte),
-   tu fondo de emergencia ideal está entre $45,000 (3 meses) y $90,000 (6 meses)
-   — antes de meter un peso a algo más arriesgado.
+   Antes de invertir necesitas un fondo de emergencia: dinero guardado para
+   cuando algo sale mal. Debe ser fácil de sacar y estar en un lugar seguro.
+   Ejemplo: Gastas $15,000 al mes en renta, comida y transporte. Tu colchón va
+   de $45,000 (3 meses) a $90,000 (6 meses).
    Hazlo hoy: Multiplica por 3 lo que gastas al mes en lo básico. Escribe ese
    número: es tu primera meta.
 
 4. **Deuda cara vs. deuda barata**
    No toda deuda es mala. Una hipoteca a tasa baja no es lo mismo que una
    tarjeta al 45% anual.
-   Ejemplo: Debes $20,000 en tarjeta al 45% anual. Si no pagas nada del capital,
-   en un año acumulas cerca de $9,000 en intereses. Pagarla de golpe es como
-   'ganarte' esos $9,000 garantizados.
+   Ejemplo: Debes $20,000 en una tarjeta que cobra 45% al año. En un año se
+   juntan cerca de $9,000 de intereses. Si la pagas hoy, te ahorras esos $9,000.
    Hazlo hoy: Haz una lista de tus deudas con su tasa. Subraya la más cara: esa
    va primero.
 
@@ -98,8 +100,8 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
    Ofrécela hoy a tres personas.
 
 8. **¿Para qué estás invirtiendo?**
-   Tu horizonte de tiempo cambia cuánto riesgo te puedes permitir. Dinero que
-   necesitas en 1 año no debería estar en algo volátil.
+   Antes de invertir pregúntate: ¿cuándo voy a usar este dinero? Si es en un
+   año, no lo pongas en algo que sube y baja.
    Ejemplo: Necesitas $50,000 para un enganche en 12 meses. Si ese dinero está
    en algo que puede bajar 20%, y baja justo el mes que lo necesitas, te quedan
    $40,000 para un plan que requería $50,000.
@@ -110,38 +112,33 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
 9. **Riesgo y ganancia van pegados**
    Entre más te prometen ganar, más puedes perder. Siempre, sin excepción, sin
    'este caso es distinto'.
-   Ejemplo: Un fondo de CETES rinde poco pero es casi imposible que pierdas
-   capital. Un fondo de acciones puede rendir mucho más en 10 años, pero en
-   cualquier año individual puede bajar 20-30%. Esa diferencia de riesgo es el
-   precio de la posible ganancia extra — no es gratis.
+   Ejemplo: CETES paga poco, pero es muy difícil que pierdas. Un fondo de
+   acciones puede pagar más en 10 años, pero en un año malo puede bajar 20% o
+   30%. Ese susto es el precio de poder ganar más.
    Hazlo hoy: Recuerda la última inversión que te ofrecieron. ¿Prometía ganancia
    garantizada? Ya sabes qué era.
 
 10. **El interés compuesto**
-   El interés compuesto es ganar interés sobre el interés que ya ganaste antes.
-   Cada periodo no solo crece tu dinero original, también crece lo que ya habías
-   ganado.
-   Ejemplo: Dos personas ahorran $1,000/mes a 8% anual. Una empieza a los 25 y
-   aporta 10 años (luego deja crecer sin tocarlo). La otra empieza a los 35 y
-   aporta 30 años seguidos. A los 65, la primera —que metió MENOS dinero de su
-   bolsillo— casi siempre termina con más, solo por los años extra de
-   crecimiento al principio.
-   Hazlo hoy: Abre Portafolio, Simulador, y prueba $500 al mes por 10 y por 20
-   años. Compara.
+   El interés compuesto es ganar interés sobre el interés que ya ganaste. Crece
+   tu dinero y también crece lo que ya habías ganado.
+   Ejemplo: Ana ahorra $1,000 al mes de los 25 a los 35 y ya no pone más. Luis
+   ahorra lo mismo de los 35 a los 65. Con 8% al año, Ana llega con más, aunque
+   puso la tercera parte.
+   Hazlo hoy: Vuelve a la calculadora de esta lección y prueba $500 al mes por
+   10 y por 20 años. Compara.
 
 11. **Diversificar: no todos los huevos en una canasta**
-   Diversificar es repartir tu dinero entre distintas inversiones, para que
-   ninguna sola te hunda si le va mal.
-   Ejemplo: Si metes $100,000 a las acciones de una sola empresa y esa empresa
-   cae 40% en un mal año, perdiste $40,000. El mismo dinero repartido en un
-   fondo indexado de 500 empresas casi nunca cae así de fuerte, porque sería
-   necesario que las 500 bajaran igual al mismo tiempo.
+   Diversificar es repartir tu dinero en varias inversiones. Así, si a una le va
+   mal, no te hunde.
+   Ejemplo: Metes $100,000 a una sola empresa y cae 40%: pierdes $40,000. En un
+   fondo con 500 empresas, para caer igual tendrían que hundirse casi todas a la
+   vez.
    Hazlo hoy: Haz una lista de dónde está tu dinero. Si todo está en un solo
    lugar, piensa en un segundo.
 
 12. **Volatilidad no es lo mismo que perder**
-   La volatilidad son las subidas y bajadas normales del precio. Una baja no
-   quiere decir que ya perdiste todo, pero tampoco hay garantía de que regrese.
+   Volatilidad es que el precio suba y baje. Una baja no quiere decir que ya
+   perdiste todo, pero tampoco hay garantía de que regrese.
    Ejemplo: Compraste un fondo amplio a $100 y baja a $80. Tu plan era a 15 años
    y nada cambió en tu vida: esperas. Si hubiera sido una sola empresa que ya no
    vende, esperar no sería paciencia, sería terquedad.
@@ -186,39 +183,58 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
    Su Afore no tenía a nadie, y ese trámite tardó mucho más.
    Hazlo hoy: Entra a la app de tu banco, busca 'Beneficiarios' y pon a alguien.
 
-## Unidad 4 — Dónde puede vivir tu dinero
+============================================================
+BLOQUE 2 — INVERTIR
+============================================================
 
-17. **CETES y cuentas de ahorro, paso a paso**
+## Unidad 4 — De lo seguro a los fondos
+
+17. **La escalera del riesgo**
+   Imagina una escalera. Abajo: CETES y cuentas de ahorro. En medio: fondos,
+   bonos largos, FIBRAS. Arriba: acciones de una empresa y cripto. En la azotea:
+   apostar con dinero prestado.
+   Ejemplo: Sara necesita $30,000 en 6 meses para la escuela: va en CETES. Otros
+   $10,000 no los usará en 10 años: van a un fondo de acciones.
+   Hazlo hoy: Escribe dónde está tu dinero hoy y en qué escalón cae.
+
+18. **CETES y cuentas de ahorro, paso a paso**
    Los CETES son préstamos que le haces al gobierno mexicano por 28, 91, 182
    días o cerca de un año. Al terminar te regresa tu dinero más un interés. Es
    de lo más seguro que hay en México.
-   Ejemplo: Guardas $30,000 de fondo de emergencia en CETES a 28 días. No te vas
-   a hacer rico con eso, pero si te quedas sin trabajo en 3 meses, ahí está
-   intacto y disponible, sin haber apostado ese dinero a que el mercado no
-   bajara justo cuando más lo necesitabas.
+   Ejemplo: Pones $30,000 de tu colchón en CETES a 28 días. No te haces rico,
+   pero si te quedas sin trabajo, ahí está completo.
    Hazlo hoy: Entra a cetesdirecto.com y mira cuánto pagan hoy los CETES a 28
    días. No tienes que comprar.
 
-18. **Fondos indexados / ETFs**
-   Un fondo indexado o ETF es una canasta que junta muchas empresas. En vez de
-   adivinar cuál va a ganar, compras un pedacito de todas a la vez.
-   Ejemplo: Compras $5,000 de un ETF del S&P 500. Sin saberlo, ya tienes un
-   pedacito de Apple, Microsoft, Amazon y otras 497 empresas más, todo en una
-   sola operación — sin haber analizado ninguna por separado.
+19. **Escalón bajo: CETES, BONDDIA, Bonos y Udibonos**
+   Todos son préstamos al gobierno y se compran desde $100 en cetesdirecto.
+   CETES: de 1 mes a 1 año. BONDDIA: puedes sacarlo cualquier día hábil.
+   Ejemplo: Luis compró un bono a 10 años. Al año necesitó el dinero y las tasas
+   habían subido. Su bono valía menos y perdió $900 de $20,000.
+   Hazlo hoy: Entra a cetesdirecto y mira cuánto pagan hoy los CETES a 28 días.
+
+20. **Escalón medio: fondos de inversión**
+   Un fondo junta el dinero de mucha gente y lo reparte en muchas inversiones.
+   Los de deuda se mueven poco. Los de renta variable traen acciones y se mueven
+   más. Los mixtos juntan los dos.
+   Ejemplo: Memo metió $10,000 a un fondo de acciones. Bajó a $8,500 y no
+   vendió. Dos años después tenía $11,200. Si hubiera vendido con miedo, perdía
+   $1,500.
+   Hazlo hoy: Busca la ficha de un fondo de tu banco y encuentra cuánto cobra al
+   año.
+
+21. **Fondos y ETF: muchas empresas en una compra**
+   Un fondo indexado es una canasta con muchas empresas. No adivinas cuál va a
+   ganar: compras un pedacito de todas. Un ETF es un fondo así que se compra en
+   la bolsa, como una acción.
+   Ejemplo: Pones $5,000 en un ETF del S&P 500. Ya tienes un pedacito de Apple,
+   Microsoft, Amazon y casi 500 más, sin estudiar ninguna.
    Hazlo hoy: Busca un fondo que siga al S&P 500 y encuentra dos datos: qué
    empresas trae y cuánto cobra al año.
 
-19. **Acciones individuales**
-   Comprar acciones de UNA empresa concentra tu riesgo: si a esa empresa le va
-   mal, tu inversión completa se ve golpeada, sin nada que lo amortigüe.
-   Ejemplo: Dos personas invierten $10,000: una en una sola acción, otra en un
-   ETF de 500 empresas. Si la empresa de la primera tiene un mal trimestre,
-   puede perder 30% de golpe; si una de las 500 empresas del ETF de la segunda
-   tiene un mal trimestre, el efecto sobre su inversión total es mínimo.
-   Hazlo hoy: Elige una marca que te guste y busca si ganó o perdió dinero el
-   año pasado.
+## Unidad 5 — Más ganancia posible, más riesgo
 
-20. **Bonos, dividendos y FIBRAS: que te paguen seguido**
+22. **Bonos, dividendos y FIBRAS: que te paguen seguido**
    Un bono es un préstamo que haces a un gobierno o a una empresa: te pagan
    intereses. Un dividendo es la parte de la ganancia que algunas empresas
    reparten a sus dueños.
@@ -227,17 +243,15 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
    perdiste $600 en total.
    Hazlo hoy: Busca una FIBRA mexicana y averigua qué tipo de edificios tiene.
 
-21. **Bienes raíces**
-   La plusvalía es cuánto sube el valor de una propiedad con el tiempo, aparte
-   de lo que ganes rentándola.
-   Ejemplo: Un depa renta en $12,000/mes ($144,000 al año), pero entre predial,
-   mantenimiento, un mes vacío y una reparación imprevista, el gasto real del
-   año fue de $38,000. El rendimiento neto real es $106,000, no los $144,000 que
-   suenan en la renta bruta.
+23. **Bienes raíces**
+   Con una propiedad puedes ganar de dos formas: con la renta y si sube de
+   valor. A eso último le dicen plusvalía.
+   Ejemplo: Rentas un depa en $12,000 al mes: $144,000 al año. Pagas predial,
+   arreglos y un mes vacío: $38,000. Te quedan $106,000.
    Hazlo hoy: Calcula la renta de un depa de tu zona por 12 meses y réstale dos
    meses de gastos.
 
-22. **¿Rentar o comprar casa?**
+24. **¿Rentar o comprar casa?**
    Rentar no es tirar el dinero: pagas por vivir ahí y por poder mudarte.
    Comprar tampoco es siempre negocio: pagas intereses, predial, arreglos y
    gastos de compra.
@@ -246,127 +260,124 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
    Hazlo hoy: Saca el 30% de lo que ganas al mes. Ese es tu tope para pagar
    casa.
 
-23. **Cripto en tu portafolio**
-   Todo lo que ya viste — riesgo y ganancia pegados, interés compuesto,
-   diversificación, volatilidad — aplica igual dentro de cripto. Solo cambia el
-   nivel de volatilidad y la forma de custodia.
-   Ejemplo: Alguien con $80,000 ya repartidos entre CETES, un ETF y su fondo de
-   emergencia decide meter $6,000 (7.5%) a cripto. Si esa porción sube mucho,
-   gana sin arriesgar el resto; si cae fuerte, no compromete su plan general.
+25. **Acciones individuales**
+   Una acción es un pedacito de una empresa. Si le va bien, vale más. Si le va
+   mal, todo lo que pusiste ahí baja.
+   Ejemplo: Eva pone $10,000 en una sola empresa y Raúl los pone en un fondo de
+   500. Si la empresa de Eva cae 30%, ella pierde $3,000. A Raúl casi ni se le
+   nota.
+   Hazlo hoy: Elige una marca que te guste y busca si ganó o perdió dinero el
+   año pasado.
+
+26. **Prestar a otros: crowdfunding y préstamos en línea**
+   En estas plataformas prestas dinero a personas o negocios, o pones una parte
+   de un proyecto. Si pagan, ganas intereses. Si no pagan, lo pierdes.
+   Ejemplo: Ana prestó $5,000 repartidos en 50 préstamos de $100. Tres no
+   pagaron: perdió $300. Con lo que pagaron los otros, aún ganó $400.
+   Hazlo hoy: Busca una plataforma de este tipo y revisa si está en el registro
+   de la CNBV.
+
+27. **Tu perfil: conservador, moderado o agresivo**
+   Conservador: quieres dormir tranquilo aunque ganes poco. Moderado: aceptas
+   algunas bajas por ganar más. Agresivo: aguantas caídas fuertes a cambio de
+   una posible ganancia grande.
+   Ejemplo: Iván dijo que era agresivo. Su fondo cayó 20%, no durmió y vendió.
+   Descubrió que es moderado, y le costó $6,000 saberlo.
+   Hazlo hoy: Imagina que tus ahorros bajan 20% mañana. Escribe qué harías de
+   verdad.
+
+28. **Cripto en tu portafolio**
+   Las reglas que ya viste también sirven en cripto: más ganancia posible es más
+   riesgo, y conviene repartir. Lo que cambia es que sube y baja mucho más.
+   Ejemplo: Sara ya tiene su colchón y $80,000 en CETES y un fondo. Pone $6,000
+   en cripto. Si se va a cero, le duele, pero su plan sigue.
    Hazlo hoy: Escribe el porcentaje máximo que pondrías en cripto. Que no pase
    de 10%.
 
-## Unidad 5 — Cómo se ve en la práctica
+## Unidad 6 — Cómo se ve en la práctica
 
-24. **Abrir tu primera cuenta de inversión**
+29. **Abrir tu primera cuenta de inversión**
    Antes de meter un peso a una app o casa de bolsa, revisa que esté autorizada.
    En México puedes buscarla gratis en el SIPRES, el registro de la CONDUSEF.
-   Ejemplo: Antes de meter dinero a una app nueva, buscas su nombre en el sitio
-   de la CNBV o revisas si menciona su número de registro como Casa de Bolsa o
-   Institución de Tecnología Financiera (ITF). Si no aparece en ningún lado, es
-   una alerta, no un detalle menor.
+   Ejemplo: Quieres usar una app nueva. La buscas en el SIPRES y no aparece. Ahí
+   te detienes, aunque se vea muy bonita.
    Hazlo hoy: Elige una app de inversión y revísala en el SIPRES antes de
    bajarla.
 
-25. **Comisiones: el ladrón silencioso**
-   Un 1% anual de comisión suena a poco, pero compuesto durante 30 años se come
-   una parte enorme de tu ganancia final — el mismo efecto del interés
-   compuesto, jugando en tu contra.
-   Ejemplo: Dos ETFs siguen exactamente el mismo índice: uno cobra 0.1% anual,
-   otro 1%. Con $500,000 invertidos a 25 años y el mismo rendimiento bruto, la
-   diferencia de comisión sola puede representar cientos de miles de pesos menos
-   al final, sin que hicieras nada distinto en la estrategia.
+30. **Comisiones: el ladrón silencioso**
+   Una comisión de 1% al año suena a poquito. Pero la pagas cada año sobre todo
+   tu dinero, y en 30 años se come una parte enorme.
+   Ejemplo: Dos fondos iguales: uno cobra 0.1% y otro 1% al año. Con $500,000 en
+   25 años y ganando 8% al año, el caro te deja unos $600,000 menos.
    Hazlo hoy: Busca la comisión de tu Afore o de tu fondo. Anótala.
 
-26. **Aportar cada mes (DCA)**
-   DCA (aportación periódica) es invertir una cantidad fija cada mes, sin
-   importar si el precio subió o bajó. En vez de adivinar el mejor momento,
-   promedias tu costo con el tiempo.
-   Ejemplo: Inviertes $1,000 el mismo día de cada mes durante un año. Algunos
-   meses el precio está alto y compras menos unidades; otros está bajo y compras
-   más. Al final del año tu costo promedio queda suavizado, sin haber tenido que
-   adivinar en qué mes 'estaba barato'.
+31. **Aportar cada mes (DCA)**
+   Invierte la misma cantidad cada mes, sin importar si el precio subió o bajó.
+   A eso le dicen DCA. Así no tienes que adivinar el mejor día.
+   Ejemplo: Pones $1,000 cada mes durante un año. Cuando está caro compras menos
+   y cuando está barato compras más. Al final pagaste un precio promedio.
    Hazlo hoy: Decide una cantidad que puedas invertir cada mes sin sentirla,
    aunque sean $200.
 
-27. **Rebalanceo**
-   Tu mezcla de riesgo (ej. 70% acciones / 30% CETES) no se queda fija sola — si
-   las acciones suben mucho, sin darte cuenta terminas con más riesgo del que
-   planeaste.
-   Ejemplo: Empezaste el año con $70,000 en acciones y $30,000 en CETES (70/30).
-   Las acciones tuvieron un buen año y ahora valen $95,000, mientras los CETES
-   siguen en $32,000 — tu mezcla real ya es casi 75/25 sin que hicieras nada.
-   Rebalancear significa vender algo de esas acciones y pasarlo a CETES para
-   volver a 70/30.
+32. **Rebalancear: regresa a tu plan**
+   Decidiste tener 70% en acciones y 30% en CETES. Si las acciones suben mucho,
+   terminas con 85% en acciones. Ya tienes más riesgo del que querías.
+   Ejemplo: Empiezas con $70,000 en acciones y $30,000 en CETES. Un año después
+   tienes $95,000 y $32,000: ya es 75 y 25. Vendes $6,000 de acciones y los
+   pasas a CETES.
    Hazlo hoy: Pon un recordatorio en tu celular, una vez al año: 'Revisar mi
    reparto'.
 
-## Unidad 6 — Las trampas
+============================================================
+BLOQUE 3 — SEGUROS Y RETIRO
+============================================================
 
-28. **Señales de estafa/pirámide**
-   Entre más te prometen ganar, más puedes perder. Ganancia alta + garantizada +
-   sin riesgo es una combinación que no existe en inversiones reales — en ningún
-   instrumento, tradicional o cripto.
-   Ejemplo: Un grupo de WhatsApp promete 20% mensual 'garantizado' con un bot de
-   trading. Haciendo cuentas simples, eso son más de 790% al año compuesto —
-   ningún instrumento financiero legítimo del mundo, ni el más agresivo,
-   sostiene un rendimiento así de forma consistente.
-   Hazlo hoy: Mándale a un familiar las tres señales: ganancia alta, garantizada
-   y sin riesgo.
+## Unidad 7 — Seguros sin letra chica
 
-29. **FOMO y pánico**
-   El FOMO es el miedo a quedarte fuera: te empuja a comprar cuando el precio ya
-   subió mucho y todos hablan de eso.
-   Ejemplo: Un activo sube 300% en dos meses y las noticias hablan de él todo el
-   día. Alguien que compra hasta arriba, empujado por FOMO, y luego vende en
-   pánico cuando corrige 40%, convierte una subida real en una pérdida real — no
-   por el activo, sino por el momento en que entró y salió.
-   Hazlo hoy: Hazte esta regla: ninguna compra de inversión el mismo día que me
-   entero.
+33. **Las palabras de tu póliza**
+   La póliza es tu contrato. La prima es lo que pagas. La suma asegurada es lo
+   máximo que te dan. El deducible es lo que pones tú primero.
+   Ejemplo: Leo pagó $6,000 de prima. Tuvo un daño de $50,000 y su deducible era
+   de $8,000. La aseguradora puso $42,000. Sin seguro habría pagado los $50,000.
+   Hazlo hoy: Busca una póliza que ya tengas y encuentra tres datos: suma
+   asegurada, deducible y exclusiones.
 
-30. **Influencers de dinero fácil**
-   Mucho contenido de finanzas en redes no vende información, vende un curso o
-   una mentoría. Eso no lo hace automáticamente falso, pero sí cambia el
-   incentivo de quien te habla.
-   Ejemplo: Dos creadores hablan de inversión: uno comparte su portafolio real
-   con capturas de pantalla verificables y no vende nada; otro muestra autos y
-   relojes y termina cada video invitando a su 'academia'. El segundo puede
-   ganar más dinero con su contenido que con cualquier inversión real que haga.
-   Hazlo hoy: Revisa a quién sigues que habla de dinero. ¿Qué te vende?
+34. **Seguro de gastos médicos sin sorpresas**
+   Paga hospital, cirugías y estudios cuando algo grave pasa. Tú pones el
+   deducible y luego un porcentaje del resto, que se llama coaseguro.
+   Ejemplo: Una cirugía cuesta $200,000. Con $20,000 de deducible y 10% de
+   coaseguro, Irma paga $20,000 más $18,000: $38,000. El seguro paga $162,000.
+   Hazlo hoy: Si ya tienes uno, busca tu deducible y tu coaseguro. Si no,
+   pregunta en tu trabajo si lo ofrecen.
 
-31. **Sesgos mentales**
-   El anclaje te hace aferrarte a un número (el precio al que compraste) como si
-   fuera sagrado, aunque el mercado ya no tenga relación con él.
-   Ejemplo: Compraste algo a $100 y ahora vale $60. Racionalmente ya no crees en
-   esa inversión, pero te dices 'lo vendo cuando regrese a $100 para no perder'.
-   El mercado no sabe ni le importa a qué precio compraste tú — esa cifra solo
-   existe en tu cabeza, no en la decisión que deberías estar tomando hoy.
-   Hazlo hoy: Piensa en algo que no vendes por orgullo. ¿Hoy lo comprarías otra
-   vez?
+35. **Seguro de auto: qué cubre cada nivel**
+   Hay tres niveles. Responsabilidad civil paga el daño que tú causas a otros.
+   Limitada agrega el robo total. Amplia agrega los golpes a tu propio auto.
+   Ejemplo: Raúl solo tiene responsabilidad civil y choca. El seguro paga los
+   $60,000 del otro auto. Los $25,000 del suyo los paga él.
+   Hazlo hoy: Cotiza tu auto en el simulador gratis de CONDUSEF. Compara al
+   menos tres aseguradoras.
 
-## Unidad 7 — Tu plan
+36. **Seguro de vida: temporal, vitalicio y dotal**
+   El temporal cubre unos años y es el más barato. El vitalicio cubre toda la
+   vida. El dotal junta seguro y ahorro: si llegas vivo al final del plazo, te
+   pagan a ti.
+   Ejemplo: Nora mantiene a dos hijos y en su casa se gastan $12,000 al mes.
+   Para cubrir 5 años necesita $720,000. Con ese número pide cotizaciones.
+   Hazlo hoy: Multiplica el gasto mensual de tu casa por 60. Ese es tu número
+   para cubrir 5 años.
 
-32. **Arma tu regla simple**
-   Una regla simple reparte tu ingreso en: % a gastos, % a fondo de emergencia
-   (hasta completarlo), % a pagar deuda cara, % a inversión — ajustada a tu edad
-   y meta.
-   Ejemplo: Una regla común de punto de partida es 50/30/20 (50% gastos
-   esenciales, 30% gastos personales, 20% ahorro/inversión) — pero si tienes
-   deuda de tarjeta de crédito al 40% anual, mover más de ese 20% a pagar esa
-   deuda primero casi siempre rinde más que cualquier inversión.
-   Hazlo hoy: Escribe tu reparto en una línea: __% gastos, __% colchón, __%
-   deudas, __% inversión.
+37. **Tu casa, y cómo reclamar un seguro**
+   El seguro de hogar puede cubrir incendio, sismo, inundación y robo. Si
+   rentas, puedes asegurar solo tus cosas y los daños que causes a otros.
+   Ejemplo: A Paty se le inundó la sala: $40,000 en muebles. Tenía asegurado el
+   edificio, pero no los contenidos. No le pagaron los muebles.
+   Hazlo hoy: Graba un video de un minuto con lo que hay en tu casa. Guárdalo en
+   la nube: te sirve como prueba.
 
-33. **Impuestos: lo básico**
-   Las ganancias que obtienes al invertir suelen estar sujetas a ISR, aunque la
-   forma en que se cobra cambia según el instrumento: en algunos el banco/casa
-   de bolsa retiene automático, en otros lo declaras tú.
-   Ejemplo: Vendes acciones en la bolsa mexicana y ganas $50,000. En general el
-   impuesto es de 10% sobre esa ganancia: $5,000. La casa de bolsa te da la
-   constancia, pero tú lo incluyes en tu declaración anual.
-   Hazlo hoy: Haz una carpeta para tus constancias de inversión de este año.
+## Unidad 8 — Tu retiro: AFORE y PPR
 
-34. **Retiro: Afore vs. invertir por tu cuenta**
+38. **AFORE o invertir por tu cuenta**
    El Afore es tu ahorro obligatorio para el retiro: una parte de tu sueldo (y
    de tu patrón, si eres empleado) se va ahí automático, cobra una comisión, y
    tú eliges la Afore que lo administra.
@@ -376,48 +387,191 @@ BLOQUE 1 — INVERSIÓN TRADICIONAL ("Con Cabeza")
    mensuales chicas, además de mantener un ETF aparte.
    Hazlo hoy: Entra al sitio de la CONSAR y compara tu Afore con las demás.
 
-35. **Repaso final + certificado**
+39. **Tu AFORE por dentro**
+   Tu AFORE es una cuenta a tu nombre. Ahí ponen dinero tu patrón, el gobierno y
+   tú. Se invierte en un fondo según tu edad.
+   Ejemplo: Toño tiene 700 semanas y 58 años. En 2 años más de trabajo suma unas
+   104. No le alcanza, y se entera a tiempo de planearlo.
+   Hazlo hoy: Consulta gratis tus semanas en la página del IMSS con tu CURP.
+
+40. **Aportaciones voluntarias: poquito y siempre**
+   Puedes meter dinero extra a tu AFORE cuando quieras y desde montos chicos. Se
+   invierte igual que el resto y es tuyo.
+   Ejemplo: Vero pone $500 al mes desde los 25. Con 4% al año arriba de la
+   inflación, a los 65 tendría unos $590,000. Si empieza a los 45, unos
+   $183,000.
+   Hazlo hoy: Calcula el 2% de tu sueldo. ¿Podrías apartarlo este mes?
+
+41. **PPR: tu plan personal de retiro**
+   PPR es Plan Personal de Retiro: una cuenta para ahorrar hasta los 65 años. La
+   ofrecen bancos, aseguradoras, casas de bolsa y fondos autorizados por el SAT.
+   Ejemplo: Dany es diseñador por su cuenta y no cotiza. Abre un PPR de
+   inversión con $1,000 al mes. Compara tres y elige el que cobra 1% al año en
+   vez de 3%.
+   Hazlo hoy: Escribe esas cuatro preguntas en tu celular. Úsalas con quien te
+   ofrezca un PPR.
+
+42. **PPR: impuestos y letra chica**
+   Lo que metes a tu PPR se puede restar de lo que ganaste en el año. Así pagas
+   menos impuesto, y el SAT puede regresarte dinero.
+   Ejemplo: Eli gana $300,000 al año. Puede restar hasta $30,000. Si su impuesto
+   en esa parte es de 20%, el SAT le regresa cerca de $6,000.
+   Hazlo hoy: Calcula el 10% de lo que ganas al año. Ese es, más o menos, tu
+   límite.
+
+43. **Sacar dinero de tu AFORE por desempleo**
+   Si te quedas sin trabajo, puedes sacar una parte de tu AFORE. Tienen que
+   pasar al menos 46 días y solo se puede una vez cada 5 años.
+   Ejemplo: Hugo sacó $15,000 y le descontaron semanas. A los 60 le faltaban
+   justo esas para su pensión. Alcanzó a devolver el dinero y las recuperó.
+   Hazlo hoy: Piensa cuántos meses aguantarías sin sueldo. Ese número dice si tu
+   colchón ya alcanza.
+
+============================================================
+BLOQUE 4 — ESTAFAS Y TU PLAN
+============================================================
+
+## Unidad 9 — Las trampas
+
+44. **Señales de una estafa**
+   Mucha ganancia, garantizada y sin riesgo: esas tres cosas juntas no existen.
+   Ni en la bolsa, ni en cripto, ni en ningún lado.
+   Ejemplo: Un grupo de WhatsApp promete 20% al mes “garantizado” con un robot.
+   Eso sería casi 800% al año. Nadie en el mundo paga eso.
+   Hazlo hoy: Mándale a un familiar las tres señales: ganancia alta, garantizada
+   y sin riesgo.
+
+45. **WhatsApp robado y comprobantes falsos**
+   Para robarte WhatsApp te piden un código de 6 números que llega por mensaje.
+   Dicen que es para una entrega o una encuesta. Con ese código abren tu cuenta
+   en su celular y piden dinero a tus contactos.
+   Ejemplo: Lety vende un celular. Le mandan un comprobante de $4,500 y le piden
+   que lo entregue ya. Abre su app del banco: no hay nada. No lo entrega y se
+   salva.
+   Hazlo hoy: Activa hoy la verificación en dos pasos en WhatsApp. Tardas un
+   minuto.
+
+46. **Préstamos por app: los montadeudas**
+   Son apps que prometen dinero en minutos y sin revisar tu Buró. A cambio te
+   piden permiso para ver tus contactos, fotos y mensajes.
+   Ejemplo: Toño pidió $3,000. Le llegaron $1,800 y a los 6 días le cobraban
+   $3,000. Empezaron a escribirle a su mamá. Guardó capturas, avisó a su familia
+   y denunció.
+   Hazlo hoy: Revisa en tu celular qué apps pueden ver tus contactos. Quítale el
+   permiso a las que no lo necesitan.
+
+47. **Empleo fácil y amor en línea**
+   Trabajo falso: te escriben para dar “me gusta” o reseñas. Los primeros días
+   te pagan poquito. Luego te piden depositar para “desbloquear” tu ganancia.
+   Ese depósito es el robo.
+   Ejemplo: A Fer le pagaron $150 por dar “me gusta”. Luego le pidieron $2,000
+   para una tarea “premium”, y después $6,000 para poder retirar. Perdió $8,000.
+   Hazlo hoy: Busca en tus mensajes una oferta de trabajo que no pediste.
+   Bloquéala y repórtala.
+
+48. **Pirámide, Ponzi y multinivel: no son lo mismo**
+   Pirámide: ganas por meter gente. Ponzi: alguien dice que invierte tu dinero,
+   pero paga a los viejos con lo de los nuevos. Las dos se caen cuando deja de
+   entrar gente.
+   Ejemplo: Cada persona mete a 2. En el nivel 10 hacen falta 1,024 personas
+   nuevas. En el nivel 28, el doble de todos los habitantes de México.
+   Hazlo hoy: Si estás en un negocio así, haz la prueba: ¿cuánto ganaste solo
+   por vender, sin contar invitados?
+
+49. **Influencers de dinero fácil**
+   Muchas cuentas de dinero en redes no ganan invirtiendo: ganan vendiéndote un
+   curso. Eso no las hace falsas, pero cambia por qué te hablan.
+   Ejemplo: Una persona enseña sus resultados completos, con todo y pérdidas, y
+   no vende nada. Otra enseña coches y te invita a su “academia”. La segunda
+   puede ganar más con el curso que invirtiendo.
+   Hazlo hoy: Revisa a quién sigues que habla de dinero. ¿Qué te vende?
+
+50. **Ya caí: qué hacer paso a paso**
+   Primero: no metas ni un peso más, aunque te digan que así “liberas” tu
+   dinero. Segundo: guarda todo: chats, comprobantes, nombres, páginas y
+   cuentas.
+   Ejemplo: Rosa perdió $12,000. Un “abogado” le escribió para recuperarlos por
+   $3,000. Colgó, fue a la fiscalía con sus comprobantes y no perdió más.
+   Hazlo hoy: Manda esta lección a alguien que esté metido en algo raro. Sin
+   regaños.
+
+## Unidad 10 — Tu cabeza y tu plan
+
+51. **Miedo a quedarte fuera y pánico**
+   FOMO es el miedo a quedarte fuera. Te empuja a comprar cuando algo ya subió
+   mucho y todos hablan de eso.
+   Ejemplo: Algo sube al triple y sale en las noticias. Compras arriba. Luego
+   baja 40%, te asustas y vendes. Subió mucho y aun así perdiste.
+   Hazlo hoy: Hazte esta regla: ninguna compra de inversión el mismo día que me
+   entero.
+
+52. **Las trampas de tu mente**
+   Tu mente te pone trampas. Una es aferrarte al precio que pagaste, como si
+   algo tuviera que regresar a ese número.
+   Ejemplo: Compraste en $100 y vale $60. Ya no crees en esa empresa, pero
+   esperas a que regrese a $100. El precio no sabe cuánto pagaste tú.
+   Hazlo hoy: Piensa en algo que no vendes por orgullo. ¿Hoy lo comprarías otra
+   vez?
+
+53. **Arma tu regla simple**
+   Reparte lo que ganas con porcentajes: una parte para gastos, otra para tu
+   colchón, otra para deudas y otra para invertir.
+   Ejemplo: Una regla conocida es 50, 30 y 20: 50% para lo básico, 30% para
+   gustos y 20% para ahorrar. Si ganas $10,000, son $5,000, $3,000 y $2,000.
+   Hazlo hoy: Escribe tu reparto en una línea: __% gastos, __% colchón, __%
+   deudas, __% inversión.
+
+54. **Impuestos: lo básico**
+   Cuando ganas dinero invirtiendo, casi siempre pagas un impuesto llamado ISR.
+   A veces te lo descuentan solo y a veces lo declaras tú.
+   Ejemplo: Vendes acciones en la bolsa mexicana y ganas $50,000. En general el
+   impuesto es de 10% sobre esa ganancia: $5,000. La casa de bolsa te da la
+   constancia, pero tú lo incluyes en tu declaración anual.
+   Hazlo hoy: Haz una carpeta para tus constancias de inversión de este año.
+
+55. **Repaso: el orden de tu dinero**
    El orden que protege: 1) presupuesto, 2) pagar deudas caras mientras juntas
    un colchón chico, 3) completar tu fondo de emergencia, 4) definir para cuándo
    quieres el dinero, 5) repartir e invertir cada mes.
-   Ejemplo: Dos personas empiezan a invertir el mismo mes: una sigue el orden
-   completo (colchón, deuda cara, horizonte, diversificar, cuidar comisiones) y
-   aporta constante; otra salta directo a 'la oportunidad del momento' sin
-   colchón ni plan. A 10 años, la diferencia no suele estar en quién encontró la
-   inversión más emocionante, sino en quién se mantuvo constante sin
-   descarrilarse por una emergencia o un mal mes.
+   Ejemplo: Dos personas empiezan el mismo mes. Una junta su colchón, paga su
+   tarjeta y pone $1,000 cada mes. La otra mete todo a la moda del momento.
+   Llega una emergencia, y solo la segunda tiene que vender perdiendo.
    Hazlo hoy: Escribe en qué paso del orden estás y cuál es el siguiente.
 
 ============================================================
-BLOQUE 2 — CRIPTO FUNCIONAL — de cero a operar con cabeza
+BLOQUE 5 — CRIPTO DESDE CERO
 ============================================================
-Las mismas reglas del Bloque 1, con más volatilidad y otra forma de guardar
-tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
 
-## Unidad 8 — Qué es cripto y por qué importa
+## Unidad 11 — Cómo nació cripto y qué tipos hay
 
-36. **Tu dinero ya es 90% digital aunque no lo veas**
+56. **Tu dinero ya es 90% digital**
    Tu sueldo casi nunca llega en billetes. Llega como un número en la
    computadora de tu banco. Ya usas dinero digital todos los días.
-   Ejemplo: Pagas la renta por transferencia, cobras tu sueldo por depósito,
-   pagas el súper con tarjeta — en un día normal, puedes no tocar un solo
-   billete físico y aun así mover miles de pesos. Ese número que sube y baja en
-   tu app ya es, técnicamente, dinero digital.
+   Ejemplo: Te depositan el sueldo, pagas la renta por transferencia y el súper
+   con tarjeta. Moviste miles de pesos sin tocar un billete.
    Hazlo hoy: Aparta en efectivo lo de dos días de gastos, por si se cae el
    sistema.
 
-37. **Los 4 tipos de dinero digital**
+57. **Los 4 tipos de dinero digital**
    Hay cuatro tipos. El del banco: el número en tu app. La stablecoin: cripto
-   que busca valer un dólar. La CBDC: dinero digital que emite un banco central.
-   Y Bitcoin: no tiene dueño ni empresa detrás.
-   Ejemplo: Tienes $1,000 repartidos en los 4 tipos: en tu banco, tu institución
-   puede congelarlos si hay una orden judicial; en USDC, la empresa emisora
-   puede, en teoría, bloquear direcciones específicas; en una CBDC, el banco
-   central podría programar en qué se gasta; en Bitcoin, nadie individual tiene
-   ese poder sobre tu saldo.
+   que busca valer un dólar. La CBDC: dinero digital hecho por el banco central
+   de un país. Y Bitcoin: no tiene dueño ni empresa detrás.
+   Ejemplo: Tienes $1,000 en cada tipo. El banco puede congelarlos si lo ordena
+   un juez. La empresa de la stablecoin puede bloquear una cuenta. El banco
+   central podría poner reglas de uso. En Bitcoin nadie puede hacerlo por sí
+   solo.
    Hazlo hoy: Piensa dónde está tu dinero hoy y di cuál de los cuatro tipos es.
 
-38. **Blockchain: una libreta que todos pueden ver**
+58. **Quién creó Bitcoin y por qué**
+   El 31 de octubre de 2008, en plena crisis de los bancos, alguien con el
+   nombre Satoshi Nakamoto publicó un texto de 9 páginas: cómo mandar dinero sin
+   un banco en medio.
+   Ejemplo: El 22 de mayo de 2010, un programador pagó 10,000 bitcoins por dos
+   pizzas. Fue la primera compra conocida. En ese entonces casi no valían nada.
+   Hazlo hoy: Cuéntale a alguien la historia de las pizzas. Explícale qué
+   problema quería resolver Bitcoin.
+
+59. **Blockchain: una libreta que todos pueden ver**
    Una blockchain (cadena de bloques) es una libreta de movimientos copiada en
    miles de computadoras. Cuando mandas cripto, todas anotan lo mismo.
    Ejemplo: Es como la libreta de una tanda, pero cada integrante tiene su
@@ -426,7 +580,14 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Busca un explorador de bloques de Bitcoin y mira un movimiento.
    Verás cantidades, no nombres.
 
-39. **Bitcoin, Ethereum, stablecoins y monedas meme**
+60. **Cómo nacen las monedas: minería y validación**
+   En Bitcoin, computadoras de todo el mundo compiten por anotar el siguiente
+   bloque. Quien gana recibe bitcoins nuevos. Eso es minar, y gasta mucha luz.
+   Ejemplo: Pepe puso su computadora a minar Bitcoin. Gastó $900 de luz en un
+   mes y ganó $4. Hoy eso lo hacen empresas con miles de máquinas especiales.
+   Hazlo hoy: Busca cuánto falta para el próximo halving de Bitcoin.
+
+61. **Bitcoin, Ethereum, stablecoins y monedas meme**
    No todas las criptos son lo mismo. Bitcoin nació para guardar y mover valor.
    Ethereum es una red donde funcionan otras aplicaciones, y su moneda es ETH.
    Ejemplo: Metes $1,000 en cada una y viene un mal mes. La stablecoin sigue
@@ -435,94 +596,96 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Elige una cripto de la que hayas oído y contesta: ¿para qué sirve
    y quién la emite?
 
-40. **CBDC: cuando el gobierno hace su propia cripto**
-   CBDC = moneda digital de banco central. Nigeria lanzó el eNaira en 2021;
-   China opera el e-CNY (yuan digital) a gran escala; Banxico en México ha hecho
-   pruebas piloto sin fecha pública confirmada de lanzamiento.
-   Ejemplo: China ha probado repartir e-CNY como estímulo con fecha de caducidad
-   — si no lo gastas antes de cierta fecha, el saldo deja de ser válido. Es una
-   función técnicamente posible en una CBDC que sería imposible de replicar con
-   billetes físicos en tu bolsillo.
+62. **El mapa de las criptos: qué tipo es cada una**
+   Moneda propia de una red: BTC o ETH. Token: vive en la red de otra, como una
+   app dentro de tu celular. Stablecoin: busca valer un dólar.
+   Ejemplo: Dos amigos compran $1,000. Uno, ETH: se usa para pagar en su red.
+   Otro, un token con cara de perro: solo sube si llega más gente. Al mes, el
+   del perro valía $60.
+   Hazlo hoy: Elige una cripto y clasifícala: ¿moneda, token, stablecoin o meme?
+
+## Unidad 12 — Quién controla tu dinero digital
+
+63. **CBDC: cuando el gobierno hace su propia cripto**
+   Una CBDC es dinero digital hecho por el banco central de un país. Nigeria
+   tiene el eNaira desde 2021 y China usa el yuan digital. En México, Banxico ha
+   hecho pruebas, sin fecha confirmada para lanzarlo.
+   Ejemplo: China repartió yuanes digitales como apoyo y les puso fecha límite.
+   Si no los gastabas a tiempo, dejaban de servir.
    Hazlo hoy: Pregúntale a alguien qué haría si su dinero tuviera fecha de
    caducidad.
 
-41. **El riesgo de que todo sea digital y rastreable**
-   Congelamiento de cuentas, vigilancia total de en qué gastas, exclusión si 'no
-   calificas', y programabilidad (que alguien más decida qué SÍ puedes comprar
-   con tu dinero). Sin efectivo de respaldo, no tienes plan B.
-   Ejemplo: En el caso de Canadá 2022, las cuentas congeladas no perdieron su
-   saldo — simplemente dejaron de poder usarlo. Para esas personas, en la
-   práctica, ese dinero se volvió inútil durante el congelamiento, aunque el
-   número siguiera existiendo en la pantalla.
+64. **El riesgo de que todo sea digital y rastreable**
+   Si todo tu dinero es digital, alguien puede congelarlo, ver en qué gastas o
+   limitarte. Y sin efectivo no tienes plan B.
+   Ejemplo: Imagina tu cuenta congelada un viernes: ves tu saldo completo, pero
+   no puedes pagar la renta ni el súper.
    Hazlo hoy: Revisa si tienes una segunda forma de pagar si hoy bloquean tu
    cuenta.
 
-42. **Cómo protegerte: efectivo, diversificación y autocustodia**
-   Por eso importa tener opciones: una parte en efectivo, una parte en el banco,
-   y una parte en autocustodia (una wallet que solo tú controlas).
-   Ejemplo: Alguien reparte su dinero en tres 'canastas': algo de efectivo en
-   casa para emergencias inmediatas, la mayoría en su banco para el día a día, y
-   una porción en una wallet propia que solo él controla — si un sistema falla o
-   se congela, los otros dos siguen disponibles.
+65. **Cómo no depender de un solo sistema**
+   No dependas de un solo sistema. Ten algo en efectivo, algo en el banco y, si
+   quieres, algo en una wallet que solo tú controlas. A eso último le dicen
+   autocustodia.
+   Ejemplo: Nora tiene $2,000 en casa, casi todo en su banco y un poquito en su
+   wallet. Un día se cae la app del banco y paga la comida con efectivo.
    Hazlo hoy: Escribe cuánto tendrías en efectivo, en banco y en tu wallet.
 
-43. **Wallets: tu wallet vs. tu cuenta en un exchange**
-   Una wallet es tuya de verdad, como el dinero bajo el colchón. Una cuenta en
-   un exchange es como tener el dinero en la caja fuerte de otra persona.
-   Ejemplo: Tu cripto en realidad vive registrada en la blockchain, no 'dentro'
-   de tu wallet — la wallet solo guarda la llave privada que demuestra que esos
-   registros son tuyos y te permite moverlos. Si pierdes esa llave, no es que
-   'se borre' tu cripto, es que pierdes la forma de probar y usar que es tuya.
+66. **Wallets: tu wallet vs. tu cuenta en un exchange**
+   Un exchange es una empresa donde compras y vendes cripto. Si la dejas ahí,
+   ellos la guardan por ti, como en una caja fuerte ajena.
+   Ejemplo: Tu cripto está anotada en una lista pública llamada blockchain. Tu
+   llave te deja moverla. Si pierdes la llave, la cripto sigue anotada ahí, pero
+   ya nadie puede usarla.
    Hazlo hoy: Si ya usas una app de cripto, busca si te dio una frase de 12
    palabras. Si no, ellos tienen la llave.
 
-44. **Not your keys, not your coins**
-   'No custodio' significa que tus fondos nunca pasan por las manos de la
-   plataforma — están en TU cuenta todo el tiempo, no en la de ellos.
-   Ejemplo: Varios exchanges centralizados a lo largo de la historia de cripto
-   han pausado retiros durante periodos de estrés del mercado — mientras tu
-   saldo seguía apareciendo en pantalla, no podías moverlo. Con fondos en tu
-   propia wallet, esa situación específica no puede pasar, porque nadie más
-   tiene el poder de pausar tus retiros.
+67. **Si no tienes la llave, no es tuyo**
+   La frase quiere decir: si no tienes las llaves, no son tus monedas. En una
+   wallet tuya, tu cripto nunca pasa por las manos de una empresa.
+   Ejemplo: Varios exchanges han detenido los retiros en días de pánico. La
+   gente veía su saldo en la pantalla y no podía sacarlo.
    Hazlo hoy: Explícale a alguien, en una frase, qué quiere decir 'no custodio'.
 
-45. **Centralizada vs. descentralizada vs. CBDC: la tabla que debes memorizar**
-   3 columnas: CEX (Binance-style), Wallet propia (la tuya), CBDC (peso digital
-   de gobierno). Quién puede congelar tu saldo, quién puede ver cada movimiento,
-   y quién puede programar cómo lo gastas — en las 3, la respuesta cambia.
-   Ejemplo: Alguien podría usar un CEX para operar montos chicos de forma ágil,
-   mover la mayor parte de sus ahorros cripto a su propia wallet para custodia
-   de largo plazo, y seguir usando su cuenta bancaria normal para el día a día —
-   las 3 opciones conviviendo, cada una para lo que mejor resuelve.
+68. **Exchange, wallet o dinero del gobierno**
+   Tienes tres opciones. Un exchange, donde una empresa guarda tu cripto. Tu
+   wallet, donde la guardas tú. Y una CBDC, dinero digital del gobierno.
+   Ejemplo: Leo compra cripto en un exchange, pasa a su wallet lo que quiere
+   guardar por años y paga el súper con su tarjeta. Usa cada cosa para lo que
+   sirve.
    Hazlo hoy: Decide dónde guardarías lo diario, lo que operas y lo de largo
    plazo.
 
-## Unidad 9 — Mover cripto sin perderla
+69. **Formas de participar, de menos a más riesgo**
+   1) Aprender sin dinero. 2) Comprar poquito de una moneda conocida y
+   guardarla. 3) Comprar un poco cada mes. 4) Dejarla en staking. 5) Hacer
+   trading. 6) Usar préstamos: perpetuos.
+   Ejemplo: Mari empezó con $300 y practicó tres meses: comprar, mandar,
+   regresar a pesos. Cometió un error de $15. Le salió barato aprenderlo con
+   poco.
+   Hazlo hoy: Decide en qué paso estás hoy y escribe qué te falta aprender para
+   el siguiente.
 
-46. **INTERACCIÓN — Abre tu wallet descentralizada de verdad**
-   Ejercicio funcional, no teoría: instala una wallet real (MetaMask, Rabby u
-   OneKey), genera tu frase semilla, guárdala físicamente —nunca en foto ni en
-   la nube— y confirma que la entendiste antes de seguir.
-   Ejemplo: Alguien genera su wallet por primera vez, anota las 12 palabras a
-   mano en un papel (nunca en foto ni en la nube), y las guarda en un lugar
-   físico seguro distinto de donde guarda su dispositivo — si pierde el celular,
-   todavía puede recuperar el acceso con esas palabras en otro dispositivo.
+## Unidad 13 — Mover cripto sin perderla
+
+70. **Práctica: abre tu propia wallet**
+   Vas a abrir una wallet de verdad: MetaMask, Rabby u OneKey. Descárgala de su
+   página oficial. Te va a dar 12 o 24 palabras: esa es tu frase semilla.
+   Ejemplo: Inés anota sus 12 palabras en papel y lo guarda lejos de su celular.
+   Meses después pierde el celular. Instala la wallet en otro, escribe las
+   palabras y recupera todo.
    Hazlo hoy: Escribe en papel dónde guardarías tu frase. Que no sea el celular
    ni la nube.
 
-47. **INTERACCIÓN — Abre una cuenta en un exchange centralizado (CEX)**
-   Ejercicio funcional: regístrate en un exchange centralizado (correo +
-   verificación KYC) y observa dónde queda tu dinero en ese flujo: en SU
-   custodia, no en la tuya.
-   Ejemplo: Al registrarte en un exchange centralizado, subes tu identificación
-   oficial y quizás una foto de tu rostro antes de poder depositar — es un
-   proceso similar a abrir una cuenta bancaria, porque técnicamente estás
-   confiando tu dinero a la custodia de esa empresa, igual que confías tu dinero
-   a un banco.
+71. **Práctica: abre una cuenta en un exchange**
+   Ahora abre una cuenta en un exchange. Te piden correo y una identificación,
+   igual que en un banco. A esa revisión le dicen KYC.
+   Ejemplo: Subes tu INE y una foto de tu cara. Te aprueban y depositas $500.
+   Ese dinero ya está en manos de la empresa hasta que lo saques.
    Hazlo hoy: Antes de abrir una cuenta, busca la comisión de retiro. Es la que
    más se olvida.
 
-48. **Comprar cripto y mandarla a tu wallet**
+72. **Comprar cripto y mandarla a tu wallet**
    El camino más común: compras en un exchange con pesos, y después envías la
    cripto a tu propia wallet. Para enviarla necesitas dos datos: tu dirección y
    la red.
@@ -532,7 +695,7 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Repite en voz alta: token, red, dirección. Son los tres datos que
    se revisan siempre.
 
-49. **Redes y direcciones: el error que no tiene reversa**
+73. **Redes y direcciones: el error que no tiene reversa**
    Cada red (Ethereum, Arbitrum, Solana y otras) es un camino distinto para
    mover cripto. Quien recibe tiene que aceptar la misma red desde la que
    envías.
@@ -542,7 +705,7 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Practica con cualquier texto largo: cópialo, pégalo y compara los
    primeros y últimos 4 caracteres.
 
-50. **De cripto a pesos: cómo sacar tu dinero**
+74. **De cripto a pesos: cómo sacar tu dinero**
    Para volver a pesos haces el camino al revés: mandas la cripto a tu cuenta en
    un exchange que trabaje con pesos, la vendes y retiras a tu cuenta de banco.
    Ejemplo: Tienes $2,000 en USDC. El exchange cobra 1% por vender ($20) y $20
@@ -550,74 +713,116 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Busca qué exchanges autorizados trabajan con pesos y cuánto cobran
    por retirar.
 
-51. **Impuestos en cripto: guarda tus registros**
+75. **Impuestos en cripto: guarda tus registros**
    En México, si vendes cripto con ganancia, esa ganancia puede pagar impuesto.
    Cambiar una cripto por otra también puede contar como venta.
    Ejemplo: Compraste $10,000 y vendiste en $15,000, con $200 de comisiones. Tu
    ganancia es de $4,800, no de $15,000.
    Hazlo hoy: Haz una hoja con cuatro columnas: fecha, pagué, recibí, comisión.
 
-## Unidad 10 — Spot vs. perpetuos
+============================================================
+BLOQUE 6 — DIVISAS Y TRADING
+============================================================
 
-52. **Spot: comprar y ya**
+## Unidad 14 — Divisas, materias primas y trading
+
+76. **Divisas: por qué sube y baja el dólar**
+   Una divisa es el dinero de otro país. El tipo de cambio es su precio: si el
+   dólar está a $18, compras un dólar con 18 pesos.
+   Ejemplo: Juan compra 1,000 dólares a $18.50 y ese día los revende a $17.50.
+   El dólar no se movió y perdió $1,000 pesos.
+   Hazlo hoy: Busca hoy a cuánto compra y a cuánto vende dólares tu banco. Resta
+   los dos números.
+
+77. **Materias primas: oro, petróleo y maíz**
+   Una materia prima es algo que se saca de la tierra o se cultiva: oro, plata,
+   petróleo, maíz, café. Su precio depende de cuánto hay y cuánto se quiere.
+   Ejemplo: En abril de 2020 casi nadie usaba gasolina y no había dónde guardar
+   petróleo. Un contrato llegó a valer menos de cero: pagaban por que se lo
+   llevaran.
+   Hazlo hoy: Fíjate en tres cosas de tu cocina. ¿Qué materia prima las hace
+   subir de precio?
+
+78. **Trading contra invertir**
+   Invertir es comprar algo bueno y esperar años. Hacer trading es comprar y
+   vender seguido para aprovechar movimientos cortos. Son cosas distintas.
+   Ejemplo: Lalo hizo 100 operaciones en un mes. Ganó $900 con sus aciertos y
+   pagó $1,400 en comisiones. Perdió $500 trabajando 60 horas.
+   Hazlo hoy: Escribe cuánto podrías perder al mes sin que cambie tu vida. Ese
+   es tu límite.
+
+79. **Forex: el mercado de monedas**
+   Forex es comprar una moneda y vender otra al mismo tiempo, por ejemplo euro
+   contra dólar. Es el mercado más grande del mundo: mueve cerca de 9.6 billones
+   de dólares al día.
+   Ejemplo: Beto puso $5,000 con 50x: movía $250,000. El euro bajó 2% en dos
+   días y se quedó en cero.
+   Hazlo hoy: Busca un anuncio de forex y revisa si la empresa aparece en el
+   SIPRES.
+
+80. **CFD y opciones binarias: la azotea**
+   Una opción binaria es apostar si un precio estará arriba o abajo en minutos.
+   Aciertas y ganas, por ejemplo, 80%. Fallas y pierdes todo lo que pusiste. Las
+   cuentas están en tu contra.
+   Ejemplo: Kike hizo 10 binarias de $100. Acertó 5 y ganó $400. Falló 5 y
+   perdió $500. Acertó la mitad y salió perdiendo $100.
+   Hazlo hoy: Si tienes una app de binarias, intenta retirar todo hoy. Si no te
+   deja, no metas ni un peso más.
+
+81. **Cómo saber si una plataforma es real**
+   Antes de depositar, haz cuatro revisiones: que esté en el SIPRES de CONDUSEF,
+   que la dirección web sea la correcta, que diga quién es la empresa y que
+   puedas retirar.
+   Ejemplo: Gaby vio una plataforma con videos de famosos. No estaba en el
+   SIPRES. Buscó el nombre con la palabra “fraude” y encontró 200 quejas. Se
+   ahorró $10,000.
+   Hazlo hoy: Busca en el SIPRES la app financiera que más usas.
+
+## Unidad 15 — Comprar o apostar: spot y perpetuos
+
+82. **Spot: comprar y ya**
    Comprar en 'spot' es comprar de verdad: pagas y la cripto es tuya hasta que
    la vendas. No vence y no usas dinero prestado.
    Ejemplo: Compras $600 de Bitcoin en spot. Baja 30% y te quedan $420. Duele,
    pero sigue siendo tuyo y nadie te obliga a vender.
-   Hazlo hoy: Abre Portafolio, En vivo, y compra $100 ficticios de Bitcoin. Mira
-   cómo cambian mañana.
+   Hazlo hoy: Busca el precio de Bitcoin hoy y anótalo. Míralo otra vez mañana:
+   ¿cuánto cambió?
 
-53. **Qué es un perpetuo (perp)**
-   Un perpetuo es un contrato que sigue el precio de algo, sin que lo compres.
-   No tiene fecha de vencimiento, por eso se llama así.
-   Ejemplo: Crees que un activo va a subir esta semana, pero no quieres pasar
-   por el proceso de comprarlo y custodiarlo de verdad. Un perpetuo largo te da
-   exposición a ese movimiento de precio sin necesidad de poseer el activo —
-   como apostar al resultado sin comprar el producto.
+83. **Ver números en rojo sin entrar en pánico**
+   Si compraste algo y hoy vale menos, ves un número en rojo. Es lo que
+   perderías si vendieras en este momento. A esa ganancia o pérdida le dicen
+   PnL.
+   Ejemplo: Tu pantalla dice −$80. Si vendes ya, pierdes $80. Si esperas, puede
+   mejorar o empeorar. Lo que ayuda es haber decidido antes hasta dónde
+   aguantas.
+   Hazlo hoy: Escribe tu límite antes de practicar: 'Salgo si pierdo __%'.
+
+84. **Perpetuos: apostar al precio sin comprar**
+   Un perpetuo es una apuesta sobre el precio de algo, sin comprarlo. Se llama
+   así porque no tiene fecha para terminar.
+   Ejemplo: Crees que Bitcoin va a subir. Con spot compras un pedacito y es
+   tuyo. Con un perpetuo solo apuestas: si subió ganas, si bajó pierdes, y nunca
+   tuviste Bitcoin.
    Hazlo hoy: Di con tus palabras la diferencia entre tener Bitcoin y tener un
    perpetuo de Bitcoin.
 
-54. **Long y short: ganar cuando sube o cuando baja**
+85. **Long y short: ganar cuando sube o cuando baja**
    'Long' es apostar a que el precio sube. 'Short' es apostar a que baja.
-   Ejemplo: Alguien piensa que un activo está sobrevalorado y va a caer. Se pone
-   'short'. Si el precio efectivamente baja 15%, esa persona gana — exactamente
-   lo opuesto de lo que le pasaría a alguien 'long' con la misma caída.
-   Hazlo hoy: Mira un precio en Portafolio, En vivo, y di en voz alta si un long
-   iría ganando hoy.
+   Ejemplo: Dani cree que algo está muy caro y abre un short. Baja 15% y gana.
+   Si hubiera subido 15%, habría perdido lo mismo.
+   Hazlo hoy: Busca si Bitcoin subió o bajó hoy. Di en voz alta si un long iría
+   ganando.
 
-55. **Ver números en rojo sin entrar en pánico**
-   Ver un número en rojo en tu posición abierta es tu 'PnL no realizado' — la
-   ganancia o pérdida marcada al precio actual, mientras la posición sigue
-   abierta.
-   Ejemplo: Ves tu posición marcando −$80 en PnL no realizado. Eso no significa
-   que ya perdiste $80 de forma definitiva — significa que, si cerraras la
-   posición justo en este momento al precio actual, perderías eso. Si el precio
-   se recupera antes de que cierres, ese número también se recupera.
-   Hazlo hoy: Escribe tu límite antes de practicar: 'Salgo si pierdo __%'.
-
-56. **Fees: el ladrón silencioso, versión cripto**
-   Cada operación paga una comisión, casi siempre un porcentaje del total. Suele
-   haber dos tarifas: 'taker', cuando compras o vendes al instante, y 'maker',
-   cuando dejas tu orden esperando. La maker suele ser más barata.
-   Ejemplo: Una plataforma cobra 0.05% y tú haces 50 operaciones de $10,000 en
-   un mes. Son $5 por operación: $250 al mes solo en comisiones, ganes o
-   pierdas.
+86. **Comisiones: lo que pagas sin notarlo**
+   Cada vez que compras o vendes pagas comisión. Casi siempre es un porcentaje
+   del total.
+   Ejemplo: Una app cobra 0.05%. Haces 50 operaciones de $10,000 en un mes. Son
+   $5 cada una: $250, ganes o pierdas.
    Hazlo hoy: Calcula 0.05% de $10,000 y multiplícalo por 40 operaciones.
 
-## Unidad 11 — Órdenes y ejecución
+## Unidad 16 — Tus órdenes, paso a paso
 
-57. **Tipos de orden: mercado, límite, stop**
-   Una orden es la instrucción que le das a la plataforma. 'Mercado' compra ya,
-   al precio que haya. 'Límite' compra solo a tu precio o a uno mejor, aunque
-   tarde o nunca pase.
-   Ejemplo: Quieres comprar un activo solo si baja a $2,800 (hoy está en
-   $2,950). Pones una orden límite en $2,800 y te vas a dormir — si el precio la
-   toca durante la noche, se ejecuta sola; si nunca baja hasta ahí, simplemente
-   no se ejecuta, sin que pierdas nada por no estar pendiente.
-   Hazlo hoy: Elige un precio de En vivo y escribe a cuánto lo comprarías con
-   una orden límite.
-
-58. **Leer una gráfica sin adivinar**
+87. **Leer una gráfica sin adivinar**
    Una gráfica cuenta lo que ya pasó con el precio. Abajo va el tiempo y a un
    lado el precio. Antes de verla, revisa el periodo: no es lo mismo un día que
    cinco años.
@@ -626,35 +831,22 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Mira la gráfica de Bitcoin de un día y luego la de cinco años.
    ¿Cuentan lo mismo?
 
-59. **Take Profit / Stop Loss**
-   Programar tu salida ANTES de entrar, no cuando ya estás en pánico o en
-   euforia.
-   Ejemplo: Antes de abrir una posición, defines: 'cierro con ganancia si sube
-   8%, cierro con pérdida si baja 4%'. Sea cual sea el resultado, la decisión ya
-   estaba tomada de antemano — no depende de cómo te sientas viendo el precio
-   moverse en tiempo real.
+88. **Tipos de orden: mercado, límite, stop**
+   Una orden es la instrucción que le das a la app. Mercado: compra ya, al
+   precio que haya. Límite: compra solo si llega al precio que yo digo.
+   Ejemplo: Algo vale $2,950 y tú lo quieres en $2,800. Pones una orden límite y
+   te duermes. Si baja a $2,800, se compra sola. Si no, no pasa nada.
+   Hazlo hoy: Busca el precio de Bitcoin y escribe a cuánto lo comprarías con
+   una orden límite.
+
+89. **Decide tu salida antes de entrar**
+   Decide cuándo te sales antes de entrar, con la cabeza fría.
+   Ejemplo: Compras $1,000 de algo. Decides: si sube 8% me salgo con $80 más, y
+   si baja 4% me salgo con $40 menos. Pase lo que pase, ya no decides con miedo.
    Hazlo hoy: Escribe tres números para una compra ficticia: entrada, ganancia y
    pérdida máxima.
 
-60. **Scale Orders y TWAP: entrar/salir en partes**
-   'Scale' reparte tu orden en varias órdenes límite a distintos precios, en vez
-   de meter todo a un solo precio.
-   Ejemplo: Quieres comprar un monto grande sin mover el precio de golpe. Con
-   Scale, repartes esa compra en 10 órdenes límite a distintos precios dentro de
-   un rango; con TWAP, repartes la misma compra en pequeñas partes a lo largo de
-   4 horas. Ambas evitan el impacto de meter todo en un solo instante.
-   Hazlo hoy: Divide una compra ficticia de $1,000 en cuatro partes y decide a
-   qué precio va cada una.
-
-61. **Precio de entrada y ganancia real**
-   Si compras en varias partes, tu precio de entrada es el promedio de lo que
-   pagaste. Compraste 1 en $3,000 y otra en $3,100: tu promedio es $3,050.
-   Ejemplo: Pones $300 y la plataforma te presta para mover $3,000. El precio
-   sube 5%: ganas $150, que es 50% de tus $300. Si baja 5%, pierdes esos mismos
-   $150.
-   Hazlo hoy: Calcula el promedio de dos compras: $80 y $100. Te debe dar $90.
-
-62. **Cuánto arriesgar en cada operación**
+90. **Cuánto arriesgar en cada operación**
    La pregunta no es cuánto puedes ganar, sino cuánto pierdes si te equivocas.
    Quien opera con cabeza arriesga 1% o 2% de su cuenta en cada operación.
    Ejemplo: Tienes $10,000 y aceptas perder 1%: $100. Tu Stop Loss está 5%
@@ -662,171 +854,160 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
    Hazlo hoy: Calcula 1% de lo que tendrías para operar. Eso es lo más que
    perderías cada vez.
 
-## Unidad 12 — Margen y el riesgo que la gente ignora
+91. **Precio de entrada y ganancia real**
+   Si compras en partes, tu precio de entrada es el promedio de lo que pagaste.
+   Compraste uno en $3,000 y otro en $3,100: tu promedio es $3,050.
+   Ejemplo: Pones $300 y la plataforma te presta para mover $3,000. El precio
+   sube 5%: ganas $150, que es 50% de tus $300. Si baja 5%, pierdes esos mismos
+   $150.
+   Hazlo hoy: Calcula el promedio de dos compras: $80 y $100. Te debe dar $90.
 
-63. **Margen y apalancamiento**
+92. **Comprar en partes: Scale y TWAP**
+   Cuando compras mucho de golpe, puedes empujar el precio tú mismo. Para
+   evitarlo, compras en partes.
+   Ejemplo: Quieres comprar $50,000. Con Scale pones 10 compras de $5,000, cada
+   una a un precio distinto. Con TWAP la app compra un poquito cada rato durante
+   4 horas.
+   Hazlo hoy: Divide una compra ficticia de $1,000 en cuatro partes y decide a
+   qué precio va cada una.
+
+============================================================
+BLOQUE 7 — RIESGO Y PLAN EN CRIPTO
+============================================================
+
+## Unidad 17 — Dinero prestado: el riesgo que la gente ignora
+
+93. **Operar con dinero prestado**
    Apalancarte es operar con dinero prestado. Tú pones una parte, que se llama
-   margen, y la plataforma completa el resto. Con 10x, $100 tuyos mueven $1,000.
-   Ejemplo: Con $500 de margen y 10x de apalancamiento, controlas una posición
-   de $5,000. Si el activo sube 10%, ganas $500 (duplicaste tu margen). Si baja
-   10%, pierdes esos mismos $500 — el mismo movimiento porcentual, pero
-   amplificado 10 veces sobre tu capital real puesto.
+   margen, y la app pone el resto. Con 10x, tus $100 mueven $1,000.
+   Ejemplo: Pones $500 con 10x y mueves $5,000. Si sube 10%, ganas $500. Si baja
+   10%, pierdes tus $500 completos.
    Hazlo hoy: Divide 100 entre 5, 10 y 20. Son los porcentajes de baja que
    borran tu dinero.
 
-64. **Funding Rate**
-   El funding es un pago periódico entre quienes tienen posiciones abiertas.
-   Mantiene el precio del perpetuo pegado al precio real del activo.
-   Ejemplo: Mantienes una posición 'long' abierta durante varios días con
-   funding positivo constante. Cada vez que se aplica el pago, una pequeña parte
-   de tu posición se va en funding a los 'short' — no es una comisión de la
-   plataforma, es el costo de mantener esa posición abierta cuando el mercado
-   está inclinado hacia un lado.
+94. **Funding: el pago que casi nadie ve**
+   El funding es un pago que se hacen entre sí las personas con perpetuos
+   abiertos. Sirve para que el precio del perpetuo no se aleje del precio real.
+   Ejemplo: Dejas un long de $10,000 abierto un mes, con funding de 0.01% cada 8
+   horas. Pagas $1 tres veces al día. Al mes son $90, aunque el precio no se
+   mueva.
    Hazlo hoy: Multiplica $1 por 3 y por 30. Así se acumula un pago que parece
    nada.
 
-65. **Liquidación: lo que todo principiante ignora hasta que le pasa**
-   Si el precio va muy en tu contra, tu margen ya no alcanza y la plataforma
+95. **Liquidación: cuando te sacan de la operación**
+   Si el precio va muy en tu contra, lo que pusiste ya no alcanza y la app
    cierra tu operación sola. Eso es la liquidación: pierdes casi todo lo que
    pusiste.
-   Ejemplo: Dos personas abren la misma posición 'long': una con 3x de
-   apalancamiento, otra con 25x. Un mismo movimiento del precio en contra
-   (digamos, −8%) puede no acercar a la primera a liquidación, mientras que a la
-   segunda la liquida por completo — mismo activo, mismo movimiento, resultado
-   totalmente distinto según el apalancamiento elegido.
+   Ejemplo: Dos personas apuestan a que sube. Una usa 3x y la otra 25x. El
+   precio baja 8%. La primera sigue dentro. La segunda perdió todo hace rato.
    Hazlo hoy: Explícale a alguien por qué con 25x una baja de 4% te saca.
 
-66. **Simulador de liquidación**
-   Regla aproximada: con apalancamiento 5x, una caída de alrededor de 20% (1 ÷
-   5) en tu contra te deja sin margen. El número exacto cambia un poco según el
-   mercado.
-   Ejemplo: Antes de confirmar una posición con 5x de apalancamiento, la
-   plataforma te muestra un precio de liquidación estimado. Si ese precio está
-   muy cerca de tu precio de entrada (por ejemplo, a solo 18-20% de distancia),
-   sabes de antemano exactamente qué tan poco margen de error tienes — no hace
-   falta calcularlo tú mismo, pero sí entender qué significa.
+96. **¿Cuánto tiene que bajar para sacarte?**
+   Una cuenta rápida: divide 100 entre lo que te prestan. Con 5x, 100 entre 5
+   son 20. Una baja de casi 20% te saca.
+   Ejemplo: Algo vale $1,000 y entras con 5x. La app te dice que te liquida
+   cerca de $810. Piensa: ¿puede bajar a $810 esta semana? Si la respuesta es
+   sí, usa menos.
    Hazlo hoy: Escribe el préstamo más alto que aceptarías. Si dudas, la
    respuesta es cero.
 
-## Unidad 13 — Que tu cripto trabaje por ti
+## Unidad 18 — Que tu cripto trabaje por ti
 
-67. **Grid Bots**
-   Un grid bot es un programa que compra cuando el precio baja un poco y vende
-   cuando sube un poco, dentro de un rango que tú eliges.
-   Ejemplo: Configuras un grid bot entre $2,800 y $3,200 para un activo que hoy
-   está en $3,000. Mientras el precio oscile dentro de ese rango, el bot compra
-   bajo y vende alto una y otra vez. Si una noticia hace que el precio se
-   dispare a $3,800, el bot ya vendió todo su inventario en $3,200 y se queda
-   sin poder capturar la subida adicional.
+97. **Robots que compran y venden (grid bots)**
+   Un grid bot es un programa que compra cuando baja un poquito y vende cuando
+   sube un poquito, entre dos precios que tú eliges.
+   Ejemplo: Lo pones entre $2,800 y $3,200. Mientras el precio se mueva ahí,
+   compra barato y vende caro. Si se va a $3,800, ya vendió todo en $3,200 y te
+   perdiste lo demás.
    Hazlo hoy: Elige un rango para Bitcoin y revisa en una semana si el precio se
    salió.
 
-68. **Vaults**
-   Un 'vault' es una alcancía compartida: metes tu cripto a una estrategia que
-   maneja otra persona o un programa.
-   Ejemplo: Metes $1,000 a un vault con espera de 1 día para retirar. Dos
-   semanas después agregas $200. Si ese vault reinicia el plazo con cada
-   depósito, esperas otro día por los $1,200 completos.
+98. **Vaults: la alcancía compartida**
+   Un vault es una alcancía compartida. Metes tu cripto y otra persona, o un
+   programa, decide qué hacer con ella.
+   Ejemplo: Metes $1,000 a un vault que pide esperar 1 día para sacar. Luego
+   agregas $200. Si el plazo empieza otra vez con cada depósito, esperas otro
+   día por los $1,200.
    Hazlo hoy: Haz tres preguntas a cualquier vault: quién lo maneja, cuánto ha
    perdido y cuánto tarda el retiro.
 
-69. **Staking**
-   'Staking' es apartar tu cripto para ayudar a que una red funcione, a cambio
-   de una recompensa. La tasa cambia y nadie te la garantiza.
-   Ejemplo: Delegas tokens a un validador y empiezas a recibir recompensas de
-   staking cada cierto tiempo. Si el precio del token cae 30% mientras tu
-   recompensa acumulada sube 5% en cantidad de tokens, tu valor total en dinero
-   puede terminar por debajo de donde empezaste — la recompensa no protege
-   contra la caída del precio del token.
+99. **Staking: te pagan por dejarla quieta**
+   Staking es dejar apartada tu cripto para ayudar a que una red funcione. A
+   cambio te dan más de esa misma cripto. Cuánto te dan cambia, y nadie lo
+   garantiza.
+   Ejemplo: Dejas 100 monedas y al año tienes 105. Pero cada una bajó de $10 a
+   $7. Empezaste con $1,000 y terminas con $735.
    Hazlo hoy: Busca cuántos días tarda en salir el staking de una red.
 
-70. **Copy Trading**
-   Copiar operaciones es que tu cuenta haga lo mismo que otra persona, en
-   proporción a tu dinero. Si arriesga 10% de lo suyo, tú arriesgas 10% de lo
-   que asignaste.
-   Ejemplo: Asignas $2,000 a copiar a un trader que gestiona una posición mucho
-   más grande. Cuando ese trader abre una posición al 10% de su capital, tu
-   copia abre proporcionalmente al 10% de tus $2,000 — no una copia idéntica en
-   dinero, sino proporcional a lo que tú asignaste.
+100. **Copiar a otra persona (copy trading)**
+   Copiar es que tu cuenta haga lo mismo que otra persona, según tu dinero. Si
+   arriesga 10% de lo suyo, tú arriesgas 10% de lo que pusiste.
+   Ejemplo: Pones $2,000 para copiar a alguien que maneja $200,000. Mete 10%:
+   son $20,000 suyos y $200 tuyos.
    Hazlo hoy: Escribe en qué pérdida dejarías de copiar a alguien, antes de
    empezar.
 
-## Unidad 14 — Riesgos reales y letra chica
+## Unidad 19 — Riesgos reales y letra chica
 
-71. **Los 4 riesgos que sí existen**
-   De mercado: el precio se mueve en tu contra y pierdes. De protocolo o
-   plataforma: falla el sistema donde están tus fondos.
-   Ejemplo: Ana usa mucho apalancamiento y se liquida: riesgo de mercado. A Beto
-   se le pierde su frase semilla: riesgo de su wallet. A Carla se le cae la app
-   una hora: riesgo de la app. Son problemas distintos y cada uno se previene de
-   otra forma.
+101. **Los 4 riesgos que sí existen**
+   Hay cuatro. Uno: el precio baja. Dos: falla o cierra la empresa o el programa
+   donde tienes tu dinero.
+   Ejemplo: Ana pidió mucho prestado y perdió todo: el precio. A Beto se le
+   perdió su frase: su llave. A Carla se le cayó la app una hora: la app. Cada
+   uno se previene distinto.
    Hazlo hoy: Di cuál de los cuatro riesgos te preocupa más y qué harías hoy
    para bajarlo.
 
-72. **Estafas específicas de cripto**
-   Rug pulls: el proyecto desaparece con el dinero de los inversionistas.
-   Airdrops falsos: te piden conectar tu wallet a un sitio malicioso para
-   'reclamar' algo gratis. 'Soporte técnico' por DM que pide tu frase semilla o
-   llave privada — ninguna tiene equivalente idéntico en la banca tradicional.
-   Ejemplo: Recibes un DM de 'soporte técnico' pidiéndote tu frase semilla para
-   'verificar tu cuenta' o 'resolver un problema'. No importa qué tan urgente
-   suene el mensaje, ni qué logo o nombre use — ningún soporte legítimo necesita
-   jamás esa información para ayudarte.
+102. **Estafas específicas de cripto**
+   Las tres más comunes. Proyectos que desaparecen con el dinero: les dicen rug
+   pull. Regalos falsos que te piden conectar tu wallet. Y “soporte técnico” que
+   te escribe para pedirte tu frase semilla.
+   Ejemplo: Te escribe “Soporte” con todo y logo: “Tu cuenta será bloqueada hoy,
+   mándanos tus 12 palabras”. Bloqueas y sigues con tu día.
    Hazlo hoy: Manda a tu familia esta regla: nadie serio pide tu frase ni tus
    códigos.
 
-73. **Leer los términos y el aviso de riesgos**
-   No es letra chica de adorno. Ahí dice quién guarda tu dinero, qué comisiones
-   hay, qué pasa si la plataforma cierra y a quién puedes reclamarle.
+103. **Leer los términos y el aviso de riesgos**
+   Ahí dice quién guarda tu dinero, cuánto cobran, qué pasa si la empresa cierra
+   y a quién le reclamas.
    Ejemplo: Antes de aceptar, Lupita dedica 10 minutos a buscar cuatro palabras:
    'comisión', 'retiro', 'riesgo' y 'reclamación'. Encuentra que los retiros
    pueden tardar varios días, y decide no meter ahí el dinero de la renta.
    Hazlo hoy: Abre los términos de una app que ya usas y busca la palabra
    'retiro'.
 
-## Unidad 15 — Tu plan para operar con cabeza
+## Unidad 20 — Tu plan para operar con cabeza
 
-74. **Comparativa final: tradicional vs. cripto**
-   Las reglas del Bloque 1 siguen igual en cripto: más ganancia posible
-   significa más riesgo, conviene repartir y las comisiones cuentan.
-   Ejemplo: La misma regla de diversificación del Bloque 1 (no concentrar todo
-   en un solo activo) aplica dentro de cripto: alguien que reparte su porción
-   cripto entre 2-3 activos distintos, en vez de todo en uno, reduce el mismo
-   tipo de riesgo de concentración que ya viste con acciones individuales.
+104. **Lo que ya sabes también sirve en cripto**
+   Lo que aprendiste con CETES y fondos sirve igual en cripto: más ganancia
+   posible es más riesgo, conviene repartir y las comisiones cuentan.
+   Ejemplo: Con acciones aprendiste a no poner todo en una sola empresa. En
+   cripto es igual: repartir tu parte chica en 2 o 3 monedas conocidas es mejor
+   que apostar todo a una.
    Hazlo hoy: Escribe qué parte de tu dinero va a lo tradicional y qué parte a
    cripto.
 
-75. **Checklist antes de tu primera operación real**
-   Antes de operar con dinero de verdad: fondos separados de tu día a día, stop
-   loss puesto desde antes de entrar, entiendes cómo te afecta el apalancamiento
-   que elegiste, verificaste la red del depósito, y leíste los riesgos reales
-   (no solo los aceptaste sin leer).
-   Ejemplo: Antes de su primera operación, alguien recorre la lista en voz alta:
-   '¿Es dinero que puedo perder? Sí. ¿Ya definí mi Stop Loss? Sí. ¿Entiendo mi
-   apalancamiento? Sí. ¿Revisé el token y la red? Sí. ¿Leí los riesgos? Sí.'
-   Cinco preguntas, cinco minutos.
+105. **Tu lista antes de la primera compra**
+   Antes de tu primera compra revisa cinco cosas: 1) es dinero que puedo perder,
+   2) ya decidí en qué pérdida me salgo, 3) sé si estoy usando dinero prestado.
+   Ejemplo: Pau lee la lista en voz alta y se atora en la 2: no sabía en qué
+   pérdida salirse. La define en $100 y entonces sí compra.
    Hazlo hoy: Copia la lista de cinco puntos en tus notas. Úsala cada vez.
 
-76. **Errores de principiante**
-   FOMO (entrar porque 'todo mundo ya se hizo rico'), apalancamiento excesivo
-   sin entender el riesgo real, ignorar el funding rate en posiciones que
-   mantienes abiertas mucho tiempo, mandar fondos a la red equivocada, y aceptar
-   términos sin leerlos.
-   Ejemplo: Alguien entra con 20x de apalancamiento en su primera semana 'porque
-   puede', sin haber calculado antes qué movimiento de precio lo liquida. Un
-   movimiento de apenas 5% en su contra lo saca por completo — el mismo error
-   que evitar un checklist de 5 minutos habría prevenido.
+106. **Errores de principiante**
+   Los cinco más comunes: entrar porque todos entraron, pedir mucho prestado,
+   olvidar el funding, mandar por la red equivocada y aceptar sin leer.
+   Ejemplo: Memo usa 20x en su primera semana. El precio baja 5% mientras come y
+   pierde todo. Con 2x, seguiría dentro.
    Hazlo hoy: Elige el error que más fácil cometerías tú. Escribe qué harás
    cuando aparezca.
 
-77. **Repaso final + certificado**
-   De 'nunca toqué cripto' a entender cómo funciona la custodia, las comisiones,
-   el margen y los riesgos reales — con un plan para operar con cabeza, no por
-   impulso.
-   Ejemplo: Alguien que empezó sin saber qué era un perpetuo ahora puede
-   explicar por qué se liquida una posición, quién guarda su dinero y por qué no
-   debe compartir su frase. Lo mismo que ya sabía hacer con CETES y fondos al
-   cerrar el Bloque 1.
+107. **Repaso: tu plan completo**
+   Ya sabes quién guarda tu dinero, cuánto cobran, qué pasa cuando te prestan y
+   cómo te pueden estafar.
+   Ejemplo: Antes Rosa creía que un perpetuo era comprar Bitcoin. Hoy sabe que
+   es una apuesta, que la pueden sacar en minutos y que no le conviene. También
+   aprender a decir que no es ganar.
    Hazlo hoy: Escribe tu plan en tres líneas: cuánto ahorro, dónde lo pongo y
    cuándo lo reviso.
 
@@ -844,4 +1025,4 @@ tu dinero. Explica cripto en general, sin depender de ninguna plataforma.
 - XP: +10 por lección completada, 15 si todas salen a la primera
 - Racha: contador de días seguidos entrando al curso
 - Caminito: nodos conectados por unidad, con "jefe" de repaso al final de cada unidad (mini-quiz de 3-5 preguntas)
-- El Bloque 2 incluye interacciones reales: crear una wallet no-custodia de verdad y abrir una cuenta en un exchange centralizado, más una tabla comparativa CEX vs Wallet vs CBDC como artefacto de repaso
+- El Bloque 5 incluye interacciones reales: crear una wallet no-custodia de verdad y abrir una cuenta en un exchange centralizado, más una tabla comparativa CEX vs Wallet vs CBDC como artefacto de repaso

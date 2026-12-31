@@ -6,6 +6,39 @@
 const activo = (tipo, nombre, valor, flujo, debe = 0) => ({ tipo, nombre, valor, flujo, debe });
 
 export const CARTAS = [
+  // ── Seguros, retiro, divisas y pirámides ──
+  { id: "arreglorapido", tipo: "trampa", leccion: "tm_sg3", titulo: "Te ofrecen arreglo rápido", texto: "Le pegaste a otro auto. El dueño te pide $6,000 en efectivo “para no meter al seguro”.", opciones: [
+    { t: "Llamar a la aseguradora", bien: true, efecto: { gasto: 1500 }, msg: "Pagaste $1,500 de tu parte y quedó por escrito. Nadie te puede cobrar otra vez." },
+    { t: "Darle los $6,000", bien: false, efecto: { gasto: 9000 }, msg: "A la semana volvió por $3,000 más “de otro golpe”. Sin reporte no tenías cómo defenderte." },
+  ]},
+  { id: "polizabarata", tipo: "oportunidad", leccion: "tm_sg2", titulo: "Seguro médico muy barato", texto: "Cuesta $3,000 al año. El deducible es de $150,000 y no te lo dijeron hasta que preguntaste.", opciones: [
+    { t: "Comparar tres antes de firmar", bien: true, efecto: {}, msg: "Un seguro solo sirve si puedes pagar el deducible. Comparar no cuesta." },
+    { t: "Firmarlo, es barato", bien: false, efecto: { gasto: 3000 }, msg: "Si algo pasa, tendrías que poner $150,000 primero. Pagaste por una protección que no puedes usar." },
+  ]},
+  { id: "pprregalo", tipo: "oportunidad", leccion: "tm_rt3", titulo: "PPR con tablet de regalo", texto: "Te dan una tablet si firmas hoy un plan de 20 años con pagos fijos de $4,000 al mes.", opciones: [
+    { t: "Pedir el contrato y leerlo en casa", bien: true, efecto: {}, msg: "Viste que cancelar antes de 10 años te quitaba casi todo. Buscaste uno con aportes flexibles." },
+    { t: "Firmar por la tablet", bien: false, efecto: { gasto: 12000 }, msg: "Pagaste tres meses, no pudiste seguir y perdiste $12,000. Fue una tablet muy cara." },
+  ]},
+  { id: "devolucionsat", tipo: "ahorro", leccion: "tm_rt4", titulo: "Te regresan impuestos", texto: "Declaraste lo que pusiste en tu PPR y el SAT te regresa $4,000.", opciones: [
+    { t: "Guardarlos en mi ahorro", bien: true, efecto: { ahorro: 4000 }, msg: "Tu retiro te ayudó también hoy. Y ese dinero ya está apartado." },
+    { t: "Gastarlos en una salida", bien: false, efecto: {}, msg: "La pasaste bien, pero tu dinero quedó igual. Con apartar la mitad ya habrías ganado algo." },
+  ]},
+  { id: "forexamigo", tipo: "trampa", leccion: "tm_tr2", titulo: "Señales de forex", texto: "Un primo te invita a un grupo: “Pones $5,000 con 100x y copias las señales”.", opciones: [
+    { t: "No entrar", bien: true, efecto: {}, msg: "Con 100x basta 1% en contra para quedarte en cero. El grupo gana aunque tú pierdas." },
+    { t: "Entrar con $5,000", bien: false, efecto: { gasto: 5000 }, msg: "El precio se movió 1% en contra en una noche. Se fueron los $5,000." },
+  ]},
+  { id: "dolares", tipo: "mercado", leccion: "tm_tr1", titulo: "El dólar subió de golpe", texto: "En las noticias dicen que va a seguir. Tus gastos son en pesos.", opciones: [
+    { t: "Seguir con mi plan", bien: true, efecto: {}, msg: "A las dos semanas bajó. Comprar con pánico casi siempre es comprar caro." },
+    { t: "Cambiar $20,000 hoy", bien: false, efecto: { gasto: 1600 }, msg: "Bajó y además te cobraron la diferencia entre compra y venta. Perdiste $1,600." },
+  ]},
+  { id: "binaria", tipo: "trampa", leccion: "tm_tr5", titulo: "Bono de $2,000 gratis", texto: "Una app de binarias te da $2,000 si depositas $4,000.", opciones: [
+    { t: "Leer qué piden para retirar", bien: true, efecto: {}, msg: "Pedían operar 40 veces el bono antes de sacar un peso. Cerraste la página." },
+    { t: "Depositar los $4,000", bien: false, efecto: { gasto: 4000 }, msg: "El bono te amarró: no pudiste retirar nada. Perdiste los $4,000." },
+  ]},
+  { id: "mandala", tipo: "trampa", leccion: "tm_es1", titulo: "El círculo de la abundancia", texto: "Tu tía te invita: pones $3,000, traes a dos personas y recibes $24,000.", opciones: [
+    { t: "Decirle que no y explicarle", bien: true, efecto: {}, msg: "Le enseñaste la cuenta: en 28 niveles hace falta el doble de gente que en todo México. No metió más." },
+    { t: "Entrar para no quedar mal", bien: false, efecto: { gasto: 3000 }, msg: "No conseguiste a las dos personas y se cayó. Perdiste $3,000 y se enojó la familia." },
+  ]},
   // ── Primeras lecciones: decisiones de todos los días ──
   { id: "oferta3x2", tipo: "ahorro", leccion: "tm_u1l1", titulo: "3x2 en el súper", texto: "Arroz, frijol y papel de baño están al 3x2. Sabes que el mes que entra costarán más.", opciones: [
     { t: "Llevar solo lo que siempre uso", bien: true, efecto: { efectivo: 350 }, msg: "Te ahorraste $350. Comprar antes lo que sí usas y no caduca le gana un poco a la inflación." },

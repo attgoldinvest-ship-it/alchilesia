@@ -23,13 +23,13 @@ export function mensajePara(turno, { u, hechas, juego }) {
   }
   if (turno === "tarde") {
     if (activo === null || activo > 2 || !juego) return null;
-    if (juego.bonos > 0) return { title: "🎡 Tienes un giro sin usar", body: "Puedes ganar hasta $30,000 ficticios. Luego te toca decidir en un caso.", url: "/?ir=juego" };
+    if (juego.bonos > 0) return { title: "🎡 Tienes un giro sin usar", body: "Puedes ganar hasta $18,000 ficticios. Luego te toca decidir en un caso.", url: "/?ir=juego" };
     if (tieneOportunidad(juego, hechas)) return { title: "💡 Te llegó una oportunidad", body: "Antes de decir que sí: ¿cuánto cuesta, quién responde y qué pasa si sale mal?", url: "/?ir=juego" };
     if (activo > 0 && sig && juego.perfectas % 3 === 2) return { title: "🎡 Te falta 1 lección para la ruleta", body: `Haz “${sig.titulo}” sin fallar y giras.`, url: "/?ir=leccion" };
     return null;
   }
   if (activo === 0) return null;
-  if (!sig) return activo !== null && activo <= 60 && (activo <= 2 || activo % 7 === 0) ? { title: "💰 Te llegó tu sueldo", body: "Pasó un mes en tu portafolio. Entra y decide qué hacer con lo que sobra.", url: "/?ir=juego" } : null;
+  if (!sig) return activo !== null && activo <= 60 && (activo <= 2 || activo % 7 === 0) ? { title: "💰 Te llegó tu sueldo", body: "Llegó tu quincena. Entra y decide qué hacer con lo que sobra.", url: "/?ir=juego" } : null;
   // El aviso ya enseña algo: el dato de la lección, si cabe.
   const dato = TEORIA[sig.id]?.dato?.replace(/\*\*/g, "");
   const meta = metaDe(juego?.quiero);

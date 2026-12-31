@@ -132,7 +132,7 @@ function Dinero({ onSigue }) {
         <div className="h-3 rounded-full bg-bg overflow-hidden mt-5"><div className="h-full bg-[#4ADE80]" style={{ width: `${n / (TOTAL / 100)}%` }} /></div>
       </div>
       <p className={`text-[16px] leading-relaxed transition-opacity duration-700 ${dado ? "" : "opacity-0"}`} aria-hidden={!dado}>
-        Son pesos ficticios. Con cada lección pasa un mes: te llega tu sueldo y tú decides qué hacer con lo que sobra. <b>Tu meta: que tus inversiones paguen tus gastos.</b>
+        Son pesos ficticios. Cada pregunta bien es un día trabajado. Con 10 días llega tu quincena y tú decides qué hacer con lo que sobra. <b>Tu meta: que tus inversiones paguen tus gastos.</b>
       </p>
     </Marco>
   );

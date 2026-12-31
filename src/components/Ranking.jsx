@@ -21,7 +21,7 @@ export default function Ranking({ userId }) {
     <div className="flex flex-col gap-3 pb-8">
       <div className="mb-1">
         <h1 className="text-[24px] font-[800] tracking-[-0.03em] leading-none">Ranking</h1>
-        <p className="text-[14px] text-muted mt-2">Las 10 personas con más XP. Cada lección te da 10, o 15 si es perfecta.</p>
+        <p className="text-[14px] text-muted mt-2">Las 10 personas con más XP. Cada lección o vuelta te da 10, o 15 si es perfecta. Un examen aprobado, 30.</p>
       </div>
       {mostrarPreview && (
         <div className="rounded-card bg-surface border border-border px-4 py-3 text-center mb-1">

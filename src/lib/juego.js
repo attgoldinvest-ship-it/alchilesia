@@ -4,7 +4,7 @@ import { CARTAS } from "../data/cartas.js";
 
 export const SALDO_INICIAL = 100000;
 export const LECCIONES_POR_GIRO = 3;
-export const BONO_POR_NUMERO = 5000; // la ruleta paga su número × esto
+export const BONO_POR_NUMERO = 3000; // la ruleta paga su número × esto
 export const PASO_MOVER = 5000;
 const TASA_DEUDA = 0.45;
 const PROB_SORPRESA = 0.22;
@@ -61,7 +61,7 @@ export function juegoNuevo(azar = Math.random) {
     sueldo: 14000, gastos: 9000, seguro: false,
     buenas: 0, decisiones: 0, usadas: [], carta: null, orden: null, origen: null, resultado: null,
     libre: false, festejado: false,
-    quiero: null, dia: null, meses: 0, nomina: null, ultima: null, reales: [], real: null, proxOpo: 0,
+    quiero: null, dia: null, dias: 0, nuevo: null, meses: 0, nomina: null, ultima: null, reales: [], real: null, proxOpo: 0,
   };
 }
 
@@ -148,8 +148,9 @@ export function girar(e, { leccionId = null, hechas = new Set() } = {}, azar = M
   const p = e.pos + numero;
   n.pos = p % n.tablero.length;
   if (p >= n.tablero.length) n.tablero = nuevoTablero(azar); // cada vuelta el tablero cambia
-  const unidad = leccionId?.match(/^tm_u\d+/)?.[0];
-  const delTema = unidad ? de((c) => c.leccion.startsWith(`${unidad}l`) && c.opciones.length > 1 && !n.usadas.includes(c.id)) : [];
+  const tema = (id) => id?.replace(/l?\d+$/, ""); // tm_u3l6 → tm_u3, tm_sg3 → tm_sg
+  const unidad = tema(leccionId);
+  const delTema = unidad ? de((c) => tema(c.leccion) === unidad && c.opciones.length > 1 && !n.usadas.includes(c.id)) : [];
   const exactas = delTema.filter((c) => c.leccion === leccionId);
   const casilla = n.tablero[n.pos] === "inicio" ? "suerte" : n.tablero[n.pos];
   const mazo = [exactas, delTema, de((c) => c.tipo === casilla), de((c) => c.tipo !== "trampa")].find((m) => m.length) || [];
@@ -196,35 +197,42 @@ export function cerrarCarta(e, hechas = new Set(), azar = Math.random) {
   return n;
 }
 
-// ── El mes ──
+// ── La quincena ──
+// Cada pregunta bien a la primera = 1 día trabajado. Con 10 días llega la quincena: la mitad de lo del mes.
+export const DIAS_QUINCENA = 10;
 const hoy = () => new Date().toLocaleDateString("en-CA"); // fecha del celular, AAAA-MM-DD
-// Con el curso terminado ya no hay lecciones que muevan el tiempo: pasa un mes cada día que entra,
-// y cada 3 días gana un giro.
-export const mesDelDia = (e) => (e.dia === hoy() || e.nomina || e.carta || quebro(e) ? e : terminarLeccion(e, { correctas: 1, total: 1 }));
-// Cada lección terminada = 1 mes. Entra el sueldo, salen los gastos y las inversiones se mueven
-// (supuestos de ejemplo, no pronósticos). Lo que sobra queda en efectivo y la persona decide dónde ponerlo.
-// `leccionId` dice si además se abrió una inversión. Cada 3 lecciones perfectas se gana un giro.
+// Con el curso terminado llega una quincena cada día que entra, y cada 3 días gana un giro.
+export const quincenaDelDia = (e) => (e.dia === hoy() || e.nomina || e.carta || quebro(e) ? e : { ...terminarLeccion({ ...e, dias: 0 }, { correctas: DIAS_QUINCENA, total: DIAS_QUINCENA }), dias: e.dias || 0 });
+// Lección, vuelta o examen terminado: suma los días trabajados y, si ya junta 10, llega la quincena.
+// `leccionId` dice si se abrió una inversión. Cada 3 sin fallar se gana un giro.
 export function terminarLeccion(e, { leccionId = null, correctas, total }, azar = Math.random) {
-  const n = { ...e, activos: e.activos.map((a) => ({ ...a, debe: Math.round(a.debe * (1 - 0.0033)) })) };
-  const cripto = 0.83 + azar() * 0.355; // −17% a +18.5%
-  const por = { fondo: 0.96 + azar() * 0.095, inmuebles: 0.99 + azar() * 0.025, cripto, staking: cripto };
-  for (const r of RECURSOS) n[r.id] = Math.round((e[r.id] + (r.tasa && !r.renta ? interesDe(e, r) : 0)) * (por[r.id] ?? 1));
-  const movio = RECURSOS.filter((r) => n[r.id] !== e[r.id]).map((r) => ({ id: r.id, cambio: n[r.id] - e[r.id] }));
-  const sobra = flujoMes(e);
-  if (sobra >= 0) n.efectivo += sobra;
-  else pagar(n, -sobra);
-
+  const dias = (e.dias || 0) + correctas;
+  let n = { ...e, dias, dia: hoy(), nuevo: RECURSOS.find((r) => r.leccion === leccionId)?.id ?? e.nuevo ?? null };
   const perfecta = correctas >= total;
   if (perfecta) n.perfectas += 1;
   const giro = perfecta && n.perfectas % LECCIONES_POR_GIRO === 0;
   if (giro) n.bonos += 1;
   else if (azar() < PROB_OPORTUNIDAD) n.proxOpo = 0;
-  n.meses = (e.meses || 0) + 1;
-  n.dia = hoy();
-  n.nomina = {
-    mes: n.meses, sueldo: e.sueldo, rentas: rentaActivos(e) + interesDe(e, RECURSOS.find((r) => r.renta)), gastos: e.gastos, intereses: interesDeuda(e),
-    sobra, movio, abre: RECURSOS.find((r) => r.leccion === leccionId)?.id ?? null, destino: null,
-  };
+  if (dias >= DIAS_QUINCENA) n = pagarQuincena({ ...n, dias: dias - DIAS_QUINCENA }, azar);
+  return n;
+}
+
+// Entra el sueldo, salen los gastos y las inversiones se mueven (supuestos de ejemplo, no pronósticos).
+// Lo que sobra queda en efectivo y la persona decide dónde ponerlo.
+const media = (x) => Math.round(x / 2);
+function pagarQuincena(e, azar) {
+  const n = { ...e, activos: e.activos.map((a) => ({ ...a, debe: Math.round(a.debe * (1 - 0.00165)) })) };
+  const cripto = 0.88 + azar() * 0.2475; // −12% a +12.75%
+  const por = { fondo: 0.97 + azar() * 0.0675, inmuebles: 0.993 + azar() * 0.0165, cripto, staking: cripto };
+  for (const r of RECURSOS) n[r.id] = Math.round((e[r.id] + (r.tasa && !r.renta ? media(interesDe(e, r)) : 0)) * (por[r.id] ?? 1));
+  const movio = RECURSOS.filter((r) => n[r.id] !== e[r.id]).map((r) => ({ id: r.id, cambio: n[r.id] - e[r.id] }));
+  const q = { sueldo: media(e.sueldo), rentas: media(rentaActivos(e) + interesDe(e, RECURSOS.find((r) => r.renta))), gastos: media(e.gastos), intereses: media(interesDeuda(e)) };
+  const sobra = q.sueldo + q.rentas - q.gastos - q.intereses;
+  if (sobra >= 0) n.efectivo += sobra;
+  else pagar(n, -sobra);
+  n.meses = (e.meses || 0) + 1; // quincenas que lleva (el nombre se queda por las partidas guardadas)
+  n.nomina = { mes: n.meses, ...q, sobra, movio, abre: e.nuevo ?? null, destino: null };
+  n.nuevo = null;
   n.libre = esLibre(n);
   return n;
 }

@@ -10,36 +10,36 @@ const TEORIA_TM_B2_U7 = {
       "Tu sueldo casi nunca llega en billetes. Llega como un número en la computadora de tu banco. Ya usas dinero digital todos los días.",
       "Cuando se cae la app, tu saldo sigue ahí, pero no puedes pagar. Dependes de que el sistema del banco funcione."
     ],
-    "dato": "El billete físico es la excepción, no la regla: la mayoría de tu dinero ya vive como un número en un sistema que no controlas tú.",
-    "ejemplo": "Pagas la renta por transferencia, cobras tu sueldo por depósito, pagas el súper con tarjeta — en un día normal, puedes no tocar un solo billete físico y aun así mover miles de pesos. Ese número que sube y baja en tu app ya es, técnicamente, dinero digital.",
-    "error": "Pensar que 'cripto' es la primera vez que tu dinero deja de ser físico — llevas años usando dinero digital cada vez que usas tu tarjeta o tu app de banco; lo que cambia con cripto no es 'ser digital', es quién controla ese número.",
-    "contexto": "Esta distinción (dinero digital bancario vs. cripto vs. CBDC) es la base de todo lo que viene en esta unidad — no es un tecnicismo, es la diferencia entre quién tiene el control real sobre tu dinero en cada caso.",
+    "dato": "Casi todo tu dinero ya es un número en un sistema que no controlas tú.",
+    "ejemplo": "Te depositan el sueldo, pagas la renta por transferencia y el súper con tarjeta. Moviste miles de pesos sin tocar un billete.",
+    "error": "Creer que con cripto tu dinero se vuelve digital por primera vez. Ya lo era. Lo que cambia es quién controla ese número.",
+    "contexto": "Todo este bloque gira en una pregunta: ¿quién controla tu dinero? El banco, el gobierno, una empresa o tú.",
     "haz": "Aparta en efectivo lo de dos días de gastos, por si se cae el sistema."
   },
   "tm_u7l2": {
     "titulo": "Los 4 tipos de dinero digital",
     "contenedor": "pareja",
     "texto": [
-      "Hay cuatro tipos. El del banco: el número en tu app. La stablecoin: cripto que busca valer un dólar. La CBDC: dinero digital que emite un banco central. Y Bitcoin: no tiene dueño ni empresa detrás.",
+      "Hay cuatro tipos. El del banco: el número en tu app. La stablecoin: cripto que busca valer un dólar. La CBDC: dinero digital hecho por el banco central de un país. Y Bitcoin: no tiene dueño ni empresa detrás.",
       "Los cuatro son números en una pantalla. Lo que cambia es quién los controla y quién puede ponerles reglas."
     ],
-    "dato": "Un vale de despensa es dinero 'programable' — solo sirve en ciertas tiendas, para ciertas cosas. Los 4 tipos de dinero digital se diferencian, sobre todo, en cuánto de ese control tiene alguien más sobre tu dinero.",
-    "ejemplo": "Tienes $1,000 repartidos en los 4 tipos: en tu banco, tu institución puede congelarlos si hay una orden judicial; en USDC, la empresa emisora puede, en teoría, bloquear direcciones específicas; en una CBDC, el banco central podría programar en qué se gasta; en Bitcoin, nadie individual tiene ese poder sobre tu saldo.",
-    "error": "Tratar los 4 tipos como si fueran intercambiables solo porque todos 'son un número en una pantalla' — la tecnología detrás se parece, pero quién tiene la llave para congelar, rastrear o programar ese número es radicalmente distinto en cada uno.",
-    "contexto": "Esta clasificación no es exclusiva de este curso — es la forma estándar en que economistas y analistas de política monetaria distinguen los tipos de dinero digital que existen hoy en el mundo.",
+    "dato": "Un vale de despensa solo sirve en ciertas tiendas. Algunos tipos de dinero digital también podrían traer reglas así.",
+    "ejemplo": "Tienes $1,000 en cada tipo. El banco puede congelarlos si lo ordena un juez. La empresa de la stablecoin puede bloquear una cuenta. El banco central podría poner reglas de uso. En Bitcoin nadie puede hacerlo por sí solo.",
+    "error": "Creer que son lo mismo porque todos son un número en la pantalla. Lo que cambia es quién puede detener tu dinero.",
+    "contexto": "USDC y USDT son las stablecoins más conocidas. Detrás de cada una hay una empresa.",
     "haz": "Piensa dónde está tu dinero hoy y di cuál de los cuatro tipos es."
   },
   "tm_u7l3": {
     "titulo": "CBDC: cuando el gobierno hace su propia cripto",
     "contenedor": "caso",
     "texto": [
-      "CBDC = moneda digital de banco central. Nigeria lanzó el eNaira en 2021; China opera el e-CNY (yuan digital) a gran escala; Banxico en México ha hecho pruebas piloto sin fecha pública confirmada de lanzamiento.",
-      "Ventaja real: pagos instantáneos, sin intermediarios. Riesgo real: puede ser programable, rastreable y hasta caducar."
+      "Una CBDC es dinero digital hecho por el banco central de un país. Nigeria tiene el eNaira desde 2021 y China usa el yuan digital. En México, Banxico ha hecho pruebas, sin fecha confirmada para lanzarlo.",
+      "Lo bueno: pagos al instante. Lo delicado: se le pueden poner reglas, se puede ver en qué gastas y hasta podría caducar."
     ],
-    "dato": "El e-CNY chino está construido para poder programarse — técnicamente se le puede poner fecha de caducidad a un saldo, o limitarlo a ciertos tipos de compra, algo que un billete físico nunca podría hacer.",
-    "ejemplo": "China ha probado repartir e-CNY como estímulo con fecha de caducidad — si no lo gastas antes de cierta fecha, el saldo deja de ser válido. Es una función técnicamente posible en una CBDC que sería imposible de replicar con billetes físicos en tu bolsillo.",
-    "error": "Asumir que 'CBDC' es automáticamente lo mismo que 'app de banco, pero del gobierno' — la diferencia real no es quién la emite, es que una CBDC puede construirse con capacidades de programabilidad y rastreo que un depósito bancario normal no tiene por diseño.",
-    "contexto": "No todas las CBDC del mundo son idénticas: el eNaira de Nigeria, el e-CNY chino y las pruebas piloto de Banxico en México son proyectos distintos con distintos niveles de adopción y capacidades — 'CBDC' es una categoría, no un solo diseño único.",
+    "dato": "A un billete no le puedes poner fecha de caducidad. A un dinero digital del gobierno, sí.",
+    "ejemplo": "China repartió yuanes digitales como apoyo y les puso fecha límite. Si no los gastabas a tiempo, dejaban de servir.",
+    "error": "Creer que es igual que la app del banco. Aquí el dinero lo controla directamente el banco central, y puede traer reglas de uso.",
+    "contexto": "Cada país lo hace distinto. Que China le ponga ciertas reglas no quiere decir que México haría lo mismo.",
     "haz": "Pregúntale a alguien qué haría si su dinero tuviera fecha de caducidad."
   },
   "tm_u7l4": {
@@ -47,91 +47,91 @@ const TEORIA_TM_B2_U7 = {
     "contenedor": "duelo",
     "altoRiesgo": true,
     "texto": [
-      "Congelamiento de cuentas, vigilancia total de en qué gastas, exclusión si 'no calificas', y programabilidad (que alguien más decida qué SÍ puedes comprar con tu dinero). Sin efectivo de respaldo, no tienes plan B.",
-      "En 2022, Canadá invocó la Ley de Emergencias y congeló alrededor de 210 cuentas bancarias (~$7.8 millones de dólares) ligadas a las protestas de transportistas, sin necesitar orden judicial previa. Ese mismo año, Nigeria limitó los retiros de efectivo en cajeros a apenas ~$225 dólares por semana (y luego bajó el límite de retiro en tiendas a ~$45 dólares al día) específicamente para forzar el uso del eNaira."
+      "Si todo tu dinero es digital, alguien puede congelarlo, ver en qué gastas o limitarte. Y sin efectivo no tienes plan B.",
+      "Ya pasó. En 2022 Canadá congeló unas 210 cuentas ligadas a protestas, sin pedirle permiso a un juez. Ese año Nigeria limitó cuánto efectivo podías sacar, para empujar su moneda digital."
     ],
-    "dato": "Ninguno de los dos casos necesitó que tu dinero 'desapareciera' — bastó con que alguien más decidiera que no podías usarlo.",
-    "ejemplo": "En el caso de Canadá 2022, las cuentas congeladas no perdieron su saldo — simplemente dejaron de poder usarlo. Para esas personas, en la práctica, ese dinero se volvió inútil durante el congelamiento, aunque el número siguiera existiendo en la pantalla.",
-    "error": "Pensar que esto 'nunca podría pasarte a ti' porque no participas en protestas o actividades políticas — el punto no es si estás de acuerdo con la causa de cada caso, es que el mecanismo técnico (congelar sin orden judicial previa) existe y ya se usó, sin importar la situación específica.",
-    "contexto": "Estos son dos casos documentados y verificables (Canadá 2022, Nigeria 2022) — no son hipótesis o escenarios especulativos, son eventos reales que ya ocurrieron y son de conocimiento público.",
+    "dato": "En los dos casos el dinero no desapareció. Solo que alguien más decidió que no lo podían usar.",
+    "ejemplo": "Imagina tu cuenta congelada un viernes: ves tu saldo completo, pero no puedes pagar la renta ni el súper.",
+    "error": "Pensar “a mí no me va a pasar”. También se congelan cuentas por errores o por revisiones del banco.",
+    "contexto": "En Nigeria el límite en cajeros fue de unos 225 dólares por semana. En Canadá las cuentas sumaban unos 7.8 millones de dólares.",
     "haz": "Revisa si tienes una segunda forma de pagar si hoy bloquean tu cuenta."
   },
   "tm_u7l5": {
-    "titulo": "Cómo protegerte: efectivo, diversificación y autocustodia",
+    "titulo": "Cómo no depender de un solo sistema",
     "contenedor": "orden",
     "texto": [
-      "Por eso importa tener opciones: una parte en efectivo, una parte en el banco, y una parte en autocustodia (una wallet que solo tú controlas).",
-      "No es paranoia, es no depender de un solo sistema que alguien más puede apagar, congelar o programar."
+      "No dependas de un solo sistema. Ten algo en efectivo, algo en el banco y, si quieres, algo en una wallet que solo tú controlas. A eso último le dicen autocustodia.",
+      "No es tener miedo. Es tener otra opción si una falla."
     ],
-    "dato": "Tu 'colchón digital' es tener una wallet con tu frase semilla guardada — el equivalente cripto de no meter TODOS tus ahorros a un solo banco.",
-    "ejemplo": "Alguien reparte su dinero en tres 'canastas': algo de efectivo en casa para emergencias inmediatas, la mayoría en su banco para el día a día, y una porción en una wallet propia que solo él controla — si un sistema falla o se congela, los otros dos siguen disponibles.",
-    "error": "Confundir 'diversificar entre sistemas de dinero' con desconfianza extrema o paranoia — es el mismo principio de diversificación que ya viste con inversiones en el Bloque 1, aplicado a dónde vive tu dinero, no solo a en qué está invertido.",
-    "contexto": "Esta lógica no es exclusiva de cripto ni nueva — es el mismo principio detrás del consejo financiero clásico de no tener todos tus ahorros en un solo banco o un solo instrumento, aplicado ahora también al tipo de sistema de dinero.",
+    "dato": "Tu frase semilla son las palabras que abren tu wallet. Quien las tiene, tiene el dinero.",
+    "ejemplo": "Nora tiene $2,000 en casa, casi todo en su banco y un poquito en su wallet. Un día se cae la app del banco y paga la comida con efectivo.",
+    "error": "Creer que repartir es ser desconfiado. Es lo mismo que no poner todos los huevos en una canasta.",
+    "contexto": "No guardes mucho efectivo en casa: te lo pueden robar y pierde valor cada año. Con unos días de gastos basta.",
     "haz": "Escribe cuánto tendrías en efectivo, en banco y en tu wallet."
   },
   "tm_u7l6": {
     "titulo": "Wallets: tu wallet vs. tu cuenta en un exchange",
     "contenedor": "pareja",
     "texto": [
-      "Una wallet es tuya de verdad, como el dinero bajo el colchón. Una cuenta en un exchange es como tener el dinero en la caja fuerte de otra persona.",
-      "Si el exchange cierra o te bloquea la cuenta, tu dinero se queda atorado ahí. Si tu wallet es tuya, nadie más tiene la llave."
+      "Un exchange es una empresa donde compras y vendes cripto. Si la dejas ahí, ellos la guardan por ti, como en una caja fuerte ajena.",
+      "Una wallet es tuya: solo tú tienes la llave. Si el exchange cierra o te bloquea, lo que tienes en tu wallet no se afecta."
     ],
-    "dato": "'Wallet' no guarda tu cripto adentro como una alcancía — guarda las llaves que prueban que ese dinero es tuyo.",
-    "ejemplo": "Tu cripto en realidad vive registrada en la blockchain, no 'dentro' de tu wallet — la wallet solo guarda la llave privada que demuestra que esos registros son tuyos y te permite moverlos. Si pierdes esa llave, no es que 'se borre' tu cripto, es que pierdes la forma de probar y usar que es tuya.",
-    "error": "Pensar que basta con 'tener una wallet' para estar protegido, sin entender que la seguridad real depende de cómo guardas tu frase semilla — una wallet mal respaldada (foto en el celular, nube sin cifrar) puede ser tan vulnerable como dejar la contraseña de tu banco en un papel pegado en el monitor.",
-    "contexto": "La diferencia entre wallet propia y cuenta en exchange no es solo técnica, es de responsabilidad: en un exchange, si algo sale mal, hay una empresa a la que reclamar (con sus propios límites); en tu propia wallet, la responsabilidad completa es tuya, sin nadie más a quien acudir.",
+    "dato": "Tu wallet no guarda monedas adentro. Guarda la llave que prueba que son tuyas.",
+    "ejemplo": "Tu cripto está anotada en una lista pública llamada blockchain. Tu llave te deja moverla. Si pierdes la llave, la cripto sigue anotada ahí, pero ya nadie puede usarla.",
+    "error": "Creer que con abrir una wallet ya estás a salvo. Si guardas tus palabras en una foto, te la pueden vaciar.",
+    "contexto": "En un exchange hay una empresa a la que puedes reclamar. En tu wallet, la única persona responsable eres tú.",
     "haz": "Si ya usas una app de cripto, busca si te dio una frase de 12 palabras. Si no, ellos tienen la llave."
   },
   "tm_u7l7": {
-    "titulo": "Not your keys, not your coins",
+    "titulo": "Si no tienes la llave, no es tuyo",
     "contenedor": "duelo",
     "texto": [
-      "'No custodio' significa que tus fondos nunca pasan por las manos de la plataforma — están en TU cuenta todo el tiempo, no en la de ellos.",
-      "Es la diferencia entre dejar tu coche en un valet parking (ellos tienen las llaves mientras tanto) y manejarlo tú mismo hasta el cajón."
+      "La frase quiere decir: si no tienes las llaves, no son tus monedas. En una wallet tuya, tu cripto nunca pasa por las manos de una empresa.",
+      "Es como tu coche. En el valet, alguien más tiene la llave. Si lo estacionas tú, la llave sigue en tu bolsa."
     ],
-    "dato": "Si no controlas la llave privada, en la práctica no controlas el dinero, aunque la app diga que es tuyo.",
-    "ejemplo": "Varios exchanges centralizados a lo largo de la historia de cripto han pausado retiros durante periodos de estrés del mercado — mientras tu saldo seguía apareciendo en pantalla, no podías moverlo. Con fondos en tu propia wallet, esa situación específica no puede pasar, porque nadie más tiene el poder de pausar tus retiros.",
+    "dato": "La app puede decir que el dinero es tuyo. Pero manda quien tiene la llave.",
+    "ejemplo": "Varios exchanges han detenido los retiros en días de pánico. La gente veía su saldo en la pantalla y no podía sacarlo.",
     "error": "Creer que cualquier app de cripto es 'no custodia'. Muchas sí guardan tus fondos en sus propias cuentas. Antes de depositar, averigua quién tiene la llave.",
-    "contexto": "La frase 'not your keys, not your coins' es una expresión muy repetida dentro de la comunidad cripto desde hace años — resume en pocas palabras la lección central de esta unidad: el control real depende de quién tiene la llave, no de qué dice la interfaz.",
+    "contexto": "La frase completa en inglés es “not your keys, not your coins”. La vas a ver mucho si lees sobre cripto.",
     "haz": "Explícale a alguien, en una frase, qué quiere decir 'no custodio'."
   },
   "tm_u7l9": {
-    "titulo": "INTERACCIÓN — Abre tu wallet descentralizada de verdad",
+    "titulo": "Práctica: abre tu propia wallet",
     "contenedor": "interaccion",
     "texto": [
-      "Ejercicio funcional, no teoría: instala una wallet real (MetaMask, Rabby u OneKey), genera tu frase semilla, guárdala físicamente —nunca en foto ni en la nube— y confirma que la entendiste antes de seguir.",
-      "Es como si te dieran una caja fuerte y TÚ eligieras la combinación: si la olvidas o la pierdes, ni el fabricante de la caja puede abrirla por ti."
+      "Vas a abrir una wallet de verdad: MetaMask, Rabby u OneKey. Descárgala de su página oficial. Te va a dar 12 o 24 palabras: esa es tu frase semilla.",
+      "Escríbelas en papel, en orden. Nunca en foto ni en la nube. Es la llave de tu caja fuerte: si la pierdes, ni la empresa que hizo la app puede abrirla."
     ],
-    "dato": "Una frase semilla típica son 12 o 24 palabras en orden específico. Cualquiera que las tenga controla tu wallet, sin excepción.",
-    "ejemplo": "Alguien genera su wallet por primera vez, anota las 12 palabras a mano en un papel (nunca en foto ni en la nube), y las guarda en un lugar físico seguro distinto de donde guarda su dispositivo — si pierde el celular, todavía puede recuperar el acceso con esas palabras en otro dispositivo.",
-    "error": "Guardar la frase semilla como captura de pantalla en el celular o en una nota de la nube 'porque es más práctico' — cualquier dispositivo o cuenta conectada a internet es un punto de posible robo; el papel físico guardado en un lugar seguro sigue siendo el estándar más seguro.",
-    "contexto": "Este es un ejercicio funcional, no solo teoría — la meta es que hayas pasado por el proceso real al menos una vez (generar, anotar, guardar) antes de mover cualquier fondo real a esa wallet.",
+    "dato": "Cualquiera que tenga esas palabras puede llevarse todo. Sin excepción.",
+    "ejemplo": "Inés anota sus 12 palabras en papel y lo guarda lejos de su celular. Meses después pierde el celular. Instala la wallet en otro, escribe las palabras y recupera todo.",
+    "error": "Tomarle captura “porque es más práctico”. Si entran a tu celular o a tu nube, entran a tu dinero.",
+    "contexto": "Practica con la wallet vacía. Cuando ya sepas recuperarla con tus palabras, mete una cantidad chica.",
     "haz": "Escribe en papel dónde guardarías tu frase. Que no sea el celular ni la nube."
   },
   "tm_u7l10": {
-    "titulo": "INTERACCIÓN — Abre una cuenta en un exchange centralizado (CEX)",
+    "titulo": "Práctica: abre una cuenta en un exchange",
     "contenedor": "interaccion",
     "texto": [
-      "Ejercicio funcional: regístrate en un exchange centralizado (correo + verificación KYC) y observa dónde queda tu dinero en ese flujo: en SU custodia, no en la tuya.",
-      "Es como abrir una cuenta en un banco — te piden identificación, y el banco (no tú) es quien físicamente resguarda tu dinero mientras está ahí."
+      "Ahora abre una cuenta en un exchange. Te piden correo y una identificación, igual que en un banco. A esa revisión le dicen KYC.",
+      "Fíjate en algo: cuando deposites, tu dinero lo guarda la empresa, no tú."
     ],
-    "dato": "KYC son las siglas de 'Know Your Customer' — la verificación de identidad que piden los exchanges centralizados, algo que una wallet no-custodia nunca te pide.",
-    "ejemplo": "Al registrarte en un exchange centralizado, subes tu identificación oficial y quizás una foto de tu rostro antes de poder depositar — es un proceso similar a abrir una cuenta bancaria, porque técnicamente estás confiando tu dinero a la custodia de esa empresa, igual que confías tu dinero a un banco.",
-    "error": "Pensar que un exchange centralizado (CEX) es automáticamente 'menos seguro' o 'peor' que una wallet propia — tienen ventajas reales (facilidad de uso, soporte al cliente, a veces protección regulatoria) a cambio de ceder el control directo de tus llaves; no es una elección de bueno vs. malo, es un trade-off distinto.",
-    "contexto": "Este es otro ejercicio funcional — la meta es que veas con tus propios ojos, en un flujo real, exactamente en qué momento tu dinero deja de estar en tu wallet y pasa a la custodia de la empresa, algo que en abstracto es más difícil de notar.",
+    "dato": "KYC quiere decir “conoce a tu cliente”. Una wallet tuya nunca te pide identificación.",
+    "ejemplo": "Subes tu INE y una foto de tu cara. Te aprueban y depositas $500. Ese dinero ya está en manos de la empresa hasta que lo saques.",
+    "error": "Pensar que un exchange siempre es malo. Es más fácil y tiene a quién llamar. A cambio, ellos tienen la llave.",
+    "contexto": "Antes de subir tu INE, revisa que la página sea la verdadera. Hay copias que solo quieren robarte tus datos.",
     "haz": "Antes de abrir una cuenta, busca la comisión de retiro. Es la que más se olvida."
   },
   "tm_u7l11": {
-    "titulo": "Centralizada vs. descentralizada vs. CBDC: la tabla que debes memorizar",
+    "titulo": "Exchange, wallet o dinero del gobierno",
     "contenedor": "pareja",
     "texto": [
-      "3 columnas: CEX (Binance-style), Wallet propia (la tuya), CBDC (peso digital de gobierno). Quién puede congelar tu saldo, quién puede ver cada movimiento, y quién puede programar cómo lo gastas — en las 3, la respuesta cambia.",
-      "Usar un CEX es como rentar un departamento amueblado; tener tu wallet es ser dueño de tu casa; una CBDC es como vivir en una casa donde el dueño del terreno puede cambiar las reglas cuando quiera."
+      "Tienes tres opciones. Un exchange, donde una empresa guarda tu cripto. Tu wallet, donde la guardas tú. Y una CBDC, dinero digital del gobierno.",
+      "El exchange es como rentar amueblado. Tu wallet es tu propia casa. La CBDC es vivir donde el dueño puede cambiar las reglas."
     ],
-    "dato": "No es 'cuál es mejor' — es cuál para qué: CEX para operar seguido y fácil, wallet propia para lo que no quieres arriesgar en manos de un tercero, y CBDC es la que menos control te da a ti.",
-    "ejemplo": "Alguien podría usar un CEX para operar montos chicos de forma ágil, mover la mayor parte de sus ahorros cripto a su propia wallet para custodia de largo plazo, y seguir usando su cuenta bancaria normal para el día a día — las 3 opciones conviviendo, cada una para lo que mejor resuelve.",
-    "error": "Buscar 'la mejor opción única' entre las 3, como si una tuviera que ganarle a las otras dos en todo — cada una resuelve un problema distinto (comodidad, control, integración con el sistema tradicional), y la mayoría de la gente termina usando una combinación, no una sola.",
-    "contexto": "Esta tabla resume toda la unidad: quién controla tu dinero, quién puede verlo y quién puede limitarlo cambia según el sistema que elijas. En la siguiente vas a practicar cómo moverlo sin perderlo.",
+    "dato": "No hay una mejor para todo. Exchange: para comprar fácil. Wallet: para guardar. Y tu banco sigue sirviendo para el diario.",
+    "ejemplo": "Leo compra cripto en un exchange, pasa a su wallet lo que quiere guardar por años y paga el súper con su tarjeta. Usa cada cosa para lo que sirve.",
+    "error": "Buscar una sola ganadora. Casi todos terminan usando dos o tres.",
+    "contexto": "A los exchanges de empresas también les dicen CEX. En inglés quiere decir exchange centralizado.",
     "haz": "Decide dónde guardarías lo diario, lo que operas y lo de largo plazo."
   }
 };
@@ -156,12 +156,12 @@ const PREGUNTAS_TM_B2_U7 = {
       "q": "Se cae la app de tu banco un rato y no puedes pagar nada, aunque tienes saldo de sobra. ¿Qué significa esto?",
       "opciones": [
         "Perdiste tu dinero",
-        "El dinero sigue ahí, pero dependes de que el sistema digital funcione",
+        "El dinero sigue ahí, pero depende de que el sistema funcione",
         "El banco te lo robó",
         "Nunca deberías tener dinero en un banco"
       ],
       "correcta": 1,
-      "expl": "El dinero no desaparece, pero dependes 100% de que el sistema funcione para poder usarlo."
+      "expl": "No desapareció. Por eso ayuda traer algo de efectivo."
     },
     {
       "tipo": "case",
@@ -206,7 +206,7 @@ const PREGUNTAS_TM_B2_U7 = {
         "Los 4 tipos son exactamente lo mismo, solo cambia el nombre"
       ],
       "correcta": 0,
-      "expl": "Los 4 son 'un número en una pantalla', pero cambia radicalmente quién los controla y qué tan programables son."
+      "expl": "Los cuatro son un número en la pantalla. Cambia quién los controla y si les pueden poner reglas."
     },
     {
       "tipo": "case",
@@ -240,13 +240,13 @@ const PREGUNTAS_TM_B2_U7 = {
       "tipo": "case",
       "q": "Un amigo te dice que una CBDC 'es exactamente lo mismo que tener tu dinero en el banco de siempre'. ¿Qué es en realidad una CBDC?",
       "opciones": [
-        "Una cripto descentralizada sin dueño",
+        "Una cripto sin dueño",
         "Una moneda digital emitida y controlada directo por el banco central de un país",
         "Un tipo de stablecoin privada",
         "Un exchange centralizado"
       ],
       "correcta": 1,
-      "expl": "CBDC = Central Bank Digital Currency: dinero digital emitido y controlado directamente por el banco central."
+      "expl": "La hace y la controla directamente el banco central de un país."
     },
     {
       "tipo": "case",
@@ -312,7 +312,7 @@ const PREGUNTAS_TM_B2_U7 = {
   "tm_u7l5": [
     {
       "tipo": "order",
-      "q": "Ordena esta forma de protegerte, de lo más líquido/inmediato a lo más autónomo:",
+      "q": "Ordena de lo más rápido de usar a lo que más control te da:",
       "pasos": [
         "Efectivo a la mano",
         "Dinero en el banco",
@@ -325,7 +325,7 @@ const PREGUNTAS_TM_B2_U7 = {
         "Autocustodia → Efectivo → Banco"
       ],
       "correcta": 0,
-      "expl": "Efectivo = inmediato pero limitado; banco = cómodo pero depende de terceros; autocustodia = control total, pero también toda la responsabilidad."
+      "expl": "El efectivo lo usas ya. El banco es cómodo, pero depende de otros. En tu wallet mandas tú, y también respondes tú."
     },
     {
       "tipo": "case",
@@ -357,7 +357,7 @@ const PREGUNTAS_TM_B2_U7 = {
   "tm_u7l6": [
     {
       "tipo": "match",
-      "q": "Relaciona cada situación con la custodia a la que corresponde:",
+      "q": "¿Quién tiene la llave en cada caso?",
       "pares": [
         {
           "izq": "Tu wallet propia",
@@ -431,7 +431,7 @@ const PREGUNTAS_TM_B2_U7 = {
         "Dejar tu coche con un valet"
       ],
       "correcta": 0,
-      "expl": "Manejarlo tú mismo: nadie más tiene las llaves en ningún momento — igual que una wallet no-custodia."
+      "expl": "Si lo manejas tú, nadie más tiene la llave. Igual que en tu propia wallet."
     },
     {
       "tipo": "duelo",
@@ -447,7 +447,7 @@ const PREGUNTAS_TM_B2_U7 = {
   "tm_u7l9": [
     {
       "tipo": "case",
-      "q": "Un compañero de curso te pregunta a quién le puede compartir su frase semilla, 'si de verdad confía en la persona'. ¿Qué le respondes?",
+      "q": "Alguien te pregunta a quién le puede dar su frase semilla. ¿Qué le dices?",
       "opciones": [
         "A nadie, nunca — ni a 'soporte técnico'",
         "Solo a alguien de mucha confianza",
@@ -455,7 +455,7 @@ const PREGUNTAS_TM_B2_U7 = {
         "Depende de cuánto confíe en esa persona"
       ],
       "correcta": 0,
-      "expl": "Nadie legítimo te la va a pedir jamás. Cualquiera que la tenga controla tu wallet completa, sin excepción."
+      "expl": "Quien tenga esas palabras puede llevarse todo."
     },
     {
       "tipo": "case",
@@ -471,59 +471,59 @@ const PREGUNTAS_TM_B2_U7 = {
     },
     {
       "tipo": "case",
-      "q": "Perdiste tu frase semilla, pero recuerdas el correo y la contraseña de la wallet. Intentas 'recuperar el acceso' como en cualquier app. ¿Qué pasa?",
+      "q": "Perdiste tu frase semilla y tu celular. ¿Cómo recuperas tu wallet?",
       "opciones": [
-        "Te mandan un correo de reseteo, como cualquier cuenta",
-        "No hay recuperación posible — la frase semilla ES el acceso, sin ella no hay forma de entrar",
-        "Soporte técnico te la puede regenerar",
-        "Puedes acceder solo con la contraseña"
+        "Me mandan un correo para cambiar la contraseña",
+        "No se puede: la frase era la única llave",
+        "Soporte técnico me da otra",
+        "Con mi contraseña de siempre"
       ],
       "correcta": 1,
-      "expl": "Una wallet no-custodia no tiene 'recuperar contraseña' — la frase semilla es el único acceso que existe."
+      "expl": "No hay “olvidé mi contraseña”. Por eso se guarda en papel, en un lugar seguro."
     }
   ],
   "tm_u7l10": [
     {
       "tipo": "case",
-      "q": "Al registrarte en un exchange centralizado (CEX), te piden subir una identificación oficial antes de dejarte operar. ¿Qué es esto y por qué lo piden?",
+      "q": "Te registras en un exchange y te piden tu identificación. ¿Para qué es?",
       "opciones": [
-        "Un error del sistema",
-        "El proceso de KYC ('Know Your Customer') que exige la regulación a los exchanges centralizados",
-        "Un intento de vender tus datos",
-        "Algo que una wallet no-custodia también exige"
+        "Es un error de la app",
+        "Para comprobar quién soy, como en un banco",
+        "Para vender mis datos",
+        "También me la pide mi propia wallet"
       ],
       "correcta": 1,
-      "expl": "KYC es la verificación de identidad que la regulación exige a los exchanges centralizados — algo que una wallet propia nunca pide."
+      "expl": "Se llama KYC y la ley se lo exige a estas empresas. Una wallet tuya no te la pide."
     },
     {
       "tipo": "case",
-      "q": "Terminaste tu registro y verificación en un CEX. ¿Dónde queda guardado tu dinero mientras opera ahí?",
+      "q": "Ya depositaste en un exchange. ¿Quién guarda tu dinero?",
       "opciones": [
-        "En tu propia wallet, nadie más la controla",
-        "En custodia de la plataforma, no en la tuya",
-        "No se guarda en ningún lado hasta que retiras",
-        "Se reparte automático entre varias wallets tuyas"
+        "Yo, en mi propia wallet",
+        "La empresa del exchange",
+        "Nadie, hasta que lo saque",
+        "Se reparte solo entre varias wallets mías"
       ],
       "correcta": 1,
-      "expl": "En un CEX el dinero queda en custodia de la plataforma, no en la tuya — la diferencia clave frente a una wallet no-custodia."
+      "expl": "Lo guarda la empresa. Es la gran diferencia con una wallet tuya."
     },
     {
       "tipo": "case",
-      "q": "El CEX donde te registraste anuncia 'pausa de retiros por mantenimiento' justo cuando querías sacar tu dinero. ¿Por qué puede pasar esto?",
+      "q": "Tu exchange avisa “pausa de retiros” justo cuando querías sacar tu dinero. ¿Por qué puede pasar?",
       "opciones": [
         "Es imposible, nunca pasa",
-        "Porque tu dinero está en SU custodia, no en la tuya",
-        "Porque perdiste tu wallet",
-        "Porque no pagaste comisión"
+        "Porque el dinero lo guardan ellos, no yo",
+        "Porque perdí mi wallet",
+        "Porque no pagué comisión"
       ],
       "correcta": 1,
-      "expl": "En un exchange, tu dinero depende de que la plataforma te lo devuelva cuando lo pidas — ese es el riesgo de la custodia de terceros."
+      "expl": "Dependes de que la empresa te lo entregue. Ese es el riesgo de que otro lo guarde."
     }
   ],
   "tm_u7l11": [
     {
       "tipo": "match",
-      "q": "Relaciona cada opción de custodia con lo que más la define:",
+      "q": "¿Qué distingue a cada una?",
       "pares": [
         {
           "izq": "CEX (exchange centralizado)",
@@ -545,7 +545,7 @@ const PREGUNTAS_TM_B2_U7 = {
         "Ninguna de las 3 tiene control real sobre el dinero"
       ],
       "correcta": 0,
-      "expl": "No es 'cuál es mejor' — es cuál para qué: CEX para operar fácil, wallet propia para lo que no arriesgas con terceros, CBDC es la que menos control te da a ti."
+      "expl": "Exchange para comprar fácil. Wallet para guardar. En el dinero del gobierno es donde menos decides tú."
     },
     {
       "tipo": "case",

@@ -24,12 +24,12 @@ export async function GET(req) {
   if (e1) return Response.json({ error: e1.message }, { status: 500 });
   const ids = [...new Set(subs.map((s) => s.user_id))];
   let enviados = 0;
-  // En grupos chicos: cabe en los límites de filas y de tiempo.
-  for (let i = 0; i < ids.length; i += 10) {
-    const grupo = ids.slice(i, i + 10);
+  // En grupos chicos: cabe en los límites de tiempo y de filas (1,000; el curso tiene 107 lecciones).
+  for (let i = 0; i < ids.length; i += 9) {
+    const grupo = ids.slice(i, i + 9);
     const [perfiles, avance, juegos] = await Promise.all([
       admin.from("profiles").select("id, nombre, racha, ultima_actividad, created_at").in("id", grupo).neq("nombre", "Estudiante"),
-      admin.from("progreso").select("user_id, leccion_id").in("user_id", grupo).eq("completada", true),
+      admin.from("progreso").select("user_id, leccion_id").in("user_id", grupo).eq("completada", true).like("leccion_id", "tm\\_%"),
       turno !== "noche" ? admin.from("portafolios").select("user_id, estado").in("user_id", grupo) : { data: [] },
     ]);
     if (perfiles.error || avance.error) return Response.json({ error: (perfiles.error || avance.error).message, enviados }, { status: 500 });

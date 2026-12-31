@@ -39,8 +39,8 @@ quedaron activos en Supabase pero sin uso — no hace daño dejarlos así.
 
 | Parte | Qué es | Estado |
 |---|---|---|
-| Temario maestro (15 unidades, 77 lecciones, 2 bloques: Tradicional → Cripto) | v4: el curso ya no depende de una plataforma específica; los casos de dinero digital siguen verificados con fuentes reales | 🟢 [temario-maestro.txt](temario-maestro.txt) |
-| Contenido de producción (teoría + banco de preguntas, formato `TEORIA`/`PREGUNTAS`) | 77 de 77 lecciones | 🟢 completo — detalle en [contenido/MAPA_PRODUCCION.md](contenido/MAPA_PRODUCCION.md) |
+| Temario maestro (20 unidades, 107 lecciones, 7 bloques) | v5: el curso ya no depende de una plataforma específica; los casos de dinero digital siguen verificados con fuentes reales | 🟢 [temario-maestro.txt](temario-maestro.txt) |
+| Contenido de producción (teoría + banco de preguntas, formato `TEORIA`/`PREGUNTAS`) | 107 de 107 lecciones | 🟢 completo — detalle en [contenido/MAPA_PRODUCCION.md](contenido/MAPA_PRODUCCION.md) |
 | Fuente única, sin versiones sueltas | Tanto `curso-inversiones.html` como la app de React leen del mismo `temario-maestro.txt` + `contenido/produccion-*.js` — nunca hay una copia divergente | 🟢 completo |
 | Nodos sin contenido de producción | Se muestran como "Próximamente" (número apagado, no clicable) en ambas interfaces — nunca se finge teoría/quiz que no existe | 🟢 completo |
 
@@ -52,7 +52,7 @@ navegador, sin backend.
 
 | Parte | Qué hace | Estado |
 |---|---|---|
-| Camino | Una sola curva continua conectando los 77 nodos, agrupados por Bloque | 🟢 completo |
+| Camino | Una sola curva continua conectando los 107 nodos, agrupados por Bloque | 🟢 completo |
 | Motor de preguntas | 5 tipos (mcq/tf/fill/case/slider), feedback correcto/incorrecto, XP | 🟢 completo |
 | Corazones (vidas) | 3 vidas, se pierde 1 por error, se recargan solas con el tiempo (configurable en Perfil → Admin) | 🟢 completo |
 | Login (Google) | Toggle Crear cuenta / Iniciar sesión — el botón simula el login, sin Google/Supabase real detrás | 🟡 solo interfaz visual, a propósito |
@@ -68,16 +68,17 @@ nunca una copia ni datos inventados.
 | Parte | Qué hace | Estado |
 |---|---|---|
 | App Shell (`TopBar`, `BottomNav`, tokens de `globals.css`) | Colores/tipografía/radios exactos de `core.txt`, íconos reales (Lucide). 3 pestañas: Aprender, Ranking, Perfil | 🟢 completo |
+| Bienvenida (`Bienvenida.jsx`) | Se ve la primera vez, antes de crear la cuenta: billete que se encoge, una pregunta real, quincena de práctica, los 7 temas, tareas y gracias. Quien ya entró antes va directo a Login; se puede volver a ver desde ahí | 🟢 completo |
 | Login (`Login.jsx`) | Pantalla obligatoria al abrir sin sesión — un solo botón, "Continuar con Google" (sin modo invitado, decisión de producto) | 🟢 completo — probado en vivo (redirige de verdad a `accounts.google.com`) |
 | Nombre y foto (`NombreUsuario.jsx`) | Una sola pantalla: apodo (público) y foto ya elegida que se puede cambiar. El correo se guarda aparte en `perfil_privado`. También se abre desde Perfil para editarlos | 🟢 completo |
 | Avatares (`src/lib/avatares.js`, bucket `avatars`) | 10 imágenes cyberpunk/cripto reales, comprimidas de ~2.5MB a ~20-60KB c/u (webp, recorte cuadrado), subidas a un bucket público de Supabase Storage. Se eligen en la tarjeta de bienvenida y se muestran en Perfil y Ranking | 🟢 completo — subido y verificado (URLs públicas responden 200) |
 | Cerrar sesión (`Perfil.jsx`) | Botón para salir de la cuenta de Google | 🟢 completo |
-| Camino (`Camino.jsx`) | Curva continua de los 77 nodos, títulos de unidad con su propio espacio (sin cards separadas), numeración continua 1-77, solo números en todos los estados — decisiones ya validadas contigo | 🟢 completo |
+| Camino (`Camino.jsx`) | Curva continua de los 107 nodos, títulos de unidad con su propio espacio (sin cards separadas), numeración continua 1-107, solo números en todos los estados — decisiones ya validadas contigo | 🟢 completo |
 | Constructor de 10 estilos de pregunta (`src/components/ejercicios/`) | `Mcq`, `DosCartas` (tf/duelo/versus), `Fill`, `Case`, `Slider`, `Multi`, `Order`, `Match`, `Classify`, con `Ejercicio.jsx` como despachador. Cada lección usa un solo estilo consistente (su `contenedor` en TEORIA) | 🟢 completo — `Multi` construido, sin ninguna lección asignada a ese estilo todavía |
 | Flujo de lección (`Practica.jsx`) | Teoría → preguntas → resultado — la teoría se muestra siempre, incluso en modo `repaso` (corregido: antes se saltaba en repaso, sentía que "iba directo a la pregunta"). Repaso solo cambia que no resta corazones ni vuelve a sumar XP | 🟢 completo |
 | Contraste visual de nodos (`Camino.jsx`) | "Disponible" (default) y "bloqueado de verdad" (locked) se veían casi idénticos — ambos un círculo oscuro apagado, parecía que todo estaba bloqueado. Ahora default usa un borde más claro y sólido; locked usa borde punteado | 🟢 completo |
 | Teoría (`Practica.jsx`) | Texto corrido (no cajas apiladas): concepto → aplicación → Ejemplo/Ojo-error común/Contexto con etiqueta de color en línea (azul/rojo/gris), campos opcionales — si una lección no los tiene, ese párrafo no aparece. Al final, **una sola caja resaltada**: Dato clave. | 🟢 completo — diseño (código) y contenido ampliado (ejemplo/error/contexto) ya escritos en las 77 lecciones de las 15 unidades (Bloque 1 y 2 completos). También corregido un bug real: `<b>` en el texto se mostraba literal en vez de negritas, ahora usa `**negrita**` con un parser seguro |
-| Contenido jugable real | 77 lecciones, con los tipos clásicos y los estilos nuevos en la Unidad 7 | 🟢 completo |
+| Contenido jugable real | 107 lecciones, 3 vueltas cada una, examen y certificado por bloque, con los tipos clásicos y los estilos nuevos en la Unidad 7 | 🟢 completo |
 | Ranking (`Ranking.jsx`) | Top 10 por XP, medallas para el 1-2-3, resalta tu fila. Sin usuarios reales todavía, muestra un preview con las 10 posiciones vacías (mismo diseño, líneas punteadas) | 🟢 completo, tabla real ya existe — esperando el primer usuario con XP |
 | Perfil (`Perfil.jsx`) | Racha/XP/vidas reales, cuenta regresiva del próximo corazón, accesos a certificados, botón "reiniciar progreso" (demo) | 🟢 completo |
 | Onboarding (`Onboarding.jsx`) | 3 pantallas donde la persona participa (contesta sobre inflación, falla a propósito para ver las vidas, recibe sus $100,000). Sale después de crear el nombre y se puede repetir desde Ayuda. Si se cierra a medias, sigue la próxima vez (`cc_onboarding_pendiente`) | 🟢 completo |

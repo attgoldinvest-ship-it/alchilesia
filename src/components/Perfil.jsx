@@ -5,7 +5,7 @@ import Link from "next/link";
 import { activarNotificaciones, notificacionesActivas, soportaPush } from "@/lib/push";
 import { urlAvatar } from "@/lib/avatares";
 import { esStandalone } from "@/lib/dispositivo";
-import { TODAS } from "@/data/temario";
+import { BLOQUES } from "@/data/temario";
 
 const RECARGA_MIN = 5;
 
@@ -19,7 +19,8 @@ function proximoCorazonTexto(perfil) {
   return `+1 en ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesion, onEditar, onAyuda, onInstalar, certificadosGanados }) {
+export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesion, onEditar, onAyuda, onInstalar, examenes = new Set(), anteriores }) {
+  const todos = Object.values(BLOQUES).every((b) => examenes.has(b.id));
   const [notifEstado, setNotifEstado] = useState("idle"); // idle | pidiendo | on | off
   const [notifError, setNotifError] = useState("");
   const [instalada, setInstalada] = useState(true);
@@ -96,20 +97,12 @@ export default function Perfil({ perfil, userId, onVerCertificado, onCerrarSesio
 
       <div className="flex flex-col gap-2.5">
         <span className="text-[11px] font-bold tracking-[0.14em] text-accent uppercase px-1">Certificados</span>
-        <BotonCertificado
-          Icono={Medal}
-          titulo="Bloque 1 completo"
-          falta="Termina la Unidad 7"
-          ganado={!!certificadosGanados?.bloque1}
-          onClick={() => onVerCertificado(certificadosGanados?.bloque1 ? "bloque1" : "preview")}
-        />
-        <BotonCertificado
-          Icono={Trophy}
-          titulo="Curso completo"
-          falta={`Termina las ${TODAS.length} lecciones`}
-          ganado={!!certificadosGanados?.curso}
-          onClick={() => onVerCertificado(certificadosGanados?.curso ? "curso" : "preview")}
-        />
+        {Object.values(BLOQUES).map((b) => (
+          <BotonCertificado key={b.id} Icono={Medal} titulo={b.nombre} falta="Termina el bloque y aprueba su examen" ganado={examenes.has(b.id)} onClick={() => onVerCertificado(examenes.has(b.id) ? b.id : `preview:${b.id}`)} />
+        ))}
+        <BotonCertificado Icono={Trophy} titulo="Curso completo" falta={`Aprueba los ${Object.keys(BLOQUES).length} exámenes. Llevas ${examenes.size}`} ganado={todos} onClick={() => onVerCertificado(todos ? "curso" : "preview:curso")} />
+        {anteriores?.bloque1 && <BotonCertificado Icono={Medal} titulo="Inversión tradicional (anterior)" ganado onClick={() => onVerCertificado("bloque1")} />}
+        {anteriores?.curso && <BotonCertificado Icono={Trophy} titulo="Curso completo (anterior)" ganado onClick={() => onVerCertificado("cursoviejo")} />}
       </div>
 
       <div className="rounded-card bg-surface border border-border px-4 divide-y divide-border">

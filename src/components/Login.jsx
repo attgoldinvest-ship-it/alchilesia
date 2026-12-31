@@ -16,8 +16,8 @@ const explicar = (m = "") => ERRORES.find(([re]) => re.test(m))?.[1] || "No se p
 
 // Se muestra solo cuando no hay sesión. La cuenta con correo queda lista al
 // instante (autoconfirm en Supabase), sin correo de verificación.
-export default function Login({ onGoogle, onRegistrarCorreo, onIniciarCorreo }) {
-  const [modo, setModo] = useState("crear"); // "crear" | "entrar"
+export default function Login({ onGoogle, onRegistrarCorreo, onIniciarCorreo, modoInicial = null, onVolver }) {
+  const [modo, setModo] = useState(modoInicial ?? "crear"); // "crear" | "entrar"
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [ver, setVer] = useState(false);
@@ -27,8 +27,9 @@ export default function Login({ onGoogle, onRegistrarCorreo, onIniciarCorreo }) 
 
   // Quien ya entró antes en este aparato, o abre la app instalada, casi seguro ya tiene cuenta.
   useEffect(() => {
+    if (modoInicial) return;
     try { if (esStandalone() || localStorage.getItem("cc_tuvo_cuenta")) setModo("entrar"); } catch {}
-  }, []);
+  }, [modoInicial]);
 
   async function google() {
     setError("");
@@ -85,6 +86,7 @@ export default function Login({ onGoogle, onRegistrarCorreo, onIniciarCorreo }) 
         <p className="text-[13px] text-muted leading-relaxed">
           La cuenta guarda tu avance. Solo se ven tu apodo, foto y puntos. <Link href="/privacidad" className="underline underline-offset-2">Privacidad</Link>
         </p>
+        <button onClick={onVolver} className="min-h-11 text-[15px] font-semibold text-white/85">¿Qué es NiroAcademy?</button>
       </div>
     </div>
   );

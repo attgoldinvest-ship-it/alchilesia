@@ -9,45 +9,45 @@ const TEORIA_TM_B1_U1_U2 = {
       "Pero la comida que costaba $100 ya cuesta $105. Tu billete no se hizo chiquito. **Lo que compra sí.** Eso es la inflación: come tu dinero sin que lo veas."
     ],
     "dato": "Invertir no es hacerte rico. Es correr al menos igual de rápido que los precios.",
-    "ejemplo": "Si guardas $50,000 en efectivo 10 años, con 5% de inflación anual promedio, ese dinero compra como $30,700 de hoy al final — perdiste una tercera parte de tu poder de compra sin que te robaran ni un peso.",
-    "error": "Pensar 'no perdí nada porque mi saldo no bajó'. Si tu dinero no crece al menos lo mismo que la inflación, sí estás perdiendo — solo que no lo ves en el número, lo ves en lo que ya no te alcanza.",
-    "contexto": "En México, el INEGI publica la inflación cada mes (el INPC). En años normales ronda 4-5% anual, pero puede dispararse mucho más en crisis — por eso 'guardar en el colchón' nunca es gratis, aunque se sienta seguro.",
+    "ejemplo": "Guardas $50,000 en efectivo por 10 años. Si los precios suben 5% al año, al final compras lo que hoy cuesta $30,700. Nadie te robó y ya no te alcanza para lo mismo.",
+    "error": "Pensar “no perdí nada, mi saldo no bajó”. El número es igual, pero compra menos.",
+    "contexto": "El INEGI publica la inflación cada mes. En años tranquilos anda entre 4% y 5% al año, pero a veces sube mucho más.",
     "haz": "Busca cuánto paga tu cuenta de ahorro y compáralo con 5%. Si paga menos, tu dinero se encoge."
   },
   "tm_u1l2": {
     "titulo": "El colchón antes que todo",
     "texto": [
-      "Antes de invertir un solo peso, necesitas un fondo de emergencia: dinero fácil de sacar, sin arriesgarlo, para cuando algo sale mal.",
-      "Cubre entre 3 y 6 meses de tus gastos básicos. Sin este colchón, cualquier imprevisto te obliga a vender tus inversiones justo cuando tal vez están bajas."
+      "Antes de invertir necesitas un fondo de emergencia: dinero guardado para cuando algo sale mal. Debe ser fácil de sacar y estar en un lugar seguro.",
+      "Junta entre 3 y 6 meses de tus gastos básicos. Sin ese colchón, cualquier imprevisto te obliga a vender tus inversiones, quizá cuando valen menos."
     ],
-    "dato": "El fondo de emergencia va en algo líquido y seguro (cuenta que rinda, CETES a corto plazo), nunca en acciones ni en cripto.",
-    "ejemplo": "Si gastas $15,000 al mes en lo básico (renta, comida, transporte), tu fondo de emergencia ideal está entre $45,000 (3 meses) y $90,000 (6 meses) — antes de meter un peso a algo más arriesgado.",
-    "error": "Meter el fondo de emergencia a algo que 'rinde más' pero tarda en devolvértelo (un plazo fijo a 1 año, una inversión con penalización por retiro anticipado). Si lo necesitas y no lo puedes sacar YA, no cumplió su función.",
-    "contexto": "Instrumentos típicos para esto en México: cuenta de ahorro con rendimiento, o CETES a 28 días (entras y sales rápido) — nunca acciones ni cripto, por la volatilidad.",
+    "dato": "Tu colchón va en una cuenta de ahorro o en CETES de plazo corto. Nunca en acciones ni en cripto.",
+    "ejemplo": "Gastas $15,000 al mes en renta, comida y transporte. Tu colchón va de $45,000 (3 meses) a $90,000 (6 meses).",
+    "error": "Meterlo a un plazo de un año porque paga más. Si lo necesitas hoy y no lo puedes sacar, no te sirve.",
+    "contexto": "No tienes que juntarlo de golpe. Empieza con un mes de gastos y de ahí sigue.",
     "haz": "Multiplica por 3 lo que gastas al mes en lo básico. Escribe ese número: es tu primera meta."
   },
   "tm_u1l3": {
     "titulo": "Deuda cara vs. deuda barata",
     "texto": [
       "No toda deuda es mala. Una hipoteca a tasa baja no es lo mismo que una tarjeta al 45% anual.",
-      "Si tu deuda cobra más de lo que tu inversión promete ganar, pagarla es la inversión más rentable y segura que vas a encontrar."
+      "Si tu deuda cobra más de lo que ganarías invirtiendo, págala primero. Es la mejor inversión que vas a encontrar."
     ],
-    "dato": "Pagar una deuda al 45% es como 'ganar' 45% garantizado. Ninguna inversión normal te da eso.",
-    "ejemplo": "Debes $20,000 en tarjeta al 45% anual. Si no pagas nada del capital, en un año acumulas cerca de $9,000 en intereses. Pagarla de golpe es como 'ganarte' esos $9,000 garantizados.",
-    "error": "Invertir mientras cargas deuda cara, pensando 'voy a hacer más dinero invirtiendo y luego pago la tarjeta'. Casi ninguna inversión legítima rinde más que el 40-50% anual que cobra una tarjeta.",
-    "contexto": "En México las tarjetas de crédito cobran típicamente entre 30% y 70%+ anual según el banco y tu historial. Una hipoteca o crédito de nómina normalmente cobra mucho menos (8-15% anual) — por eso no toda deuda es igual de urgente.",
+    "dato": "Pagar una deuda de 45% es como ganar 45% seguro. Ninguna inversión normal te da eso.",
+    "ejemplo": "Debes $20,000 en una tarjeta que cobra 45% al año. En un año se juntan cerca de $9,000 de intereses. Si la pagas hoy, te ahorras esos $9,000.",
+    "error": "Invertir mientras debes en la tarjeta, pensando que vas a ganar más. Casi nada gana más de lo que cobra una tarjeta.",
+    "contexto": "En México muchas tarjetas cobran entre 30% y 70% al año. Un crédito para casa cobra mucho menos. Por eso no todas las deudas urgen igual.",
     "haz": "Haz una lista de tus deudas con su tasa. Subraya la más cara: esa va primero."
   },
   "tm_u1l4": {
     "titulo": "¿Para qué estás invirtiendo?",
     "texto": [
-      "Tu horizonte de tiempo cambia cuánto riesgo te puedes permitir. Dinero que necesitas en 1 año no debería estar en algo volátil.",
-      "Dinero para dentro de 20 o 30 años sí puede aguantar subidas y bajadas en el camino, porque hay tiempo de sobra para recuperarse."
+      "Antes de invertir pregúntate: ¿cuándo voy a usar este dinero? Si es en un año, no lo pongas en algo que sube y baja.",
+      "Si es para dentro de 20 o 30 años, sí puede aguantar subidas y bajadas. Hay tiempo para recuperarse."
     ],
-    "dato": "Plazo corto = prioridad no perder valor. Plazo largo = margen para buscar crecimiento.",
+    "dato": "Plazo corto: que no baje. Plazo largo: que crezca.",
     "ejemplo": "Necesitas $50,000 para un enganche en 12 meses. Si ese dinero está en algo que puede bajar 20%, y baja justo el mes que lo necesitas, te quedan $40,000 para un plan que requería $50,000.",
-    "error": "Meter dinero de corto plazo (que vas a usar en menos de 2 años) a algo volátil solo porque 'suena mejor'. El horizonte de tiempo manda sobre qué tan arriesgado puedes ser — no las ganas de ganar más rápido.",
-    "contexto": "Regla general que usan los asesores: entre más lejano el objetivo, más riesgo puedes tolerar, porque hay tiempo de recuperarte de una baja. Para metas de menos de 2-3 años, lo estándar es priorizar instrumentos estables.",
+    "error": "Meter el dinero del enganche a algo riesgoso porque “se ve mejor”. Manda la fecha en que lo usas, no las ganas de ganar.",
+    "contexto": "Para metas de menos de 2 o 3 años, lo normal es escoger algo que casi no se mueva, como CETES.",
     "haz": "Escribe tu meta con cantidad y fecha: 'Quiero $__ para el mes __'."
   },
   "tm_u2l1": {
@@ -56,46 +56,46 @@ const TEORIA_TM_B1_U1_U2 = {
       "Entre más te prometen ganar, más puedes perder. Siempre, sin excepción, sin 'este caso es distinto'.",
       "Ganancia alta + garantizada + sin riesgo es una combinación que no existe en inversiones reales. Si alguien te la ofrece, el riesgo eres tú."
     ],
-    "dato": "Verifica siempre si la plataforma está regulada (en México, CNBV) antes de meter un peso.",
-    "ejemplo": "Un fondo de CETES rinde poco pero es casi imposible que pierdas capital. Un fondo de acciones puede rendir mucho más en 10 años, pero en cualquier año individual puede bajar 20-30%. Esa diferencia de riesgo es el precio de la posible ganancia extra — no es gratis.",
-    "error": "Confundir 'me lo prometió alguien de confianza' con 'está garantizado'. La garantía real viene de la estructura del instrumento —quién lo respalda y con qué— no de quién te lo ofreció, por buena persona que sea.",
+    "dato": "Antes de meter un peso, busca si la empresa está autorizada. En México las vigila la CNBV.",
+    "ejemplo": "CETES paga poco, pero es muy difícil que pierdas. Un fondo de acciones puede pagar más en 10 años, pero en un año malo puede bajar 20% o 30%. Ese susto es el precio de poder ganar más.",
+    "error": "Confundir “me lo dijo alguien de confianza” con “es seguro”. Tu amigo puede ser buena persona y estar equivocado.",
     "contexto": "La CNBV es la autoridad que vigila bancos, casas de bolsa y fondos en México. Que una empresa esté autorizada no evita que tu inversión baje, pero sí ayuda a evitar un fraude.",
     "haz": "Recuerda la última inversión que te ofrecieron. ¿Prometía ganancia garantizada? Ya sabes qué era."
   },
   "tm_u2l2": {
     "titulo": "El interés compuesto",
     "texto": [
-      "El interés compuesto es ganar interés sobre el interés que ya ganaste antes. Cada periodo no solo crece tu dinero original, también crece lo que ya habías ganado.",
-      "Por eso empezar pronto pesa más que empezar con mucho: el tiempo es el ingrediente más poderoso, más que el monto mensual."
+      "El interés compuesto es ganar interés sobre el interés que ya ganaste. Crece tu dinero y también crece lo que ya habías ganado.",
+      "Por eso empezar pronto pesa más que empezar con mucho. El tiempo hace casi todo el trabajo."
     ],
-    "dato": "Regla del 72: divide 72 entre tu tasa de interés anual y obtienes, aproximado, cuántos años tarda tu dinero en duplicarse.",
-    "ejemplo": "Dos personas ahorran $1,000/mes a 8% anual. Una empieza a los 25 y aporta 10 años (luego deja crecer sin tocarlo). La otra empieza a los 35 y aporta 30 años seguidos. A los 65, la primera —que metió MENOS dinero de su bolsillo— casi siempre termina con más, solo por los años extra de crecimiento al principio.",
-    "error": "Pensar que el interés compuesto 'solo importa para los ricos' o para montos grandes. En realidad importa más entre más joven empiezas, sin importar cuánto metas cada mes — el tiempo hace el trabajo pesado, no el monto inicial.",
-    "contexto": "Cualquier instrumento con rendimiento compuesto (CETES reinvertidos, un fondo de inversión, una Afore) aprovecha este efecto solo si no retiras las ganancias en el camino — 'dejarlo crecer' sin tocarlo es parte de la estrategia, no solo paciencia.",
+    "dato": "Truco: divide 72 entre el interés anual y sabes en cuántos años se duplica tu dinero. Con 8%, tarda unos 9 años.",
+    "ejemplo": "Ana ahorra $1,000 al mes de los 25 a los 35 y ya no pone más. Luis ahorra lo mismo de los 35 a los 65. Con 8% al año, Ana llega con más, aunque puso la tercera parte.",
+    "error": "Creer que solo sirve para quien tiene mucho dinero. Con $200 al mes también funciona, si le das años.",
+    "contexto": "Solo funciona si no sacas las ganancias. Lo que retiras deja de crecer.",
     "haz": "Vuelve a la calculadora de esta lección y prueba $500 al mes por 10 y por 20 años. Compara."
   },
   "tm_u2l3": {
     "titulo": "Diversificar: no todos los huevos en una canasta",
     "texto": [
-      "Diversificar es repartir tu dinero entre distintas inversiones, para que ninguna sola te hunda si le va mal.",
-      "Cuando tu ingreso (tu sueldo) y tu inversión dependen de la misma fuente —por ejemplo, la empresa donde trabajas— un solo golpe te pega dos veces."
+      "Diversificar es repartir tu dinero en varias inversiones. Así, si a una le va mal, no te hunde.",
+      "Cuidado con depender de una sola cosa. Si ahorras en acciones de la empresa donde trabajas y le va mal, pierdes el sueldo y el ahorro."
     ],
-    "dato": "Un fondo indexado con cientos de empresas diversifica de un solo movimiento.",
-    "ejemplo": "Si metes $100,000 a las acciones de una sola empresa y esa empresa cae 40% en un mal año, perdiste $40,000. El mismo dinero repartido en un fondo indexado de 500 empresas casi nunca cae así de fuerte, porque sería necesario que las 500 bajaran igual al mismo tiempo.",
-    "error": "Pensar que tener 3 o 4 acciones distintas ya es 'estar diversificado'. Si las 4 son del mismo sector (por ejemplo, 4 bancos), un golpe a ese sector completo te pega a las 4 al mismo tiempo — diversificar de verdad es entre sectores y tipos de activo distintos, no solo entre nombres distintos.",
-    "contexto": "Los fondos indexados (como uno que sigue el S&P 500) son la forma más simple de diversificar en un solo movimiento: compras un pedacito de cientos de empresas de sectores distintos a la vez, sin tener que elegir tú cuáles.",
+    "dato": "Un fondo con cientos de empresas reparte tu dinero en una sola compra.",
+    "ejemplo": "Metes $100,000 a una sola empresa y cae 40%: pierdes $40,000. En un fondo con 500 empresas, para caer igual tendrían que hundirse casi todas a la vez.",
+    "error": "Creer que con 4 acciones ya repartiste. Si las 4 son de bancos, un problema de los bancos les pega a todas.",
+    "contexto": "Repartir bien es mezclar cosas distintas: varias empresas, varios tipos de negocio y también algo seguro, como CETES.",
     "haz": "Haz una lista de dónde está tu dinero. Si todo está en un solo lugar, piensa en un segundo."
   },
   "tm_u2l4": {
     "titulo": "Volatilidad no es lo mismo que perder",
     "texto": [
-      "La volatilidad son las subidas y bajadas normales del precio. Una baja no quiere decir que ya perdiste todo, pero tampoco hay garantía de que regrese.",
+      "Volatilidad es que el precio suba y baje. Una baja no quiere decir que ya perdiste todo, pero tampoco hay garantía de que regrese.",
       "Un fondo con cientos de empresas se ha recuperado de sus caídas, aunque a veces tardó años. Una sola empresa puede no recuperarse nunca."
     ],
-    "dato": "Vender con miedo en el peor momento convierte una baja temporal en una pérdida definitiva.",
+    "dato": "Vender con miedo en el peor momento convierte una baja que podía pasar en una pérdida para siempre.",
     "ejemplo": "Compraste un fondo amplio a $100 y baja a $80. Tu plan era a 15 años y nada cambió en tu vida: esperas. Si hubiera sido una sola empresa que ya no vende, esperar no sería paciencia, sería terquedad.",
-    "error": "Revisar el valor de tus inversiones todos los días y tomar decisiones basadas en el miedo de una baja normal. Entre más seguido revisas algo volátil, más tentado estás a vender por pánico justo en el peor momento.",
-    "contexto": "Históricamente, índices amplios como el S&P 500 han tenido años con caídas de más de 30%, pero en periodos largos (20+ años) casi siempre han terminado arriba de donde empezaron — la paciencia ha sido, en el pasado, más rentable que reaccionar a cada baja.",
+    "error": "Revisar tu inversión todos los días. Mientras más la ves, más ganas te dan de vender por miedo.",
+    "contexto": "El S&P 500, que junta 500 empresas grandes de Estados Unidos, ha tenido años de caer más de 30%. En periodos de 20 años casi siempre ha terminado arriba.",
     "haz": "Escribe hoy qué harás si tu inversión baja 20%. Guárdalo para cuando pase."
   }
 };
@@ -259,17 +259,17 @@ const PREGUNTAS_TM_B1_U1_U2 = {
       "tipo": "case",
       "q": "Vas a necesitar $50,000 el próximo año para un enganche. ¿Dónde los pones?",
       "opciones": [
-        "En algo volátil que pueda crecer rápido",
-        "En algo estable y líquido",
-        "En bienes raíces",
-        "En cripto apalancado"
+        "En algo que sube y baja mucho",
+        "En algo seguro y fácil de sacar",
+        "En una casa para rentar",
+        "En cripto con dinero prestado"
       ],
       "correcta": 1,
-      "expl": "Plazo corto = prioridad no perder valor, no buscar el máximo rendimiento posible."
+      "expl": "Si lo usas pronto, lo primero es que no baje. Ganar más viene después."
     },
     {
       "tipo": "tf",
-      "q": "Para el retiro, a 30 años, tiene sentido tolerar más subidas y bajadas en el camino.",
+      "q": "Para tu retiro, a 30 años, puedes aguantar más subidas y bajadas en el camino.",
       "opciones": [
         "Verdadero",
         "Falso"
@@ -302,7 +302,7 @@ const PREGUNTAS_TM_B1_U1_U2 = {
         "Sí, porque es tu amigo"
       ],
       "correcta": 1,
-      "expl": "Ni el contrato lo hace real. Esa combinación no existe en inversiones reales — el riesgo eres tú."
+      "expl": "El contrato no lo hace real. Mucha ganancia, garantizada y sin riesgo no existe."
     },
     {
       "tipo": "case",
@@ -350,7 +350,7 @@ const PREGUNTAS_TM_B1_U1_U2 = {
         "Depende solo del monto total aportado"
       ],
       "correcta": 1,
-      "expl": "10 años extra de crecimiento al principio suelen ganarle a 10 años extra de aportaciones al final."
+      "expl": "Tus 10 años de ventaja siguen creciendo hasta el final. Tu amigo no los recupera."
     },
     {
       "tipo": "slider",
@@ -388,7 +388,7 @@ const PREGUNTAS_TM_B1_U1_U2 = {
         "Es imposible que pase"
       ],
       "correcta": 1,
-      "expl": "Cuando tu ingreso y tu inversión dependen de la misma fuente, un solo golpe te pega dos veces."
+      "expl": "Tu sueldo y tu ahorro dependían de lo mismo. Un solo golpe te pegó dos veces."
     },
     {
       "tipo": "tf",
@@ -438,7 +438,7 @@ const PREGUNTAS_TM_B1_U1_U2 = {
         "Dejo de revisar mi cuenta para siempre"
       ],
       "correcta": 1,
-      "expl": "Con un horizonte largo, una baja temporal no cambia tu plan — vender por pánico sí lo arruinaría."
+      "expl": "Te faltan 25 años. Una baja de un mes no cambia tu plan. Vender por miedo, sí."
     },
     {
       "tipo": "case",

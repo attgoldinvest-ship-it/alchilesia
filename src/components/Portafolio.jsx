@@ -17,7 +17,7 @@ export default function Portafolio({ juego, hechas, oportunidad, onGirar, onOpor
   return (
     <div className="flex flex-col gap-4 pb-8">
       <h1 className="text-[24px] font-[800] tracking-[-0.03em] leading-none">Tu portafolio</h1>
-      <Tip id="portafolio2" titulo="Dinero ficticio para practicar">Con cada lección pasa un mes: te llega tu sueldo y decides qué hacer con lo que sobra. Toca un renglón para mover dinero cuando quieras.</Tip>
+      <Tip id="portafolio3" titulo="Dinero ficticio para practicar">Cada pregunta bien a la primera es un día trabajado. Con 10 llega tu quincena y decides qué hacer con lo que sobra. Toca un renglón para mover dinero cuando quieras.</Tip>
       {juego.e && <MiDinero juego={juego} hechas={hechas} oportunidad={oportunidad} onGirar={onGirar} onOportunidad={onOportunidad} />}
     </div>
   );

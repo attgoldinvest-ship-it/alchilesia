@@ -1,28 +1,16 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { Medal, Trophy, X } from "lucide-react";
+import { BLOQUES } from "@/data/temario";
 
 const COLORES_CONFETI = ["#FF6B2D", "#FFC24B", "#16D97C", "#7C5CFF", "#1CC6C6"];
 
 const DATOS = {
-  bloque1: {
-    titulo: "Bloque 1 — Inversión tradicional",
-    sub: '"Con Cabeza" · NiroAcademy',
-    desc: "por completar todas las lecciones de este bloque, demostrando dominio de riesgo, diversificación, comisiones, impuestos y cómo detectar una estafa antes de que sea tarde.",
-    Icono: Medal,
-  },
-  curso: {
-    titulo: "NiroAcademy — Curso completo",
-    sub: "Inversión tradicional + Cripto funcional",
-    desc: "por completar los Bloques 1 y 2 completos: de no saber por dónde empezar, a entender riesgo, custodia, comisiones y cómo operar con cabeza — en inversión tradicional y en cripto.",
-    Icono: Trophy,
-  },
-  preview: {
-    titulo: "NiroAcademy — Curso completo",
-    sub: "Vista previa · así se ve el certificado real",
-    desc: "Este es un adelanto — se entrega de verdad al terminar el Bloque 1 (certificado parcial) y al terminar el curso completo (Bloques 1 y 2).",
-    Icono: Trophy,
-  },
+  ...Object.fromEntries(Object.values(BLOQUES).map((b) => [b.id, { titulo: b.nombre, sub: "NiroAcademy", desc: `Aprobó el examen de este tema. Sabe ${b.logro}.`, Icono: Medal }])),
+  curso: { titulo: "Curso completo", sub: "NiroAcademy", desc: `Aprobó los ${Object.keys(BLOQUES).length} exámenes: finanzas, inversión, seguros y retiro, estafas, cripto, divisas y riesgo.`, Icono: Trophy },
+  // Los que se ganaron antes de que hubiera exámenes.
+  bloque1: { titulo: "Inversión tradicional", sub: "NiroAcademy", desc: "Completó todas las lecciones de este tema.", Icono: Medal },
+  cursoviejo: { titulo: "Curso completo", sub: "NiroAcademy, primera edición", desc: "Completó todas las lecciones de inversión tradicional y cripto.", Icono: Trophy },
 };
 
 // Folio determinista por usuario+tipo (no cambia cada vez que se abre).
@@ -34,8 +22,8 @@ function folio(userId, tipo) {
 }
 
 export default function Certificado({ tipo, userId, nombre, onCerrar }) {
-  const d = DATOS[tipo] || DATOS.preview;
-  const esVistaPrevia = tipo === "preview";
+  const esVistaPrevia = tipo.startsWith("preview:"); // todavía no lo gana
+  const d = DATOS[tipo.replace("preview:", "")] || DATOS.curso;
   const [confeti, setConfeti] = useState([]);
 
   useEffect(() => {
@@ -77,7 +65,7 @@ export default function Certificado({ tipo, userId, nombre, onCerrar }) {
       ))}
 
       <div className="relative w-full max-w-[400px] rounded-card bg-surface border-2 border-accent/40 px-7 py-9 flex flex-col items-center text-center gap-4">
-        <button onClick={onCerrar} className="absolute top-4 right-4 text-muted transition-transform active:scale-90">
+        <button onClick={onCerrar} aria-label="Cerrar" className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-muted transition-transform active:scale-90">
           <X size={18} />
         </button>
 
@@ -86,25 +74,25 @@ export default function Certificado({ tipo, userId, nombre, onCerrar }) {
         </div>
 
         {esVistaPrevia && (
-          <span className="text-[10px] font-bold tracking-widest text-muted uppercase">Vista previa</span>
+          <span className="text-[13px] font-bold text-muted">Así se verá cuando lo ganes</span>
         )}
-        <h1 className="text-[20px] font-[800] leading-tight">{d.titulo}</h1>
-        <p className="text-[12px] text-accent font-semibold">{d.sub}</p>
-        <p className="text-[13px] text-muted leading-relaxed">{d.desc}</p>
+        <h1 className="text-[24px] font-[800] leading-tight">{d.titulo}</h1>
+        <p className="text-[13px] text-accent font-semibold">{d.sub}</p>
+        <p className="text-[15px] text-white/85 leading-relaxed">{d.desc}</p>
 
         <div className="w-full h-px bg-border my-1" />
 
         <div className="w-full flex items-center justify-between text-left">
           <div>
-            <p className="text-[10px] text-muted uppercase tracking-wide">Otorgado a</p>
+            <p className="text-[13px] text-muted">Otorgado a</p>
             <p className="font-bold text-[14px]">{nombre || "Tú"}</p>
           </div>
           <div className="text-right">
-            <p className="text-[10px] text-muted uppercase tracking-wide">Fecha</p>
+            <p className="text-[13px] text-muted">Fecha</p>
             <p className="font-bold text-[14px]">{fecha}</p>
           </div>
         </div>
-        <p className="text-[10px] text-muted tabular-nums">Folio {folio(userId, tipo)}</p>
+        {!esVistaPrevia && <p className="text-[13px] text-muted tabular-nums">Folio {folio(userId, tipo)}</p>}
 
         <button
           onClick={onCerrar}

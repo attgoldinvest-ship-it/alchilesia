@@ -79,7 +79,7 @@ export default function RuletaBonus({ juego, hechas, leccionId, onCerrar }) {
       <div className="min-h-full max-w-[480px] mx-auto px-5 py-6 flex flex-col justify-center gap-5">
         <div className="text-center">
           <h1 className="text-[28px] font-[800] leading-tight">¡Ruleta!</h1>
-          <p className="text-[14px] text-muted mt-1">Gana hasta $30,000 ficticios y luego decide qué hacer en un caso. ★ es suerte y ☠ es trampa.</p>
+          <p className="text-[14px] text-muted mt-1">Gana hasta $18,000 ficticios y luego decide qué hacer en un caso. ★ es suerte y ☠ es trampa.</p>
         </div>
         <div className="grid grid-cols-6 grid-rows-6 gap-1 aspect-square w-full">
           {e.tablero.map((tipo, i) => {

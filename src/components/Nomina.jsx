@@ -19,14 +19,14 @@ const nombreDe = (id) => recurso(id)?.nombre ?? OTROS[id];
 
 function mensaje(destino, monto) {
   const r = recurso(destino);
-  if (destino === "gusto") return "Se vale de vez en cuando. Este mes tu dinero no creció.";
+  if (destino === "gusto") return "Se vale de vez en cuando. Esta quincena tu dinero no creció.";
   if (destino === "deuda") return `Pagaste ${pesos(monto)}. Son unos ${pesos(Math.round((monto * 0.45) / 12))} menos de intereses cada mes.`;
   if (destino === "efectivo") return "Lo tienes listo para un imprevisto. Pero guardado no crece, y la inflación le quita valor.";
   if (r.tasa) return `Te dará unos ${pesos(Math.round((monto * r.tasa) / 12))} más cada mes.${destino === "staking" ? " Ojo: su precio puede caer." : ""}`;
-  return destino === "cripto" ? "Puede subir mucho o caer mucho. El próximo mes ves cómo te fue." : "Puede subir o bajar. El próximo mes ves cómo te fue.";
+  return destino === "cripto" ? "Puede subir mucho o caer mucho. En la próxima quincena ves cómo te fue." : "Puede subir o bajar. En la próxima quincena ves cómo te fue.";
 }
 
-// Al terminar una lección pasa un mes: qué entró, qué salió y qué hacer con lo que sobró.
+// Cada 10 días trabajados llega la quincena: qué entró, qué salió y qué hacer con lo que sobró.
 export default function Nomina({ juego, hechas, onOportunidad }) {
   const curso = TODAS.every((l) => hechas.has(l.id));
   const { e, cambiar } = juego;
@@ -50,7 +50,7 @@ export default function Nomina({ juego, hechas, onOportunidad }) {
       <div ref={ref} tabIndex={-1} className="fade-in min-h-full max-w-[480px] mx-auto px-5 py-6 flex flex-col justify-center gap-4 outline-none">
         {decidir || m.sobra <= 0 ? (
           <>
-            <h1 id="mes-titulo" className="text-[26px] font-[800] tracking-[-0.03em] leading-tight">Pasó un mes{curso && <span className="block text-[15px] font-normal tracking-normal text-muted mt-1">Terminaste el curso: ahora pasa uno cada día que entras.</span>}{!curso && m.mes <= 3 && <span className="block text-[15px] font-normal tracking-normal text-muted mt-1">Cada lección es un mes de práctica. Te llegó tu sueldo ficticio y se pagaron tus gastos.</span>}</h1>
+            <h1 id="mes-titulo" className="text-[26px] font-[800] tracking-[-0.03em] leading-tight">Llegó tu quincena{curso && <span className="block text-[15px] font-normal tracking-normal text-muted mt-1">Terminaste el curso: ahora llega una cada día que entras.</span>}{!curso && m.mes <= 3 && <span className="block text-[15px] font-normal tracking-normal text-muted mt-1">Trabajaste 10 días: uno por cada pregunta bien. Entró tu sueldo ficticio y se pagaron tus gastos.</span>}</h1>
             <section className="rounded-card bg-surface border border-border px-4 py-3 text-[15px]">
               {lineas.map(([n, v]) => <p key={n} className="flex justify-between py-1"><span className="text-white/85">{n}</span><b className="tabular-nums">{signo(v)}</b></p>)}
               <p className="flex justify-between items-baseline border-t border-border mt-2 pt-2.5 text-[17px] font-[800]"><span>{m.sobra >= 0 ? "Te sobran" : "Te faltaron"}</span><span className="tabular-nums text-accent">{pesos(Math.abs(m.sobra))}</span></p>
@@ -63,7 +63,7 @@ export default function Nomina({ juego, hechas, onOportunidad }) {
                     {m.movio.map((x) => <li key={x.id} className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full" style={{ background: COLOR[x.id] }} />{nombreDe(x.id)} <span className="tabular-nums text-white">{signo(x.cambio)}</span></li>)}
                   </ul>
                 )}
-                {previo && <p className="text-[13px] text-muted mt-1.5">El mes pasado elegiste {nombreDe(previo.id)}.{previo.cambio < 0 ? " Un mes malo es normal: lo que cuenta son los años." : ""}</p>}
+                {previo && <p className="text-[13px] text-muted mt-1.5">La quincena pasada elegiste {nombreDe(previo.id)}.{previo.cambio < 0 ? " Que baje es normal: lo que cuenta son los años." : ""}</p>}
               </section>
             )}
             {decidir ? (
