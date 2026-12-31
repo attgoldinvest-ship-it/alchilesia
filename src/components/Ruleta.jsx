@@ -1,5 +1,5 @@
 "use client";
-import { RULETA } from "@/lib/juego";
+import { BONO_POR_NUMERO, RULETA } from "@/lib/juego";
 
 const COLORES = { trampa: "#B3203B", suerte: "#1F7A45" };
 const punto = (g, r) => {
@@ -27,7 +27,7 @@ export default function Ruleta({ rotacion, ms, girando, deshabilitada, onGirar }
                 {especial ? (
                   <text x="100" y="26" textAnchor="middle" fontSize="17" fontWeight="800" fill="#fff">{s.id === "trampa" ? "☠" : "★"}</text>
                 ) : (
-                  <text x="100" y="30" textAnchor="middle" fontSize="20" fontWeight="800" fill="#fff">{s.id}</text>
+                  <text x="100" y="28" textAnchor="middle" fontSize={s.grados < 30 ? 11 : 15} fontWeight="800" fill="#fff">${(s.id * BONO_POR_NUMERO) / 1000}k</text>
                 )}
               </g>
             </g>

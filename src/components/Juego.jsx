@@ -4,7 +4,8 @@ import { Bitcoin, Building2, Flag, Gift, Landmark, Lightbulb, Lock, ShieldCheck,
 import Mascota from "./Mascota";
 import Ruleta from "./Ruleta";
 import { pesos } from "./SimuladorInversion";
-import { MESES_POR_LECCION, SALDO_INICIAL, cartaPorId, cerrarCarta, elegir, girar, pasivo, patrimonio, puedeElegir, tipoAbierto } from "@/lib/juego";
+import { TODAS } from "@/data/temario";
+import { SALDO_INICIAL, cartaPorId, cerrarCarta, elegir, girar, pasivo, patrimonio, puedeElegir, tipoAbierto } from "@/lib/juego";
 
 const TIPOS = {
   inicio: { nombre: "Inicio", Icono: Flag, color: "#FFFFFF" },
@@ -57,7 +58,7 @@ export default function RuletaBonus({ juego, hechas, leccionId, onCerrar }) {
     setRueda({ ms, rotacion: giro.vueltas * 360 + (360 - giro.angulo) });
     const pasos = typeof giro.id === "number" ? giro.id : 0;
     timer.current = setTimeout(() => {
-      setTexto(giro.id === "trampa" ? "¡Trampa!" : giro.id === "suerte" ? "¡Suerte!" : `¡+${pesos(giro.bono)}!`);
+      setTexto(giro.id === "trampa" ? "¡Trampa!" : giro.id === "suerte" ? "¡Suerte!" : `¡+${pesos(giro.bono)}! Avanzas ${giro.id}`);
       let i = 0;
       const paso = () => {
         if (quieto || i >= pasos) {
@@ -78,7 +79,7 @@ export default function RuletaBonus({ juego, hechas, leccionId, onCerrar }) {
       <div className="min-h-full max-w-[480px] mx-auto px-5 py-6 flex flex-col justify-center gap-5">
         <div className="text-center">
           <h1 className="text-[28px] font-[800] leading-tight">¡Ruleta!</h1>
-          <p className="text-[14px] text-muted mt-1">{leccionId ? "3 lecciones perfectas. Te ganaste un giro." : "Te ganaste un giro."}</p>
+          <p className="text-[14px] text-muted mt-1">Gana hasta $30,000 ficticios y luego decide qué hacer en un caso. ★ es suerte y ☠ es trampa.</p>
         </div>
         <div className="grid grid-cols-6 grid-rows-6 gap-1 aspect-square w-full">
           {e.tablero.map((tipo, i) => {
@@ -103,24 +104,14 @@ export default function RuletaBonus({ juego, hechas, leccionId, onCerrar }) {
   );
 }
 
-// Resultado de una lección en el portafolio: una línea, y otra si se abrió algo.
-export function AvisoJuego({ aviso }) {
-  const { errores, cambio, abre } = aviso;
-  return (
-    <div role="status" className="fade-in fixed left-4 right-4 bottom-24 z-40 mx-auto max-w-[400px] rounded-chip bg-white text-black text-[14px] font-bold text-center px-4 py-3">
-      Tu portafolio: {signo(cambio)} en {MESES_POR_LECCION} meses{errores > 0 && ` (${errores} ${errores === 1 ? "error" : "errores"}: −$${errores * 500})`}
-      {abre && <span className="block">Se abrió: {abre}</span>}
-    </div>
-  );
-}
-
-function Carta({ juego, hechas }) {
+export function Carta({ juego, hechas, onRepasar }) {
   const { e, cambiar } = juego;
   const carta = cartaPorId(e.carta);
   const ref = useRef(null);
   const r = e.resultado;
   useEffect(() => { ref.current?.focus(); }, [r, e.carta]);
   if (!carta) return null;
+  const leccion = hechas.has(carta.leccion) && TODAS.find((l) => l.id === carta.leccion);
 
   const { nombre, Icono, color } = TIPOS[carta.tipo];
   const titulo = r && (r.bien === null ? "Así pasó" : r.bien ? "✓ Buena decisión" : "✕ Decisión riesgosa");
@@ -136,7 +127,7 @@ function Carta({ juego, hechas }) {
       <div ref={ref} tabIndex={-1} className="fade-in w-full max-w-[420px] max-h-full overflow-y-auto rounded-card bg-surface border-2 px-5 py-6 flex flex-col gap-4 outline-none" style={{ borderColor: carta.tipo === "trampa" ? "#FF3B5C" : "#2A2A2E" }}>
         <div className="flex items-center gap-2 text-[13px] font-bold">
           <Icono size={18} style={{ color }} />
-          {e.origen === "sorpresa" ? `¡De repente! ${nombre}` : e.origen === "curso" ? "Un caso de esta unidad" : nombre}
+          {e.origen === "sorpresa" ? `¡De repente! ${nombre}` : e.premio && e.origen !== "oportunidad" ? `Ganaste ${pesos(e.premio)}. ${carta.opciones.length > 1 ? "Ahora decide" : nombre}` : e.origen === "curso" ? "Un caso de esta unidad" : e.origen === "oportunidad" ? "Te llegó una oportunidad" : nombre}
         </div>
         {!r ? (
           <>
@@ -144,7 +135,7 @@ function Carta({ juego, hechas }) {
               <h2 id="carta-titulo" className="text-[21px] font-[800] leading-tight">{carta.titulo}</h2>
               <p className="text-[15px] leading-relaxed mt-2">{carta.texto}</p>
             </div>
-            <p className="text-[13px] text-muted">Tienes {pesos(e.efectivo)} en efectivo</p>
+            <p className="text-[13px] text-muted">Tienes {pesos(e.efectivo)} en efectivo.{e.origen === "oportunidad" && e.decisiones < 5 && " Puede convenirte o ser una trampa: revisa bien antes de elegir."}</p>
             <div className="flex flex-col gap-2.5">
               {(e.orden ?? carta.opciones.map((_, i) => i)).map((i) => {
                 const op = carta.opciones[i];
@@ -168,6 +159,9 @@ function Carta({ juego, hechas }) {
             </div>
             <p className="text-[15px] leading-relaxed">{r.msg}</p>
             {r.cubrio && <p className="text-[13px] flex items-center gap-2"><ShieldCheck size={16} className="text-[#4ADE80] shrink-0" />Tu seguro cubrió dos tercios.</p>}
+            {leccion && <p className="text-[14px] text-muted">Lo viste en “{leccion.titulo}”.</p>}
+            {e.decisiones > 0 && <p className="text-[14px] font-semibold">Llevas {e.buenas} de {e.decisiones} buenas decisiones.{e.origen === "oportunidad" && " La próxima oportunidad llega en unas horas."}</p>}
+            {leccion && r.bien === false && onRepasar && <button onClick={() => { cambiar((x) => cerrarCarta(x, hechas)); onRepasar(leccion); }} className="min-h-12 rounded-chip bg-bg border-2 border-border font-bold">Repasar esa lección</button>}
             <button onClick={() => cambiar((x) => cerrarCarta(x, hechas))} className="min-h-12 rounded-chip bg-accent text-black font-bold active:scale-[0.98] transition-transform">Seguir</button>
           </>
         )}

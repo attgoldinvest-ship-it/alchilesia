@@ -72,7 +72,7 @@ const TEORIA_TM_B1_U1_U2 = {
     "ejemplo": "Dos personas ahorran $1,000/mes a 8% anual. Una empieza a los 25 y aporta 10 años (luego deja crecer sin tocarlo). La otra empieza a los 35 y aporta 30 años seguidos. A los 65, la primera —que metió MENOS dinero de su bolsillo— casi siempre termina con más, solo por los años extra de crecimiento al principio.",
     "error": "Pensar que el interés compuesto 'solo importa para los ricos' o para montos grandes. En realidad importa más entre más joven empiezas, sin importar cuánto metas cada mes — el tiempo hace el trabajo pesado, no el monto inicial.",
     "contexto": "Cualquier instrumento con rendimiento compuesto (CETES reinvertidos, un fondo de inversión, una Afore) aprovecha este efecto solo si no retiras las ganancias en el camino — 'dejarlo crecer' sin tocarlo es parte de la estrategia, no solo paciencia.",
-    "haz": "Abre Portafolio, Simulador, y prueba $500 al mes por 10 y por 20 años. Compara."
+    "haz": "Vuelve a la calculadora de esta lección y prueba $500 al mes por 10 y por 20 años. Compara."
   },
   "tm_u2l3": {
     "titulo": "Diversificar: no todos los huevos en una canasta",

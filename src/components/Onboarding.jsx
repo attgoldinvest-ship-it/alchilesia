@@ -2,21 +2,22 @@
 import { useEffect, useState } from "react";
 import { Flame, Heart, Utensils } from "lucide-react";
 import Mascota from "./Mascota";
+import { ListaMeta, OpcionesMeta } from "./Meta";
 
-// Intro al crear la cuenta: tres pantallas donde la persona hace algo en cada una.
+// Intro al crear la cuenta: cuatro pantallas donde la persona hace algo en cada una.
 // Las reglas completas viven en Ayuda.
 const TOTAL = 100000;
 
-export default function Onboarding({ onTerminar }) {
+export default function Onboarding({ meta, onMeta, onTerminar }) {
   const [i, setI] = useState(0);
-  const sigue = () => (i === 2 ? onTerminar() : setI(i + 1));
-  const Pantalla = [Encoge, Vidas, Dinero][i];
+  const sigue = () => (i === 3 ? onTerminar() : setI(i + 1));
+  const Pantalla = [Encoge, Meta, Vidas, Dinero][i];
   return (
     <div className="fixed inset-0 z-50 bg-bg flex flex-col" style={{ paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
-      <div className="flex gap-1.5 px-6 pt-5 max-w-[440px] w-full mx-auto shrink-0" role="img" aria-label={`Pantalla ${i + 1} de 3`}>
-        {[0, 1, 2].map((n) => <span key={n} className={`flex-1 h-1.5 rounded-full transition-colors duration-500 ${n <= i ? "bg-accent" : "bg-surface"}`} />)}
+      <div className="flex gap-1.5 px-6 pt-5 max-w-[440px] w-full mx-auto shrink-0" role="img" aria-label={`Pantalla ${i + 1} de 4`}>
+        {[0, 1, 2, 3].map((n) => <span key={n} className={`flex-1 h-1.5 rounded-full transition-colors duration-500 ${n <= i ? "bg-accent" : "bg-surface"}`} />)}
       </div>
-      <Pantalla key={i} onSigue={sigue} />
+      <Pantalla key={i} onSigue={sigue} meta={meta} onMeta={onMeta} />
     </div>
   );
 }
@@ -66,7 +67,18 @@ function Encoge({ onSigue }) {
   );
 }
 
-// 2) Falla a propósito para ver cómo funcionan las vidas.
+// 2) Elige qué quiere lograr y ve qué lecciones le tocan.
+function Meta({ onSigue, meta, onMeta }) {
+  return (
+    <Marco boton={meta && <Boton onClick={onSigue}>Siguiente</Boton>}>
+      <Titulo>¿Qué quieres lograr primero?</Titulo>
+      <OpcionesMeta elegida={meta} onElegir={onMeta} />
+      {meta && <div key={meta}><p className="text-[16px] font-bold mb-3">Aquí lo vas a aprender, en lecciones de 3 minutos:</p><ListaMeta id={meta} /></div>}
+    </Marco>
+  );
+}
+
+// 3) Falla a propósito para ver cómo funcionan las vidas.
 const FALLOS = [
   ["Tienes 3 vidas", "Aquí equivocarse está bien. Compruébalo: falla una pregunta a propósito.", "Fallar a propósito"],
   ["No perdiste nada", "La primera vez te la preguntamos de nuevo. Ahora falla la misma otra vez.", "Fallar la misma"],
@@ -93,7 +105,7 @@ function Vidas({ onSigue }) {
   );
 }
 
-// 3) Recibe el dinero del portafolio.
+// 4) Recibe el dinero del portafolio.
 function Dinero({ onSigue }) {
   const [dado, setDado] = useState(false);
   const [n, setN] = useState(0);
@@ -120,7 +132,7 @@ function Dinero({ onSigue }) {
         <div className="h-3 rounded-full bg-bg overflow-hidden mt-5"><div className="h-full bg-[#4ADE80]" style={{ width: `${n / (TOTAL / 100)}%` }} /></div>
       </div>
       <p className={`text-[16px] leading-relaxed transition-opacity duration-700 ${dado ? "" : "opacity-0"}`} aria-hidden={!dado}>
-        Son pesos ficticios. Con cada lección avanza el tiempo y tú decides dónde invertir. <b>Tu meta: que tus inversiones paguen tus gastos.</b>
+        Son pesos ficticios. Con cada lección pasa un mes: te llega tu sueldo y tú decides qué hacer con lo que sobra. <b>Tu meta: que tus inversiones paguen tus gastos.</b>
       </p>
     </Marco>
   );

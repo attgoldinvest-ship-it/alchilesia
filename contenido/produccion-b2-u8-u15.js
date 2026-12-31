@@ -49,7 +49,7 @@ const TEORIA_TM_B2_U8_U15 = {
     "ejemplo": "Compras $600 de Bitcoin en spot. Baja 30% y te quedan $420. Duele, pero sigue siendo tuyo y nadie te obliga a vender.",
     "error": "Pensar que 'cripto' siempre implica apalancamiento y riesgo de liquidación — spot es exactamente igual de simple que comprar una acción en el Bloque 1, sin ninguna de esas complicaciones adicionales.",
     "contexto": "Empezar por spot antes de tocar perpetuos es un orden lógico, no una regla obligatoria — te deja familiarizarte con cómo se mueve el precio de un activo antes de añadir apalancamiento y margen a la ecuación.",
-    "haz": "Abre Portafolio, En vivo, y compra $100 ficticios de Bitcoin. Mira cómo cambian mañana."
+    "haz": "Busca el precio de Bitcoin hoy y anótalo. Míralo otra vez mañana: ¿cuánto cambió?"
   },
   "tm_u9l2": {
     "titulo": "Qué es un perpetuo (perp)",
@@ -73,7 +73,7 @@ const TEORIA_TM_B2_U8_U15 = {
     "ejemplo": "Alguien piensa que un activo está sobrevalorado y va a caer. Se pone 'short'. Si el precio efectivamente baja 15%, esa persona gana — exactamente lo opuesto de lo que le pasaría a alguien 'long' con la misma caída.",
     "error": "Ponerte 'short' pensando que funciona igual que 'vender' una posición larga — son cosas distintas: cerrar un long es salir de una apuesta al alza, abrir un short es entrar a una apuesta nueva a la baja, con su propio riesgo de liquidación si el precio sube en tu contra.",
     "contexto": "En inversión tradicional (Bloque 1), apostarle a la baja de una acción existe pero es mucho menos accesible para una persona normal (requiere pedir prestadas las acciones, entre otros pasos) — en perpetuos, long y short son igual de directos, es solo un botón distinto.",
-    "haz": "Mira un precio en Portafolio, En vivo, y di en voz alta si un long iría ganando hoy."
+    "haz": "Busca si Bitcoin subió o bajó hoy. Di en voz alta si un long iría ganando."
   },
   "tm_u9l4": {
     "titulo": "Fees: el ladrón silencioso, versión cripto",
@@ -97,7 +97,7 @@ const TEORIA_TM_B2_U8_U15 = {
     "ejemplo": "Quieres comprar un activo solo si baja a $2,800 (hoy está en $2,950). Pones una orden límite en $2,800 y te vas a dormir — si el precio la toca durante la noche, se ejecuta sola; si nunca baja hasta ahí, simplemente no se ejecuta, sin que pierdas nada por no estar pendiente.",
     "error": "Usar una orden de mercado cuando en realidad tenías tiempo de esperar tu precio — la orden de mercado prioriza velocidad, y en momentos de mucho movimiento eso puede significar ejecutarte a un precio peor del que viste en pantalla.",
     "contexto": "Stop no es un tipo de orden que se activa 'siempre a favor tuyo' como TP — se usa tanto para limitar pérdidas (stop-loss) como para entrar a una posición cuando el precio confirma un movimiento (ruptura), dependiendo de cómo la configures.",
-    "haz": "Elige un precio de En vivo y escribe a cuánto lo comprarías con una orden límite."
+    "haz": "Busca el precio de Bitcoin y escribe a cuánto lo comprarías con una orden límite."
   },
   "tm_u10l2": {
     "titulo": "Take Profit / Stop Loss",

@@ -7,7 +7,7 @@ import { cargarPortafolio, guardarPortafolio } from "./progreso";
 // así abre al instante y funciona sin internet. `mov` cuenta los cambios: gana el mayor.
 const clave = (id) => `cc_portafolio_v3_${id}`;
 const NUMEROS = ["mov", "efectivo", "deuda", "sueldo", "gastos", "bonos", "perfectas", ...RECURSOS.map((r) => r.id)];
-const sano = (g) => g?.v === 3 && NUMEROS.every((k) => Number.isFinite(g[k])) && Array.isArray(g.activos) && Array.isArray(g.tablero) && (!g.carta || !!cartaPorId(g.carta));
+const sano = (g) => g?.v === 3 && NUMEROS.every((k) => Number.isFinite(g[k])) && Array.isArray(g.activos) && Array.isArray(g.tablero) && (!g.carta || !!cartaPorId(g.carta)) && (g.reales === undefined || (Array.isArray(g.reales) && g.reales.every((a) => Number.isFinite(a.valor) && Number.isFinite(a.u))));
 
 function leer(id) {
   try {
@@ -22,10 +22,8 @@ function escribir(id, g) {
 
 export function useJuego(userId) {
   const [e, setE] = useState(null);
-  const [toast, setToast] = useState(null);
   const [antes, setAntes] = useState(null); // lo que se muestra mientras gira la ruleta
   const ref = useRef(null); // siempre el último estado: evita perder cambios entre renders
-  const timer = useRef(null);
   const subir = useRef(() => {});
 
   useEffect(() => {
@@ -70,7 +68,7 @@ export function useJuego(userId) {
     return () => {
       vivo = false;
       subir.current = () => {};
-      [espera, limite, timer.current].forEach(clearTimeout);
+      [espera, limite].forEach(clearTimeout);
       document.removeEventListener("visibilitychange", alCambiarVista);
       window.removeEventListener("online", alVolverInternet);
     };
@@ -87,15 +85,8 @@ export function useJuego(userId) {
     return ref.current;
   }, [userId]);
 
-  const alTerminarLeccion = useCallback((datos) => {
-    const n = cambiar((x) => terminarLeccion(x, datos));
-    if (!n) return;
-    setToast(n.aviso);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setToast(null), 4500);
-    return n;
-  }, [cambiar]);
+  const alTerminarLeccion = useCallback((datos) => cambiar((x) => terminarLeccion(x, datos)), [cambiar]);
 
-  const reiniciar = useCallback(() => cambiar(() => juegoNuevo()), [cambiar]);
-  return { e, visible: antes ?? e, antes, setAntes, cambiar, alTerminarLeccion, reiniciar, toast };
+  const reiniciar = useCallback(() => cambiar((x) => ({ ...juegoNuevo(), quiero: x.quiero ?? null, dia: x.dia ?? null })), [cambiar]);
+  return { e, visible: antes ?? e, antes, setAntes, cambiar, alTerminarLeccion, reiniciar };
 }

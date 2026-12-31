@@ -181,7 +181,7 @@ const TEORIA_TM_NUEVAS = {
     "dato": "Ninguna gráfica dice lo que va a pasar mañana. Quien asegure lo contrario te quiere vender algo.",
     "ejemplo": "Algo vale $100, sube 10% y luego baja 10%. No regresa a $100: queda en $99. Las bajas pesan más de lo que parecen.",
     "error": "Ver solo la última semana. Algo puede subir 20% en siete días y seguir 60% abajo de lo que valía hace un año.",
-    "contexto": "En la pestaña Portafolio, en 'En vivo', puedes ver cómo se mueven precios reales con dinero ficticio.",
+    "contexto": "A tu portafolio de práctica a veces llegan oportunidades con el precio real del día. Fíjate cuánto cambian de un día a otro.",
     "haz": "Mira la gráfica de Bitcoin de un día y luego la de cinco años. ¿Cuentan lo mismo?"
   },
   "tm_u10l6": {
@@ -193,7 +193,7 @@ const TEORIA_TM_NUEVAS = {
     "dato": "Con 1% por operación, diez errores seguidos te quitan cerca de 10%. Con 10% por operación, te quitan 65%.",
     "ejemplo": "Tienes $10,000 y aceptas perder 1%: $100. Tu Stop Loss está 5% abajo. $100 entre 0.05 son $2,000. Eso compras, no los $10,000.",
     "error": "Subir la cantidad después de perder para 'recuperarte'. Así una mala racha normal vacía la cuenta.",
-    "contexto": "Antes de usar dinero real, practica en Portafolio, en la vista 'En vivo'. Si no ganas con dinero ficticio, tampoco con el tuyo.",
+    "contexto": "Antes de usar dinero real, practica con las oportunidades que llegan a tu portafolio. Si no ganas con dinero ficticio, tampoco con el tuyo.",
     "haz": "Calcula 1% de lo que tendrías para operar. Eso es lo más que perderías cada vez."
   }
 };

@@ -3,14 +3,21 @@
 import { CARTAS } from "../data/cartas.js";
 
 export const SALDO_INICIAL = 100000;
-export const MESES_POR_LECCION = 2; // cada lección terminada avanza el tiempo del portafolio
 export const LECCIONES_POR_GIRO = 3;
 export const BONO_POR_NUMERO = 5000; // la ruleta paga su número × esto
-export const PREMIO_LECCION = 3000;
-export const COSTO_ERROR = 500;
 export const PASO_MOVER = 5000;
 const TASA_DEUDA = 0.45;
 const PROB_SORPRESA = 0.22;
+const PROB_OPORTUNIDAD = 0.5; // al terminar una lección; si no, llega sola a las 4–10 horas
+const TIPOS_OPORTUNIDAD = ["negocio", "propiedad", "ahorro", "mercado", "cripto", "oportunidad"];
+
+// Oportunidades con el precio real del día. Se abren con la lección que explica ese tipo de inversión.
+export const REALES = [
+  { id: "SPYx/USD", nombre: "S&P 500", nota: "Las 500 empresas más grandes de Estados Unidos, juntas", leccion: "tm_u3l2" },
+  { id: "NVDAx/USD", nombre: "NVIDIA", nota: "Una sola empresa: hace chips para computadoras", leccion: "tm_u3l3" },
+  { id: "BTC/USD", nombre: "Bitcoin", nota: "La moneda digital más conocida", leccion: "tm_u7l6" },
+  { id: "ETH/USD", nombre: "Ethereum", nota: "La segunda moneda digital más grande", leccion: "tm_u7l6" },
+];
 
 // Se desbloquean al terminar la lección que los explica. tasa = ejemplo por año, no una promesa.
 export const RECURSOS = [
@@ -53,7 +60,8 @@ export function juegoNuevo(azar = Math.random) {
     efectivo: SALDO_INICIAL, ...Object.fromEntries(CUENTAS.map((k) => [k, 0])), activos: [], deuda: 0,
     sueldo: 14000, gastos: 9000, seguro: false,
     buenas: 0, decisiones: 0, usadas: [], carta: null, orden: null, origen: null, resultado: null,
-    aviso: null, libre: false, festejado: false,
+    libre: false, festejado: false,
+    quiero: null, dia: null, meses: 0, nomina: null, ultima: null, reales: [], real: null, proxOpo: 0,
   };
 }
 
@@ -64,7 +72,8 @@ export const interesDeuda = (e) => Math.round((e.deuda * TASA_DEUDA) / 12);
 // Lo que te queda cada mes: entradas menos gastos e intereses de tus deudas.
 export const flujoMes = (e) => e.sueldo + rentaActivos(e) + interesDe(e, RECURSOS.find((r) => r.renta)) - e.gastos - interesDeuda(e);
 export const esLibre = (e) => pasivo(e) - interesDeuda(e) >= e.gastos;
-export const patrimonio = (e) => e.efectivo + CUENTAS.reduce((s, k) => s + e[k], 0) - e.deuda + e.activos.reduce((s, a) => s + a.valor - a.debe, 0);
+export const valorReales = (e) => (e.reales || []).reduce((s, a) => s + a.valor, 0);
+export const patrimonio = (e) => e.efectivo + valorReales(e) + CUENTAS.reduce((s, k) => s + e[k], 0) - e.deuda + e.activos.reduce((s, a) => s + a.valor - a.debe, 0);
 export const quebro = (e) => patrimonio(e) < -50000;
 
 // Un gasto sale de efectivo → ahorro → CETES → bolsa → …; lo que falte se vuelve deuda.
@@ -102,7 +111,7 @@ function aplicar(e, ef) {
 }
 
 function repartir(n, candidatas, origen, azar) {
-  const validas = candidatas.filter((c) => !c.si || c.si(n));
+  const validas = candidatas.filter((c) => (!c.si || c.si(n)) && !n.unicas?.includes(c.id));
   const nuevas = validas.filter((c) => !n.usadas.includes(c.id));
   const mazo = nuevas.length ? nuevas : validas;
   if (!mazo.length) return n;
@@ -131,7 +140,7 @@ export function girar(e, { leccionId = null, hechas = new Set() } = {}, azar = M
   const cae = RULETA.find((r) => (acum += r.grados) > angulo) || RULETA[RULETA.length - 1];
   const numero = typeof cae.id === "number" ? cae.id : 0;
   const giro = { id: cae.id, bono: numero * BONO_POR_NUMERO, angulo, vueltas: 5 + Math.floor(azar() * 5), ms: Math.round(2800 + azar() * 2600) };
-  let n = { ...e, bonos: e.bonos - 1, giros: e.giros + 1, efectivo: e.efectivo + giro.bono };
+  let n = { ...e, premio: giro.bono, bonos: e.bonos - 1, giros: e.giros + 1, efectivo: e.efectivo + giro.bono };
   const vistas = leccionId ? new Set([...hechas, leccionId]) : hechas;
   const de = (f) => CARTAS.filter((c) => f(c) && permitida(c, vistas) && (!c.si || c.si(n)));
   if (!numero) return { e: repartir(n, de((c) => c.tipo === cae.id), "tablero", azar), giro };
@@ -161,6 +170,8 @@ export function elegir(e, indice, azar = Math.random) {
   }
   const n = aplicar(e, salida.efecto);
   const ef = salida.efecto;
+  // Lo que cambia el sueldo o los gastos para siempre se toma una sola vez.
+  if (ef.sueldo || ef.gastos) n.unicas = [...(e.unicas || []), e.carta];
   n.resultado = {
     bien: op.bien, msg: salida.msg, cambio: patrimonio(n) - patrimonio(e),
     pasivo: pasivo(n) - pasivo(e), gastos: n.gastos - e.gastos, sueldo: n.sueldo - e.sueldo,
@@ -176,7 +187,8 @@ export function elegir(e, indice, azar = Math.random) {
 
 export function cerrarCarta(e, hechas = new Set(), azar = Math.random) {
   if (!e.resultado) return e;
-  const n = { ...e, carta: null, orden: null, origen: null, resultado: null, aviso: null };
+  const n = { ...e, carta: null, orden: null, origen: null, resultado: null, premio: 0 };
+  if (e.origen === "oportunidad") return { ...n, proxOpo: siguienteOportunidad(azar) };
   // De repente: a veces sale otra sin haber caído en ella. Nunca dos sorpresas seguidas.
   if (e.origen !== "sorpresa" && !quebro(n) && azar() < PROB_SORPRESA) {
     return repartir(n, ((t) => CARTAS.filter((c) => c.tipo === t && permitida(c, hechas)))(azar() < 0.7 ? "trampa" : "suerte"), "sorpresa", azar);
@@ -184,35 +196,105 @@ export function cerrarCarta(e, hechas = new Set(), azar = Math.random) {
   return n;
 }
 
-// Pasa el tiempo en el portafolio (supuestos de ejemplo, no pronósticos).
-function avanzar(e, meses, azar) {
-  const n = { ...e, activos: e.activos.map((a) => ({ ...a, debe: Math.round(a.debe * (1 - 0.0033 * meses)) })) };
-  const flujo = flujoMes(e) * meses;
-  for (const r of RECURSOS) if (r.tasa && !r.renta) n[r.id] += interesDe(e, r) * meses;
-  const cripto = 0.76 + azar() * 0.51; // −24% a +27%
-  n.fondo = Math.round(n.fondo * (0.94 + azar() * 0.15)); // −6% a +9%
-  n.inmuebles = Math.round(n.inmuebles * (0.98 + azar() * 0.05));
-  n.cripto = Math.round(n.cripto * cripto);
-  n.staking = Math.round(n.staking * cripto);
-  if (flujo >= 0) n.efectivo += flujo;
-  else pagar(n, -flujo);
+// ── El mes ──
+const hoy = () => new Date().toLocaleDateString("en-CA"); // fecha del celular, AAAA-MM-DD
+// Con el curso terminado ya no hay lecciones que muevan el tiempo: pasa un mes cada día que entra,
+// y cada 3 días gana un giro.
+export const mesDelDia = (e) => (e.dia === hoy() || e.nomina || e.carta || quebro(e) ? e : terminarLeccion(e, { correctas: 1, total: 1 }));
+// Cada lección terminada = 1 mes. Entra el sueldo, salen los gastos y las inversiones se mueven
+// (supuestos de ejemplo, no pronósticos). Lo que sobra queda en efectivo y la persona decide dónde ponerlo.
+// `leccionId` dice si además se abrió una inversión. Cada 3 lecciones perfectas se gana un giro.
+export function terminarLeccion(e, { leccionId = null, correctas, total }, azar = Math.random) {
+  const n = { ...e, activos: e.activos.map((a) => ({ ...a, debe: Math.round(a.debe * (1 - 0.0033)) })) };
+  const cripto = 0.83 + azar() * 0.355; // −17% a +18.5%
+  const por = { fondo: 0.96 + azar() * 0.095, inmuebles: 0.99 + azar() * 0.025, cripto, staking: cripto };
+  for (const r of RECURSOS) n[r.id] = Math.round((e[r.id] + (r.tasa && !r.renta ? interesDe(e, r) : 0)) * (por[r.id] ?? 1));
+  const movio = RECURSOS.filter((r) => n[r.id] !== e[r.id]).map((r) => ({ id: r.id, cambio: n[r.id] - e[r.id] }));
+  const sobra = flujoMes(e);
+  if (sobra >= 0) n.efectivo += sobra;
+  else pagar(n, -sobra);
+
+  const perfecta = correctas >= total;
+  if (perfecta) n.perfectas += 1;
+  const giro = perfecta && n.perfectas % LECCIONES_POR_GIRO === 0;
+  if (giro) n.bonos += 1;
+  else if (azar() < PROB_OPORTUNIDAD) n.proxOpo = 0;
+  n.meses = (e.meses || 0) + 1;
+  n.dia = hoy();
+  n.nomina = {
+    mes: n.meses, sueldo: e.sueldo, rentas: rentaActivos(e) + interesDe(e, RECURSOS.find((r) => r.renta)), gastos: e.gastos, intereses: interesDeuda(e),
+    sobra, movio, abre: RECURSOS.find((r) => r.leccion === leccionId)?.id ?? null, destino: null,
+  };
+  n.libre = esLibre(n);
   return n;
 }
 
-// El curso mueve el portafolio: cada lección terminada = MESES_POR_LECCION meses. Perfecta suma premio; cada error resta.
-// Cada 3 perfectas se gana un giro. `leccionId` dice si además se abrió una inversión.
-export function terminarLeccion(e, { leccionId = null, correctas, total }, azar = Math.random) {
-  const errores = Math.max(0, total - correctas);
-  const n = avanzar(e, MESES_POR_LECCION, azar);
-  if (errores) pagar(n, COSTO_ERROR * errores);
-  else {
-    n.efectivo += PREMIO_LECCION;
-    n.perfectas += 1;
-  }
-  if (!errores && n.perfectas % LECCIONES_POR_GIRO === 0) n.bonos += 1;
+// Dónde puede ir lo que sobró: solo lo que ya aprendió. "gusto" = se gasta.
+export const destinosNomina = (e, hechas) => [
+  ...(e.deuda > 0 ? ["deuda"] : []),
+  ...RECURSOS.filter((r) => abierto(r.id, hechas) || r.id === e.nomina?.abre).map((r) => r.id),
+  "efectivo", "gusto",
+];
+export function decidirNomina(e, destino) {
+  if (!e.nomina || e.nomina.destino) return e;
+  const monto = Math.max(0, Math.min(e.nomina.sobra, e.efectivo, destino === "deuda" ? e.deuda : Infinity));
+  const n = { ...e, ultima: destino, nomina: { ...e.nomina, destino, monto } };
+  if (destino !== "efectivo") n.efectivo -= monto;
+  if (destino === "deuda") n.deuda -= monto;
+  else if (CUENTAS.includes(destino)) n[destino] += monto;
   n.libre = esLibre(n);
-  n.aviso = { errores, cambio: patrimonio(n) - patrimonio(e), abre: RECURSOS.find((r) => r.leccion === leccionId)?.nombre ?? null };
   return n;
+}
+export const cerrarNomina = (e) => (e.nomina ? { ...e, nomina: null } : e);
+
+// ── Oportunidades ──
+// Llegan al azar y solo de temas que ya se vieron. Unas son casos escritos; otras usan el precio real del día.
+const siguienteOportunidad = (azar) => Date.now() + (4 + azar() * 6) * 3600000;
+function casosPara(e, hechas) {
+  const tiene = new Set(e.activos.map((a) => a.nombre));
+  return CARTAS.filter((c) => TIPOS_OPORTUNIDAD.includes(c.tipo) && permitida(c, hechas) && (!c.si || c.si(e)) && !e.unicas?.includes(c.id) && !efectosDe(c).some((ef) => ef.activo && tiene.has(ef.activo.nombre)));
+}
+export const realesPara = (hechas) => REALES.filter((r) => hechas.has(r.leccion));
+export const oportunidadAbierta = (e) => !!(e.carta || e.real);
+export const hayOportunidad = (e, hechas, ahora = Date.now()) => !quebro(e) && (oportunidadAbierta(e) || (ahora >= (e.proxOpo || 0) && (casosPara(e, hechas).length > 0 || realesPara(hechas).length > 0)));
+
+// Saca un caso escrito. Prefiere los que no ha visto y, de esos, los de las lecciones más recientes
+// (`hechas` viene en el orden del curso).
+export function sacarOportunidad(e, hechas, azar = Math.random) {
+  if (oportunidadAbierta(e)) return e;
+  const orden = [...hechas];
+  const casos = casosPara(e, hechas).sort((a, b) => orden.indexOf(b.leccion) - orden.indexOf(a.leccion));
+  const nuevos = casos.filter((c) => !e.usadas.includes(c.id)).slice(0, 8);
+  const n = repartir(e, nuevos.length ? nuevos : casos, "oportunidad", azar);
+  return n.carta ? n : { ...e, proxOpo: siguienteOportunidad(azar) };
+}
+// Con precio real: { id, dia, precio }.
+export const ponerReal = (e, real) => (oportunidadAbierta(e) ? e : { ...e, real });
+export function resolverReal(e, { comprar = 0, vender = false }, azar = Math.random) {
+  if (!e.real) return e;
+  const { id, precio } = e.real;
+  const lista = e.reales || [];
+  const n = { ...e, real: null, proxOpo: siguienteOportunidad(azar) };
+  const tengo = lista.find((a) => a.id === id);
+  if (vender) return tengo ? venderReal(actualizarReales(n, { [id]: precio }), id) : n;
+  const monto = Math.min(comprar, e.efectivo);
+  if (monto <= 0) return n;
+  const junto = { id, costo: (tengo?.costo || 0) + monto, u: (tengo?.u || 0) + monto / precio };
+  return { ...n, efectivo: e.efectivo - monto, reales: [...lista.filter((a) => a.id !== id), { ...junto, valor: Math.round(junto.u * precio) }] };
+}
+export function actualizarReales(e, precios) {
+  let cambio = false;
+  const reales = (e.reales || []).map((a) => {
+    const valor = precios[a.id] > 0 ? Math.round(a.u * precios[a.id]) : a.valor;
+    if (valor === a.valor) return a;
+    cambio = true;
+    return { ...a, valor };
+  });
+  return cambio ? { ...e, reales } : e;
+}
+export function venderReal(e, id) {
+  const a = (e.reales || []).find((x) => x.id === id);
+  return a ? { ...e, efectivo: e.efectivo + a.valor, reales: e.reales.filter((x) => x !== a) } : e;
 }
 export const faltanParaGiro = (e) => LECCIONES_POR_GIRO - (e.perfectas % LECCIONES_POR_GIRO);
 

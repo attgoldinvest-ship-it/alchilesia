@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Clock, Heart, HeartCrack, RotateCcw } from "lucide-react";
+import { Clock, Flame, Heart, HeartCrack, RotateCcw } from "lucide-react";
 import { tiempoRestante } from "./SinCorazones";
 
 export function Corazones({ vidas, size = 13 }) {
@@ -15,10 +15,11 @@ export function Corazones({ vidas, size = 13 }) {
 }
 
 const REGLAS = [
-  [Heart, "Fallas una pregunta", "No pierdes nada. Te la preguntamos otra vez al final."],
+  [Heart, "Fallas una pregunta", "No pierdes nada. Te decimos por qué y te la preguntamos otra vez al final, para que se te quede."],
   [HeartCrack, "Fallas la misma otra vez", "Ahí sí pierdes 1 vida."],
   [Clock, "Esperas 5 minutos", "Regresa 1 vida sola."],
   [RotateCcw, "Repasas una lección", "Recuperas 1 vida al momento."],
+  [Flame, "Haces una lección al día", "Cuidas tu racha. Repasar también cuenta."],
 ];
 
 // Se abre al tocar los corazones, en el inicio y dentro de la lección.

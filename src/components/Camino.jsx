@@ -1,5 +1,6 @@
 "use client";
 import { memo, useEffect, useMemo, useRef } from "react";
+import { LoaderPinwheel, Target } from "lucide-react";
 
 // Un solo camino continuo para TODO el curso — sin tarjetas separando
 // unidades (el usuario lo pidió explícito: "se ven separadas las cards,
@@ -50,7 +51,7 @@ function curva(puntos) {
   return d;
 }
 
-export default function Camino({ unidades, estadoDe, onSeleccionar, anchoBox = 400 }) {
+export default function Camino({ unidades, estadoDe, onSeleccionar, ruletaEn = null, metaEn = null, anchoBox = 400 }) {
   // unidades es un import estático de temario.js — nunca cambia entre
   // renders, así que esto se calcula UNA sola vez en vez de en cada
   // render del padre (ej. cada 30s por el sondeo de corazones, o cada
@@ -112,6 +113,8 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, anchoBox = 4
               estado={estadoDe(it.leccion)}
               leccion={it.leccion}
               onSeleccionar={onSeleccionar}
+              ruleta={it.leccion.id === ruletaEn}
+              meta={!!metaEn?.has(it.leccion.id)}
             />
           </div>
         )
@@ -126,7 +129,7 @@ export default function Camino({ unidades, estadoDe, onSeleccionar, anchoBox = 4
 // React se salta el re-render de un nodo si sus props son las mismas —
 // requiere que `leccion` y `onSeleccionar` tengan identidad estable entre
 // renders (vienen de un import estático y de useCallback en page.js).
-const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar }) {
+const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar, ruleta, meta }) {
   // Siempre muestra el número — decisión ya validada con el usuario en el
   // prototipo HTML ("solo números", extendido a todos los estados incluido
   // el bloqueado). El estado se comunica por color/borde, no por ícono.
@@ -143,7 +146,9 @@ const Nodo = memo(function Nodo({ estado, numero, leccion, onSeleccionar }) {
   };
 
   return (
-    <button onClick={onClick} aria-disabled={estado === "locked"} data-activa={estado === "active"} aria-label={`Lección ${numero}: ${leccion.titulo}. ${{ done: "Terminada, puedes repasarla", active: "Es la que sigue", default: "Disponible", locked: "Bloqueada" }[estado]}`} className="flex flex-col items-center gap-2">
+    <button onClick={onClick} aria-disabled={estado === "locked"} data-activa={estado === "active"} aria-label={`Lección ${numero}: ${leccion.titulo}. ${{ done: "Terminada, puedes repasarla", active: "Es la que sigue", default: "Disponible", locked: "Bloqueada" }[estado]}${ruleta ? ". Aquí puede salir la ruleta" : ""}${meta ? ". Es parte de tu meta" : ""}`} className="relative flex flex-col items-center gap-2">
+      {ruleta && <span className="absolute left-[calc(50%+34px)] top-3 flex items-center gap-1 whitespace-nowrap pl-1 pr-2.5 py-1 rounded-full bg-white text-black text-[13px] font-bold"><LoaderPinwheel size={18} />Ruleta</span>}
+      {meta && !ruleta && estado !== "done" && <span className="absolute left-[calc(50%+34px)] top-3 flex items-center gap-1 whitespace-nowrap pl-1.5 pr-2.5 py-1 rounded-full bg-surface border border-accent text-[13px] font-bold"><Target size={16} className="text-accent" />Tu meta</span>}
       <div className={`${base} ${porEstado[estado]}`}>{numero}</div>
       <div className="h-6 text-[13px] font-bold text-center">
         {estado === "active" && <span className="inline-block px-2.5 py-0.5 rounded-full bg-accent text-black animate-bounce motion-reduce:animate-none">Vas aquí</span>}

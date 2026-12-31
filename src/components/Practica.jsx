@@ -5,10 +5,12 @@ import { Bell, Heart, HeartCrack } from "lucide-react";
 import Ejercicio from "./ejercicios/Ejercicio";
 import SinCorazones from "./SinCorazones";
 import Mascota from "./Mascota";
+import { RuletaEnLeccion, RuletaResultado } from "./RuletaAvance";
 import VidasPanel, { Corazones } from "./Vidas";
 import { borrarAvance, guardarAvance, leerAvance } from "@/lib/avance";
 import SimuladorInversion, { SIMULADOR_EN } from "./SimuladorInversion";
 import { TEORIA, PREGUNTAS } from "@/data/contenido";
+import { LECCIONES_POR_GIRO } from "@/lib/juego";
 import { barajar, mezclarOpciones } from "@/lib/preguntas";
 import { guardarProgreso, sumarXp, ajustarCorazones, registrarActividad, recuperarCorazon } from "@/lib/progreso";
 import { soportaPush, notificacionesActivas, activarNotificaciones } from "@/lib/push";
@@ -44,7 +46,7 @@ function tarjetasDe(t, id) {
 // Pantalla completa de lección: teoría → preguntas (los 10 estilos) → resultado.
 // Reemplaza el "márcalo completo al tocar el nodo" de la demo anterior —
 // esto ya guarda en Supabase de verdad (progreso, xp, corazones).
-export default function Practica({ leccion, userId, repaso = false, corazones = 3, corazonPerdidoEn = null, onCerrar, onTerminada, onRepasar }) {
+export default function Practica({ leccion, userId, repaso = false, vanRuleta = null, meta = null, corazones = 3, corazonPerdidoEn = null, onCerrar, onTerminada, onRepasar }) {
   const teoria = TEORIA[leccion.id];
   // Se revuelve cada vez que se abre la lección (Practica se monta de nuevo
   // en cada intento) — así reintentar después de fallar no repite el mismo
@@ -249,6 +251,7 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
 
         {fase === "practica" && !guardando && !noGuardo && cola[idx] && (
           <>
+            {!repaso && vanRuleta !== null && <RuletaEnLeccion van={vanRuleta} perfecta={errores === 0} />}
             {previo?.fase === "practica" && idx === 0 && !cola[0].fallos && <p className="text-[15px] font-bold text-accent mb-3">Seguimos donde te quedaste</p>}
             {cola[idx].fallos > 0 && <p className="text-[15px] font-bold text-[#FF6B81] mb-3 flex items-center gap-2"><Heart size={18} fill="currentColor" className="shrink-0" />{repaso ? "Otra oportunidad" : "Esta ya la fallaste. Si fallas otra vez, pierdes 1 vida."}</p>}
             <Ejercicio
@@ -264,14 +267,16 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
         )}
 
         {fase === "resultado" && (
-          <div className="flex flex-col items-center text-center gap-4 pt-16">
-            <Mascota mood="feliz" size={100} />
+          <div className="flex flex-col items-center text-center gap-4 pt-4">
+            <Mascota mood="feliz" size={90} />
             <h1 className="text-[24px] font-[800]">{repaso ? "Repaso completado" : errores === 0 ? "¡Lección perfecta!" : "¡Lección completada!"}</h1>
             <p className="text-muted text-[15px]">
               {errores === 0 ? "Todas a la primera" : `${total - errores} de ${total} a la primera`}
               {!repaso && ` · +${errores === 0 ? 15 : 10} XP`}
             </p>
+            {meta && !repaso && <p className="text-[15px] font-bold text-accent">Te acerca a tu meta: {meta.toLowerCase()}</p>}
             {recuperada && <p className="text-[15px] font-bold text-[#FF6B81]">Recuperaste una vida. Tienes {corazonesLocal} de 3.</p>}
+            {!repaso && vanRuleta !== null && <RuletaResultado van={vanRuleta} perfecta={errores === 0} />}
             {teoria?.haz && (
               <div className="w-full rounded-card bg-accent/10 border border-accent/30 px-5 py-4 text-left">
                 <p className="text-[14px] font-bold text-accent">Hazlo hoy</p>
@@ -289,7 +294,7 @@ export default function Practica({ leccion, userId, repaso = false, corazones = 
               onClick={() => onTerminada({ correctas: total - errores, total, corazones: corazonesLocal, corazonPerdidoEn: corazonPerdidoEnLocal })}
               className="w-full py-3.5 rounded-chip font-bold mt-4 bg-accent text-black"
             >
-              Continuar
+              {!repaso && vanRuleta === LECCIONES_POR_GIRO - 1 && errores === 0 ? "Girar la ruleta" : "Continuar"}
             </button>
           </div>
         )}

@@ -2,7 +2,7 @@
 // Versión del caché subida a propósito — fuerza a los dispositivos ya
 // instalados a tomar esta versión nueva del SW (y de este archivo) en su
 // próxima apertura, en vez de seguir sirviendo una copia vieja cacheada.
-const CACHE = "cc-v5";
+const CACHE = "cc-v6";
 const PRECACHE_URLS = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {

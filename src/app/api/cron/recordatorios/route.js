@@ -3,7 +3,7 @@ import { mensajePara } from "@/lib/server/recordatorios";
 
 // Recordatorios (ver vercel.json, horas del centro de México):
 //   manana 9:00  → la lección que le toca, por su nombre
-//   tarde  14:00 → un giro sin usar, o le falta una lección para la ruleta
+//   tarde  14:00 → un giro sin usar, una oportunidad, o le falta una lección para la ruleta
 //   noche  20:00 → racha a punto de perderse
 // Nunca a quien ya terminó una lección hoy (salvo el giro). Quien lleva días
 // sin entrar recibe cada vez menos, y después de 60 días ninguno.
@@ -30,7 +30,7 @@ export async function GET(req) {
     const [perfiles, avance, juegos] = await Promise.all([
       admin.from("profiles").select("id, nombre, racha, ultima_actividad, created_at").in("id", grupo).neq("nombre", "Estudiante"),
       admin.from("progreso").select("user_id, leccion_id").in("user_id", grupo).eq("completada", true),
-      turno === "tarde" ? admin.from("portafolios").select("user_id, estado").in("user_id", grupo) : { data: [] },
+      turno !== "noche" ? admin.from("portafolios").select("user_id, estado").in("user_id", grupo) : { data: [] },
     ]);
     if (perfiles.error || avance.error) return Response.json({ error: (perfiles.error || avance.error).message, enviados }, { status: 500 });
     const n = await Promise.all(perfiles.data.map(async (u) => {

@@ -1,40 +1,40 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronDown, Lock } from "lucide-react";
-import EnVivo from "./EnVivo";
 import { Fin } from "./Juego";
 import Tip from "./Tip";
-import SimuladorInversion, { pesos } from "./SimuladorInversion";
+import { COLOR } from "./Nomina";
+import { AvisoOportunidad } from "./Oportunidad";
+import { pesos } from "./SimuladorInversion";
 import { TODAS } from "@/data/temario";
 import {
-  LECCIONES_POR_GIRO, PASO_MOVER, RECURSOS, SALDO_INICIAL, abierto, esLibre, faltanParaGiro, flujoMes, interesDe, interesDeuda,
-  mover, pasivo, patrimonio, precioVenta, quebro, rentaActivos, venderActivo,
+  LECCIONES_POR_GIRO, PASO_MOVER, REALES, RECURSOS, SALDO_INICIAL, abierto, actualizarReales, esLibre, faltanParaGiro, flujoMes, interesDe, interesDeuda,
+  mover, pasivo, patrimonio, precioVenta, quebro, rentaActivos, valorReales, venderActivo, venderReal,
 } from "@/lib/juego";
+import { leerPrecios } from "@/lib/precios";
 
-// Un color fijo por inversión (paleta validada para daltonismo sobre fondo oscuro).
-const COLOR = { efectivo: "#338ced", ahorro: "#e76624", cetes: "#00a888", fondo: "#d28e05", inmuebles: "#e24d8b", cripto: "#0aac23", staking: "#9887ef", activos: "#eb6263" };
-
-export default function Portafolio({ juego, hechas, onGirar }) {
-  const [vista, setVista] = useState("mio");
+export default function Portafolio({ juego, hechas, oportunidad, onGirar, onOportunidad }) {
   return (
     <div className="flex flex-col gap-4 pb-8">
       <h1 className="text-[24px] font-[800] tracking-[-0.03em] leading-none">Tu portafolio</h1>
-      <div className="grid grid-cols-3 gap-1 p-1 rounded-chip bg-surface border border-border">
-        {[["mio", "Mi dinero"], ["simulador", "Simulador"], ["vivo", "En vivo"]].map(([id, t]) => (
-          <button key={id} onClick={() => setVista(id)} aria-pressed={vista === id} className={`min-h-11 rounded-[12px] text-[13px] font-bold ${vista === id ? "bg-accent text-black" : "text-muted"}`}>{t}</button>
-        ))}
-      </div>
-      {vista === "mio" && <Tip id="portafolio" titulo="Tienes $100,000 ficticios">Toca un renglón para meter o sacar dinero. El tiempo avanza 2 meses con cada lección que terminas.</Tip>}
-      {vista === "simulador" && <Tip id="simulador" titulo="Prueba antes de invertir">Mueve los controles y mira cuánto tendrías con los años, y cuánto se come la inflación.</Tip>}
-      {vista === "vivo" && <Tip id="envivo" titulo="Practica con precios reales">Tienes $1,000 dólares ficticios. Compra, espera y mira si subió o bajó. No se compra nada de verdad.</Tip>}
-      {vista === "mio" ? juego.e && <MiDinero juego={juego} hechas={hechas} onGirar={onGirar} /> : vista === "vivo" ? <EnVivo /> : <SimuladorInversion />}
+      <Tip id="portafolio2" titulo="Dinero ficticio para practicar">Con cada lección pasa un mes: te llega tu sueldo y decides qué hacer con lo que sobra. Toca un renglón para mover dinero cuando quieras.</Tip>
+      {juego.e && <MiDinero juego={juego} hechas={hechas} oportunidad={oportunidad} onGirar={onGirar} onOportunidad={onOportunidad} />}
     </div>
   );
 }
 
-function MiDinero({ juego, hechas, onGirar }) {
+function MiDinero({ juego, hechas, oportunidad, onGirar, onOportunidad }) {
   const { e, cambiar } = juego;
   const [abierta, setAbierta] = useState(null); // solo una fila abierta a la vez
+  const reales = e.reales || [];
+  // Lo comprado con precio real se actualiza al entrar.
+  const ids = reales.map((a) => a.id).join();
+  useEffect(() => {
+    if (!ids) return;
+    let vivo = true;
+    leerPrecios(ids.split(",")).then((p) => vivo && cambiar((x) => actualizarReales(x, Object.fromEntries(Object.entries(p).map(([k, v]) => [k, v.precio])))));
+    return () => { vivo = false; };
+  }, [ids, cambiar]);
 
   if (quebro(e)) return <Fin e={e} triste onClick={juego.reiniciar} />;
   if (esLibre(e) && !e.festejado) return <Fin e={e} onClick={() => cambiar((x) => ({ ...x, festejado: true }))} />;
@@ -44,7 +44,7 @@ function MiDinero({ juego, hechas, onGirar }) {
   const filas = RECURSOS.filter((r) => abierto(r.id, hechas) || e[r.id] > 0);
   const cerradas = RECURSOS.filter((r) => !filas.includes(r));
   const siguiente = cerradas[0] && TODAS.find((l) => l.id === cerradas[0].leccion);
-  const partes = [["efectivo", e.efectivo], ...filas.map((r) => [r.id, e[r.id]]), ["activos", Math.max(0, valorActivos)]].filter(([, v]) => v > 0);
+  const partes = [["efectivo", e.efectivo], ...filas.map((r) => [r.id, e[r.id]]), ["activos", Math.max(0, valorActivos + valorReales(e))]].filter(([, v]) => v > 0);
   const pct = Math.max(0, Math.min(100, Math.round((pasivo(e) / e.gastos) * 100)));
 
   return (
@@ -56,11 +56,12 @@ function MiDinero({ juego, hechas, onGirar }) {
         </div>
       </section>
 
+      {oportunidad && <AvisoOportunidad onClick={onOportunidad} />}
       {e.bonos > 0 ? (
         <button onClick={onGirar} className="min-h-14 rounded-chip bg-accent text-black text-[16px] font-[800] active:scale-[0.98] transition-transform">
           {e.bonos === 1 ? "Tienes un giro: usarlo" : `Tienes ${e.bonos} giros: usar uno`}
         </button>
-      ) : <Avance e={e} />}
+      ) : <Avance e={e} diario={TODAS.every((l) => hechas.has(l.id))} />}
 
       <section className="rounded-card bg-surface border border-border px-4 py-1 divide-y divide-border">
         <Fila color={COLOR.efectivo} nombre="Efectivo" valor={pesos(e.efectivo)} />
@@ -76,6 +77,21 @@ function MiDinero({ juego, hechas, onGirar }) {
                     <Boton disabled={e[r.id] <= 0} onClick={() => cambiar((x) => mover(x, r.id, -PASO_MOVER))}>Sacar {pesos(PASO_MOVER)}</Boton>
                     <Boton disabled={e.efectivo <= 0} onClick={() => cambiar((x) => mover(x, r.id, PASO_MOVER))}>Meter {pesos(PASO_MOVER)}</Boton>
                   </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+        {reales.map((a) => {
+          const on = abierta === a.id;
+          const gana = a.valor - a.costo;
+          return (
+            <div key={a.id}>
+              <button onClick={() => setAbierta(on ? null : a.id)} aria-expanded={on} className="w-full text-left"><Fila color={COLOR.activos} nombre={REALES.find((r) => r.id === a.id)?.nombre ?? a.id} valor={pesos(a.valor)} flecha={on} /></button>
+              {on && (
+                <div className="pb-3.5 fade-in">
+                  <p className="text-[13px] text-muted mb-2.5">Con precio real. Pusiste {pesos(a.costo)}{gana === 0 ? " y vale lo mismo" : gana > 0 ? `: ganas ${pesos(gana)}` : `: pierdes ${pesos(-gana)}`}</p>
+                  <Boton onClick={() => { setAbierta(null); cambiar((x) => venderReal(x, a.id)); }}>Vender todo</Boton>
                 </div>
               )}
             </div>
@@ -129,14 +145,14 @@ function MiDinero({ juego, hechas, onGirar }) {
   );
 }
 
-function Avance({ e }) {
+function Avance({ e, diario }) {
   const faltan = faltanParaGiro(e);
   return (
     <div className="flex items-center gap-3">
       <div className="flex gap-1.5" aria-hidden="true">
         {Array.from({ length: LECCIONES_POR_GIRO }, (_, i) => <span key={i} className={`w-3 h-3 rounded-full ${i < LECCIONES_POR_GIRO - faltan ? "bg-accent" : "bg-surface border border-border"}`} />)}
       </div>
-      <p className="text-[13px] text-muted">{faltan === 1 ? "Falta 1 lección perfecta" : `Faltan ${faltan} lecciones perfectas`} para la ruleta</p>
+      <p className="text-[13px] text-muted">3 {diario ? "días que entres" : "lecciones sin fallar"} = 1 giro. Te {faltan === 1 ? "falta 1" : `faltan ${faltan}`}</p>
     </div>
   );
 }

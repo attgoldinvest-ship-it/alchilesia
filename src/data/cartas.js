@@ -6,6 +6,69 @@
 const activo = (tipo, nombre, valor, flujo, debe = 0) => ({ tipo, nombre, valor, flujo, debe });
 
 export const CARTAS = [
+  // ── Primeras lecciones: decisiones de todos los días ──
+  { id: "oferta3x2", tipo: "ahorro", leccion: "tm_u1l1", titulo: "3x2 en el súper", texto: "Arroz, frijol y papel de baño están al 3x2. Sabes que el mes que entra costarán más.", opciones: [
+    { t: "Llevar solo lo que siempre uso", bien: true, efecto: { efectivo: 350 }, msg: "Te ahorraste $350. Comprar antes lo que sí usas y no caduca le gana un poco a la inflación." },
+    { t: "Llenar el carrito, todo está en oferta", bien: false, efecto: { gasto: 1800 }, msg: "Gastaste $1,800 de más y parte se echó a perder. Una oferta de algo que no usas es un gasto." },
+    { t: "Comprar como siempre", bien: true, efecto: {}, msg: "Está bien. No todas las ofertas cambian tu mes." },
+  ]},
+  { id: "internet", tipo: "ahorro", leccion: "tm_u1l1", titulo: "Paga un año y ahorra", texto: "Tu internet cuesta $500 al mes. Si pagas el año completo hoy, te sale en $4,800.", opciones: [
+    { t: "Pagar el año con mi efectivo", bien: true, costo: 4800, efecto: { gastos: -100 }, msg: "Te sale $100 más barato al mes y no te suben el precio. Funciona porque ya tenías el dinero." },
+    { t: "Pagarlo con la tarjeta y luego veo", bien: false, efecto: { gastos: -100, deuda: 4800 }, msg: "Ahorras $100 al mes, pero la tarjeta te cobra unos $180. El descuento se lo queda el banco." },
+    { t: "Seguir pagando cada mes", bien: true, efecto: {}, msg: "Bien si no estás seguro de quedarte un año." },
+  ]},
+  { id: "viaje", tipo: "oportunidad", leccion: "tm_u1l2", titulo: "Viaje a mitad de precio", texto: "Playa por $9,000, solo este fin de semana. Podrías usar tu dinero para emergencias.", opciones: [
+    { t: "Esta vez no, y empiezo a apartar para el próximo", bien: true, efecto: {}, msg: "Habrá otra oferta. El dinero para emergencias es para eso: emergencias." },
+    { t: "Ir con mi dinero de emergencias", bien: false, efecto: { gasto: 9000, deuda: 3000 }, msg: "Al volver se descompuso el refri y tuviste que endeudarte con $3,000. Por eso ese dinero no se toca." },
+    { t: "Ir a un lugar cerca con $1,500", bien: true, costo: 1500, efecto: { efectivo: -1500 }, msg: "Descansaste sin tocar tu colchón. Disfrutar también va en el plan." },
+  ]},
+  { id: "apartado", tipo: "ahorro", leccion: "tm_u1l2", titulo: "Ahorro automático", texto: "Tu banco puede apartar dinero solo, el mismo día que te pagan.", opciones: [
+    { t: "Activarlo con $3,000", bien: true, costo: 3000, efecto: { efectivo: -3000, ahorro: 3000 }, msg: "Lo que se aparta primero no se gasta. Ya no depende de tus ganas." },
+    { t: "Mejor ahorro lo que me sobre", bien: false, efecto: { gasto: 800 }, msg: "No sobró nada: se fueron $800 en antojos. Casi nunca sobra si no lo apartas antes." },
+  ]},
+  { id: "motoreparto", tipo: "negocio", leccion: "tm_u1l3", titulo: "Moto para repartir", texto: "Con una moto podrías ganar más. Hay una sencilla de $8,000 de entrada y pagos chicos.", opciones: [
+    { t: "Hacer cuentas y tomar la sencilla", bien: true, costo: 8000, efecto: { efectivo: -8000, sueldo: 700 }, msg: "Después de pagos y gasolina te quedan $700 más al mes. Esta deuda se paga con lo que produce." },
+    { t: "La más bonita, total son pagos", bien: false, costo: 8000, efecto: { efectivo: -8000, gastos: 600 }, msg: "Los pagos cuestan más de lo que ganas: pierdes $600 al mes. El tipo de moto cambió toda la cuenta." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Bien si no tienes tiempo de repartir." },
+  ]},
+  { id: "prestamoapp", tipo: "oportunidad", leccion: "tm_u1l3", titulo: "$10,000 en cinco minutos", texto: "Una app te presta sin revisar nada. Pagas “solo” $150 al día durante 100 días.", opciones: [
+    { t: "Multiplicar antes de aceptar", bien: true, efecto: {}, msg: "$150 por 100 días son $15,000. Pagarías $5,000 de más. Multiplicar te salvó." },
+    { t: "Aceptar, $150 no es nada", bien: false, efecto: { efectivo: 10000, deuda: 15000 }, msg: "Recibiste $10,000 y debes $15,000. Los pagos chicos esconden deudas caras." },
+  ]},
+  { id: "lavadora", tipo: "ahorro", leccion: "tm_u1l6", titulo: "Se descompuso tu lavadora", texto: "Ya no tiene arreglo. Una nueva cuesta $6,000 a 6 meses sin intereses.", opciones: [
+    { t: "Comprarla y apartar $1,000 cada mes", bien: true, efecto: { gasto: 6000 }, msg: "Pagaste $6,000 exactos. Sin intereses funciona si pagas completo y a tiempo." },
+    { t: "Comprarla y pagar solo el mínimo", bien: false, efecto: { deuda: 7500 }, msg: "Al no completar el pago empezaron los intereses: ya debes $7,500 por una lavadora de $6,000." },
+  ]},
+  { id: "cashback", tipo: "ahorro", leccion: "tm_u1l6", titulo: "Tarjeta que te regresa 3%", texto: "Cada compra te devuelve 3%. No cobra anualidad.", opciones: [
+    { t: "Usarla para el súper y pagar todo cada mes", bien: true, efecto: { gastos: -120 }, msg: "Te regresa unos $120 al mes por lo que ya comprabas. Pagando completo, el banco no te cobra nada." },
+    { t: "Comprar más para que me regrese más", bien: false, efecto: { gasto: 4000 }, msg: "Gastaste $4,000 de más para recibir $120. Nadie gana gastando." },
+    { t: "No la necesito", bien: true, efecto: {}, msg: "También se vale. Menos tarjetas, menos que cuidar." },
+  ]},
+  { id: "borraburo", tipo: "oportunidad", leccion: "tm_u1l7", titulo: "“Te borramos del Buró”", texto: "Por $3,500 prometen limpiar tu historial en 24 horas.", opciones: [
+    { t: "Revisar yo mi reporte gratis", bien: true, efecto: {}, msg: "Nadie puede borrar una deuda real. Y si hay un error, la aclaración la pides tú." },
+    { t: "Pagar los $3,500", bien: false, efecto: { gasto: 3500 }, msg: "Desaparecieron con tu dinero y tus datos. Tu historial sigue igual." },
+  ]},
+  { id: "aval", tipo: "oportunidad", leccion: "tm_u1l7", titulo: "“Solo es una firma”", texto: "Tu primo pide un préstamo de $20,000 y necesita que firmes como aval.", opciones: [
+    { t: "Decir que no y ayudarle de otra forma", bien: true, efecto: {}, msg: "Le ayudaste a hacer su presupuesto. Ser aval es prometer que pagas tú si él no paga." },
+    { t: "Firmar, es familia", bien: false, efecto: { deuda: 12000 }, msg: "Dejó de pagar y el banco te cobró a ti. Debes $12,000 y tu historial también se manchó." },
+  ]},
+  { id: "feria", tipo: "negocio", leccion: "tm_u1l8", titulo: "Un puesto en la feria", texto: "El lugar cuesta $2,500 por un fin de semana. Haces unas aguas frescas buenísimas.", opciones: [
+    { t: "Hacer cuentas y poner el puesto", bien: true, costo: 2500, azar: [
+      { p: 0.7, efecto: { efectivo: 3500 }, msg: "Ganaste $3,500 después de pagar todo. Probaste una idea en dos días." },
+      { p: 0.3, efecto: { efectivo: -2000 }, msg: "Llovió y perdiste $2,000. Fue una prueba chica: por eso no dolió tanto." },
+    ]},
+    { t: "Comprar equipo de $15,000 antes de probar", bien: false, efecto: { gasto: 11000 }, msg: "Vendiste $4,000 y el equipo quedó guardado. Primero prueba, luego compra equipo." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Descansar un fin de semana también vale." },
+  ]},
+  { id: "anticipo", tipo: "negocio", leccion: "tm_u1l8", titulo: "Un cliente con prisa", texto: "Te pide un trabajo de $6,000 para el viernes. Dice que te paga “cuando quede”.", opciones: [
+    { t: "Pedir la mitad por adelantado", bien: true, efecto: { efectivo: 6000 }, msg: "Aceptó y te pagó completo. Un cliente serio entiende el anticipo." },
+    { t: "Empezar ya, se ve buena persona", bien: false, efecto: { gasto: 1200 }, msg: "Pusiste $1,200 de material y nunca pagó. El anticipo te protege." },
+  ]},
+  { id: "boda", tipo: "ahorro", leccion: "tm_u1l4", si: (e) => e.efectivo >= 10000, titulo: "Dinero con fecha", texto: "Tienes $10,000 para la boda de tu hermana, que es en seis meses. ¿Dónde los guardas?", opciones: [
+    { t: "En mi cuenta de ahorro", bien: true, costo: 10000, efecto: { efectivo: -10000, ahorro: 10000 }, msg: "Estarán completos cuando los necesites. Para fechas cercanas, lo seguro." },
+    { t: "En algo que suba rápido", bien: false, costo: 10000, efecto: { efectivo: -3000 }, msg: "Bajó 30% justo antes de la boda. Con seis meses no hay tiempo de esperar a que se recupere." },
+  ]},
+
   // ── Negocios ──
   { id: "tortas", tipo: "negocio", leccion: "tm_u2l1", titulo: "El puesto de Lupita", texto: "Lupita amplía su puesto de tortas y busca socio. Te enseña sus cuentas de un año. Pide $30,000.", opciones: [
     { t: "Revisar cuentas y entrar con $30,000", bien: true, costo: 30000, azar: [
@@ -25,7 +88,54 @@ export const CARTAS = [
     { t: "Ahora no", bien: true, efecto: {}, msg: "Está bien. Ten a la vista que ganar más ayuda tanto como gastar menos." },
   ]},
 
+  { id: "garaje", tipo: "negocio", leccion: "tm_u1l5", titulo: "Vender lo que no usas", texto: "Tienes una bici y una consola guardadas. Alguien te ofrece $4,000 por las dos.", opciones: [
+    { t: "Entregarlas en un lugar público y cobrar ahí", bien: true, efecto: { efectivo: 4000 }, msg: "Ganaste $4,000 con cosas que no usabas. Cobrar al entregar te protege." },
+    { t: "Mandarlas con la foto de su transferencia", bien: false, efecto: {}, msg: "La foto era falsa y ya no las recuperaste. Una foto no es un pago: revisa que el dinero esté en tu cuenta." },
+    { t: "Quedármelas", bien: true, efecto: {}, msg: "Se vale. Si en un año no las usas, vuelve a pensarlo." },
+  ]},
+  { id: "clases", tipo: "negocio", leccion: "tm_u1l8", titulo: "Dar clases los sábados", texto: "Dos vecinos quieren que les enseñes algo que sabes hacer. Necesitas $1,500 de material.", opciones: [
+    { t: "Probar con esos dos alumnos", bien: true, costo: 1500, efecto: { efectivo: -1500, sueldo: 800 }, msg: "Te quedan $800 más al mes. Empezaste chico y con clientes seguros." },
+    { t: "Rentar un salón antes de tener más alumnos", bien: false, efecto: { gasto: 12000, sueldo: 800 }, msg: "Pagaste $12,000 y siguen siendo dos alumnos. Primero los clientes, luego el local." },
+    { t: "No tengo tiempo", bien: true, efecto: {}, msg: "Está bien. Tu descanso también cuenta." },
+  ]},
+  { id: "mayoreo", tipo: "negocio", leccion: "tm_u2l1", titulo: "Mochilas para el regreso a clases", texto: "Puedes comprar mochilas al mayoreo en $8,000 y venderlas en tu colonia.", opciones: [
+    { t: "Preguntar precios y comprar $8,000", bien: true, costo: 8000, azar: [
+      { p: 0.7, efecto: { efectivo: 3200 }, msg: "Las vendiste todas y ganaste $3,200. Hiciste cuentas antes de comprar." },
+      { p: 0.3, efecto: { efectivo: -2400 }, msg: "Sobraron varias y perdiste $2,400. Como metiste poco, no te afectó mucho." },
+    ]},
+    { t: "Pedir $40,000 prestados para ganar más", bien: false, efecto: { deuda: 40000, efectivo: 26000 }, msg: "Vendiste solo una parte: juntaste $26,000 y debes $40,000. Con deuda, un error se hace más grande." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Bien si no conoces a quién venderle." },
+  ]},
+  { id: "dulces", tipo: "negocio", leccion: "tm_u2l1", titulo: "Dos máquinas de dulces", texto: "Venden dos máquinas ya colocadas en $18,000. El dueño dice que “se venden solas”.", opciones: [
+    { t: "Ver sus ventas de tres meses y comprarlas", bien: true, costo: 18000, efecto: { efectivo: -18000, activo: activo("negocio", "Máquinas de dulces", 18000, 480) }, msg: "Te dejan $480 al mes después de surtirlas. Lo comprobaste antes de pagar." },
+    { t: "Creerle y pagar hoy", bien: false, costo: 18000, efecto: { efectivo: -18000, activo: activo("negocio", "Máquinas de dulces", 9000, 120) }, msg: "Estaban en un lugar sin gente: dejan $120 al mes y valen la mitad. Pide pruebas, no promesas." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Decir que no también es una decisión." },
+  ]},
+  { id: "tiendalinea", tipo: "negocio", leccion: "tm_u5l4", titulo: "Tienda en línea ya armada", texto: "“Vende $80,000 al mes”. La traspasan en $25,000.", opciones: [
+    { t: "Preguntar cuánto queda después de gastos", bien: true, efecto: {}, msg: "Vendía $80,000, pero gastaba $81,000. Vender mucho no es lo mismo que ganar." },
+    { t: "Comprarla por esas ventas", bien: false, costo: 25000, efecto: { efectivo: -25000, activo: activo("negocio", "Tienda en línea", 6000, 0) }, msg: "Se vende mucho y no queda nada. Siempre pregunta por la ganancia, no por las ventas." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Si no entiendes de dónde sale la ganancia, mejor no." },
+  ]},
+  { id: "taller", tipo: "negocio", leccion: "tm_u6l1", titulo: "El taller de motos de Beto", texto: "Beto tiene clientes de sobra y le falta herramienta. Busca socio con $50,000.", opciones: [
+    { t: "Entrar con contrato y cuentas cada mes", bien: true, costo: 50000, azar: [
+      { p: 0.8, efecto: { efectivo: -50000, activo: activo("negocio", "Taller de Beto", 50000, 1350) }, msg: "Te deja $1,350 al mes. El contrato dice cuánto te toca y cuándo." },
+      { p: 0.2, efecto: { efectivo: -20000 }, msg: "Beto se cambió de ciudad. Por el contrato recuperaste $30,000. Sin él, habrías perdido todo." },
+    ]},
+    { t: "Entrar de palabra, Beto es buena gente", bien: false, costo: 50000, efecto: { efectivo: -50000, activo: activo("negocio", "Taller de Beto", 20000, 300) }, msg: "Nunca quedó claro cuánto te tocaba: te da $300 al mes. El contrato también cuida la amistad." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "$50,000 en un solo negocio es mucho si apenas empiezas." },
+  ]},
+
   // ── Propiedades ──
+  { id: "cuartolibre", tipo: "propiedad", leccion: "tm_u3l7", titulo: "Un cuarto que no usas", texto: "En tu casa sobra un cuarto. Arreglarlo cuesta $6,000 y una estudiante quiere rentarlo.", opciones: [
+    { t: "Arreglarlo y firmar un contrato sencillo", bien: true, costo: 6000, efecto: { efectivo: -6000, sueldo: 900 }, msg: "Recibes $900 más al mes, ya descontando luz y agua. Usaste algo que ya tenías." },
+    { t: "Rentarlo hoy sin contrato", bien: false, efecto: { gasto: 4000 }, msg: "Se fue sin avisar y dejó $4,000 en recibos. Un contrato de una hoja lo evitaba." },
+    { t: "Prefiero mi espacio", bien: true, efecto: {}, msg: "También se vale. No todo se mide en dinero." },
+  ]},
+  { id: "local", tipo: "propiedad", leccion: "tm_u6l3", titulo: "Local con crédito", texto: "Cuesta $600,000. Das $120,000 y el banco presta lo demás. Ya tiene un inquilino.", opciones: [
+    { t: "Revisar escrituras y contrato, y comprar", bien: true, costo: 120000, efecto: { efectivo: -120000, activo: activo("propiedad", "Local", 600000, 2000, 480000) }, msg: "Después de pagarle al banco te quedan $2,000 al mes. La renta paga el crédito." },
+    { t: "Contar con que siempre estará rentado", bien: false, costo: 120000, efecto: { efectivo: -132000, activo: activo("propiedad", "Local", 600000, 1400, 480000) }, msg: "Estuvo vacío dos meses y pagaste el crédito tú. Un local también tiene meses malos." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Bien si te quedabas sin dinero para emergencias." },
+  ]},
   { id: "cuarto", tipo: "propiedad", leccion: "tm_u3l4", titulo: "Cuarto para rentar", texto: "Tu tía vende un cuarto con entrada propia en $60,000. Se renta fácil.", opciones: [
     { t: "Comprarlo con papeles revisados", bien: true, costo: 60000, efecto: { efectivo: -60000, activo: activo("propiedad", "Cuarto", 60000, 750) }, msg: "Te deja $750 al mes. Ojo: si necesitas ese dinero, no se vende de un día para otro." },
     { t: "Pagarlo sin ver escrituras, “es familia”", bien: false, costo: 60000, efecto: { efectivo: -60000, activo: activo("propiedad", "Cuarto en pleito", 35000, 0) }, msg: "Había otro heredero. No puedes rentarlo y vale menos. Los papeles se revisan también con la familia." },
@@ -50,6 +160,21 @@ export const CARTAS = [
   ]},
 
   // ── CETES / ahorro ──
+  { id: "plan", tipo: "ahorro", leccion: "tm_u1l5", titulo: "Tu plan de celular", texto: "Pagas por 40 GB y usas 8. Hay un plan que cuesta $250 menos.", opciones: [
+    { t: "Cambiarme", bien: true, efecto: { gastos: -250 }, msg: "Gastas $250 menos cada mes sin perder nada que usaras." },
+    { t: "Cambiarme y estrenar celular a pagos", bien: false, efecto: { gastos: 150 }, msg: "Con el equipo pagas $150 más que antes. El ahorro se fue en la mensualidad." },
+    { t: "Dejarlo así", bien: false, efecto: {}, msg: "Son $3,000 al año por gigas que no usas." },
+  ]},
+  { id: "cuentapaga", tipo: "ahorro", leccion: "tm_u19l1", titulo: "Una cuenta que paga más", texto: "Una financiera ofrece más intereses que tu banco por guardar ahí tu ahorro.", opciones: [
+    { t: "Revisar que tenga seguro y pasar $10,000", bien: true, costo: 10000, efecto: { efectivo: -10000, ahorro: 10000 }, msg: "Está registrada y tu ahorro tiene un seguro con límite. Eso se revisa antes que los intereses." },
+    { t: "Irme con la que promete 40% al año", bien: false, costo: 10000, efecto: { efectivo: -10000 }, msg: "No estaba registrada y cerró. Si paga demasiado, pregúntate por qué." },
+    { t: "Quedarme donde estoy", bien: true, efecto: {}, msg: "Está bien si ya comparaste." },
+  ]},
+  { id: "solar", tipo: "ahorro", leccion: "tm_u6l1", titulo: "Calentador solar", texto: "Cuesta $9,000 instalado y baja tu gasto de gas $250 al mes.", opciones: [
+    { t: "Hacer la cuenta y comprarlo", bien: true, costo: 9000, efecto: { efectivo: -9000, gastos: -250 }, msg: "Se paga solo en 3 años y luego todo es ahorro. Gastar menos también es ganar." },
+    { t: "Pagarlo con la tarjeta, poco a poco", bien: false, efecto: { deuda: 9000, gastos: -250 }, msg: "Ahorras $250 de gas, pero la tarjeta te cobra unos $340 al mes de intereses." },
+    { t: "Pasar", bien: true, efecto: {}, msg: "Bien si rentas o piensas mudarte pronto." },
+  ]},
   { id: "cetes", tipo: "ahorro", leccion: "tm_u3l1", titulo: "Ventanilla de CETES", texto: "Le prestas al gobierno y te paga intereses. De lo más seguro, pero rinde poco.", opciones: [
     { t: "Meter $10,000", bien: true, costo: 10000, efecto: { efectivo: -10000, cetes: 10000 }, msg: "Ganan unos $58 al mes. Poquito, pero seguro y constante." },
     { t: "Meter $30,000", bien: true, costo: 30000, efecto: { efectivo: -30000, cetes: 30000 }, msg: "Ganan unos $175 al mes, y en un robo no te los pueden quitar de la casa." },
@@ -73,6 +198,15 @@ export const CARTAS = [
   ]},
 
   // ── Bolsa ──
+  { id: "dividendo", tipo: "mercado", leccion: "tm_u3l6", titulo: "Una acción que paga 15%", texto: "Reparte 15% al año en dividendos. Las demás pagan 3%.", opciones: [
+    { t: "Investigar por qué paga tanto", bien: true, efecto: {}, msg: "Su precio había caído a la mitad: por eso el porcentaje se ve tan alto. Al mes siguiente dejó de pagar." },
+    { t: "Meter $20,000 antes de que se acabe", bien: false, costo: 20000, efecto: { efectivo: -20000, fondo: 13000 }, msg: "Bajó 35% y ya no paga. Un porcentaje muy alto suele ser una alerta." },
+    { t: "Mejor $20,000 en un fondo con muchas", bien: true, costo: 20000, efecto: { efectivo: -20000, fondo: 20000 }, msg: "Si una deja de pagar, las demás siguen. No dependes de una sola." },
+  ]},
+  { id: "fondocaro", tipo: "mercado", leccion: "tm_u4l2", si: (e) => e.fondo > 0, titulo: "Dos fondos casi iguales", texto: "Tienen las mismas empresas. Uno cobra 3% al año y el otro 0.3%. Estás en el caro.", opciones: [
+    { t: "Pasarme al barato", bien: true, efecto: { fondoPct: 0.027 }, msg: "Por cada $100,000 te ahorras $2,700 al año. Es de lo poco que sí puedes controlar." },
+    { t: "Quedarme, por algo es más caro", bien: false, efecto: {}, msg: "Tienen lo mismo adentro. Pagar más no te da más." },
+  ]},
   { id: "canasta", tipo: "mercado", leccion: "tm_u3l2", titulo: "500 empresas en una canasta", texto: "Con un fondo compras un pedacito de muchas empresas. Sube y baja.", opciones: [
     { t: "Meter $15,000", bien: true, costo: 15000, efecto: { efectivo: -15000, fondo: 15000 }, msg: "Repartiste el riesgo entre muchas empresas. Eso es diversificar." },
     { t: "$15,000 a una sola empresa de moda", bien: false, costo: 15000, azar: [
@@ -191,6 +325,23 @@ export const CARTAS = [
     ]},
     { t: "Hacer mi propia tanda en CETES", bien: true, costo: 10000, efecto: { efectivo: -10000, cetes: 10000 }, msg: "Juntas igual, ganas intereses y no dependes de otros." },
     { t: "Pasar", bien: true, efecto: {}, msg: "El riesgo era que alguien no pagara." },
+  ]},
+
+  { id: "prestamo", tipo: "oportunidad", leccion: "tm_u2l1", titulo: "Tu compadre te pide prestado", texto: "Quiere $15,000 y promete regresarte $18,000 en un mes.", opciones: [
+    { t: "Prestarle solo $3,000, por escrito", bien: true, costo: 3000, azar: [
+      { p: 0.6, efecto: { efectivo: 300 }, msg: "Te pagó con $300 de más. Prestaste lo que podías perder." },
+      { p: 0.4, efecto: { efectivo: -3000 }, msg: "No te pagó. Dolió poco porque fue lo que podías perder." },
+    ]},
+    { t: "Darle los $15,000 de palabra", bien: false, costo: 15000, efecto: { efectivo: -15000 }, msg: "Pasaron tres meses y ya no contesta. Ganar 20% en un mes es una promesa, no un plan." },
+    { t: "Decirle que no puedo", bien: true, efecto: {}, msg: "Decir que no a tiempo también cuida la amistad." },
+  ]},
+  { id: "regalo", tipo: "cripto", leccion: "tm_u7l9", titulo: "Monedas gratis", texto: "Una página te regala $5,000 en cripto. Solo tienes que conectar tu cartera y firmar.", opciones: [
+    { t: "Cerrar la página", bien: true, efecto: {}, msg: "Al firmar le dabas permiso de sacar tus monedas. Regalo que pide tu firma, no es regalo." },
+    { t: "Conectarla y firmar", bien: false, efecto: { criptoPct: -0.6 }, msg: "Esa firma les dio permiso de sacar tus monedas. Se llevaron más de la mitad de tu cripto." },
+  ]},
+  { id: "comprador", tipo: "cripto", leccion: "tm_u8l8", titulo: "Te compran tu cripto más cara", texto: "Una persona por chat te ofrece 8% arriba del precio por tus monedas.", opciones: [
+    { t: "Venderla en mi plataforma, al precio normal", bien: true, efecto: {}, msg: "Ganas un poco menos y no corres riesgo. Muchos de esos pagos vienen de cuentas robadas." },
+    { t: "Mandársela cuando enseñe su comprobante", bien: false, efecto: { gasto: 8000 }, msg: "El comprobante era falso. Perdiste $8,000 y una transferencia de cripto no se puede cancelar." },
   ]},
 
   // ── Trampas ──

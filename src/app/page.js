@@ -9,7 +9,11 @@ import BottomNav from "@/components/BottomNav";
 import Camino from "@/components/Camino";
 import Practica from "@/components/Practica";
 import Ranking from "@/components/Ranking";
-import RuletaBonus, { AvisoJuego } from "@/components/Juego";
+import RuletaBonus from "@/components/Juego";
+import { ElegirMeta, RenglonMeta } from "@/components/Meta";
+import { metaDe } from "@/data/metas";
+import Nomina from "@/components/Nomina";
+import Oportunidad, { AvisoOportunidad } from "@/components/Oportunidad";
 import Portafolio from "@/components/Portafolio";
 import Perfil from "@/components/Perfil";
 import Onboarding from "@/components/Onboarding";
@@ -25,7 +29,8 @@ import MuerteSubita, { InvitacionMuerteSubita } from "@/components/MuerteSubita"
 import { UNIDADES, TODAS, LECCIONES_CON_CONTENIDO, BLOQUES, siguienteDe } from "@/data/temario";
 import { useSesion } from "@/lib/useSesion";
 import { useJuego } from "@/lib/useJuego";
-import { patrimonio, quebro } from "@/lib/juego";
+import { LECCIONES_POR_GIRO, faltanParaGiro, hayOportunidad, mesDelDia, patrimonio, quebro } from "@/lib/juego";
+import { RuletaCamino } from "@/components/RuletaAvance";
 import { cargarProgreso, cargarPerfil, regenerarCorazones } from "@/lib/progreso";
 import { registrarServiceWorker } from "@/lib/pwa";
 import VidasPanel from "@/components/Vidas";
@@ -75,6 +80,9 @@ export default function Home() {
   const [leccionAbierta, setLeccionAbierta] = useState(null);
   const [modoRepaso, setModoRepaso] = useState(false);
   const [ruleta, setRuleta] = useState(null); // { leccionId } mientras la ruleta está en pantalla
+  const [verMeta, setVerMeta] = useState(false);
+  const [metaElegida, setMetaElegida] = useState(null); // se guarda en el portafolio en cuanto esté cargado
+  const [verOportunidad, setVerOportunidad] = useState(false);
   const [onboardingOn, setOnboardingOn] = useState(false);
   const [instalarAppOn, setInstalarAppOn] = useState(false);
   const [certificado, setCertificado] = useState(null); // "bloque1" | "curso" | "preview" | null
@@ -208,6 +216,32 @@ export default function Home() {
   // abiertas para quien ya pasó por ahí, sin regresarle su avance.
   const tope = useMemo(() => TODAS.reduce((m, l, i) => (completadas.has(l.id) ? i : m), -1), [completadas]);
   const siguienteGlobal = useMemo(() => siguienteDe(completadas), [completadas]);
+  // Ruleta: cuántas perfectas lleva y en qué lección saldría si no falla.
+  const juegoVivo = juego.visible && !quebro(juego.visible) ? juego.visible : null;
+  const vanRuleta = juegoVivo ? LECCIONES_POR_GIRO - faltanParaGiro(juegoVivo) : null;
+  // Llegan con el tiempo: se revisa en cada render (el sondeo de vidas repinta cada 30 s).
+  const oportunidad = !!juegoVivo && hayOportunidad(juegoVivo, completadas);
+  const meta = metaElegida ?? juego.e?.quiero ?? null;
+  const { cambiar } = juego;
+  const hayJuego = !!juego.e;
+  useEffect(() => {
+    if (metaElegida && hayJuego) cambiar((x) => (x.quiero === metaElegida ? x : { ...x, quiero: metaElegida }));
+  }, [metaElegida, hayJuego, cambiar]);
+  const leccionesMeta = useMemo(() => new Set(metaDe(meta)?.lecciones), [meta]);
+  // Curso terminado: el tiempo sigue pasando, un mes por cada día que entra.
+  const cursoHecho = completadas.size > 0 && completadas.size === TODAS.length;
+  useEffect(() => {
+    if (!cursoHecho || !hayJuego) return;
+    const revisar = () => !document.hidden && cambiar(mesDelDia);
+    revisar();
+    document.addEventListener("visibilitychange", revisar);
+    return () => document.removeEventListener("visibilitychange", revisar);
+  }, [cursoHecho, hayJuego, cambiar]);
+  const leccionRuleta = useMemo(() => {
+    if (vanRuleta === null || !siguienteGlobal) return null;
+    const desde = TODAS.findIndex((l) => l.id === siguienteGlobal.id);
+    return TODAS.slice(desde).filter((l) => !completadas.has(l.id))[LECCIONES_POR_GIRO - vanRuleta - 1]?.id ?? null;
+  }, [vanRuleta, siguienteGlobal, completadas]);
   const saltadas = tope + 1 - completadas.size;
 
   const bloqueActual = BLOQUES[siguienteGlobal?.unidad?.bloque ?? 1];
@@ -434,7 +468,7 @@ export default function Home() {
             <p className="text-[13px] text-muted px-1 mb-3">
               {cargando
                 ? "Conectando…"
-                : `${bloqueActual?.nombre ?? "Curso completo"}${!siguienteGlobal ? " — completado" : ""}`}
+                : cursoHecho ? "Curso completo" : bloqueActual?.nombre}
             </p>
             <div className="h-1.5 rounded-full bg-surface overflow-hidden mx-1 mb-5">
               <div
@@ -443,26 +477,33 @@ export default function Home() {
               />
             </div>
 
-            {siguienteGlobal && (
+            {juego.e && <RenglonMeta id={meta} hechas={completadas} onClick={() => setVerMeta(true)} />}
+            {!cargando && (siguienteGlobal || cursoHecho) && (
               <div className="sticky -top-7 z-20 -mx-5 px-5 py-2 mb-3 bg-bg">
-                <button onClick={() => seleccionar(siguienteGlobal)} className="w-full min-h-14 px-5 py-2.5 rounded-chip bg-accent text-black text-left flex items-center gap-3 transition-transform active:scale-[0.98]">
+                <button onClick={() => (siguienteGlobal ? seleccionar(siguienteGlobal) : repasarParaVida())} className="w-full min-h-14 px-5 py-2.5 rounded-chip bg-accent text-black text-left flex items-center gap-3 transition-transform active:scale-[0.98]">
                   <span className="flex-1 min-w-0">
-                    <span className="block text-[13px] font-semibold">{completadas.size ? "Continuar" : "Empieza aquí"}</span>
-                    <span className="block text-[16px] font-[800] leading-snug line-clamp-2">{siguienteGlobal.titulo}</span>
+                    <span className="block text-[13px] font-semibold">{!siguienteGlobal ? "Terminaste el curso" : completadas.size ? "Continuar" : "Empieza aquí"}</span>
+                    <span className="block text-[16px] font-[800] leading-snug line-clamp-2">{siguienteGlobal?.titulo ?? "Repasar una lección"}</span>
                   </span>
                   <Play size={20} fill="currentColor" className="shrink-0" />
                 </button>
+                {juegoVivo && (
+                  <div className={`mt-2 grid gap-2 ${oportunidad ? "grid-cols-2" : ""}`}>
+                    <RuletaCamino corto={oportunidad} diario={cursoHecho} van={vanRuleta} bonos={juegoVivo.bonos} onGirar={() => setRuleta({ leccionId: null })} onAyuda={() => setAyuda("ruleta")} />
+                    {oportunidad && <AvisoOportunidad corto onClick={() => setVerOportunidad(true)} />}
+                  </div>
+                )}
               </div>
             )}
             {saltadas > 0 && siguienteGlobal && (
               <Tip id="nuevas" titulo={saltadas === 1 ? "Hay 1 lección nueva" : `Hay ${saltadas} lecciones nuevas`}>Las verás en el camino con borde claro. Tu avance sigue igual: hazlas cuando quieras.</Tip>
             )}
 
-            <Camino unidades={UNIDADES} estadoDe={estadoDe} onSeleccionar={seleccionar} />
+            <Camino unidades={UNIDADES} estadoDe={estadoDe} onSeleccionar={seleccionar} ruletaEn={leccionRuleta} metaEn={leccionesMeta} />
           </>
         )}
 
-        {tab === "juego" && <Portafolio juego={juego} hechas={completadas} onGirar={() => setRuleta({ leccionId: null })} />}
+        {tab === "juego" && <Portafolio juego={juego} hechas={completadas} oportunidad={oportunidad} onGirar={() => setRuleta({ leccionId: null })} onOportunidad={() => setVerOportunidad(true)} />}
 
         {tab === "ranking" && <Ranking userId={usuario?.id} />}
 
@@ -491,6 +532,8 @@ export default function Home() {
           leccion={leccionAbierta}
           userId={usuario?.id}
           repaso={modoRepaso}
+          vanRuleta={vanRuleta}
+          meta={leccionesMeta.has(leccionAbierta.id) ? metaDe(meta).nombre : null}
           corazones={perfil?.corazones ?? 3}
           corazonPerdidoEn={perfil?.corazon_perdido_en}
           onCerrar={cerrarLeccion}
@@ -532,12 +575,13 @@ export default function Home() {
         />
       )}
 
-      {!necesitaNombre && onboardingOn && <Onboarding onTerminar={cerrarOnboarding} />}
+      {!necesitaNombre && onboardingOn && <Onboarding meta={meta} onMeta={setMetaElegida} onTerminar={cerrarOnboarding} />}
 
       {!necesitaNombre && !onboardingOn && instalarAppOn && (
         <InstalarApp prompt={installPrompt} onTerminar={cerrarInstalarApp} />
       )}
 
+      {verMeta && !leccionAbierta && <ElegirMeta elegida={meta} onElegir={(id) => { setMetaElegida(id); setVerMeta(false); }} onCerrar={() => setVerMeta(false)} />}
       {editarPerfil && (
         <NombreUsuario
           userId={usuario.id}
@@ -554,11 +598,12 @@ export default function Home() {
         <div role="status" className="fade-in fixed left-4 right-4 bottom-24 z-40 mx-auto max-w-[400px] rounded-chip bg-white text-black text-[15px] font-bold text-center px-4 py-3">{aviso}</div>
       )}
 
-      {/* La ruleta sale de repente cada 3 lecciones perfectas. */}
-      {ruleta && juego.e && !leccionAbierta && !certificado && !muerteSubitaOn && !muerteSubitaInvite && (
-        <RuletaBonus juego={juego} hechas={completadas} leccionId={ruleta.leccionId} onCerrar={() => setRuleta(null)} />
+      {/* Tras una lección, uno a la vez: la ruleta (cada 3 perfectas) → el mes → la oportunidad. */}
+      {juego.e && !leccionAbierta && !certificado && !muerteSubitaOn && !muerteSubitaInvite && !necesitaNombre && !onboardingOn && !instalarAppOn && (
+        ruleta ? <RuletaBonus juego={juego} hechas={completadas} leccionId={ruleta.leccionId} onCerrar={() => setRuleta(null)} />
+          : juego.e.nomina && !quebro(juego.e) ? <Nomina juego={juego} hechas={completadas} onOportunidad={() => setVerOportunidad(true)} />
+          : verOportunidad && <Oportunidad juego={juego} hechas={completadas} onCerrar={() => setVerOportunidad(false)} onRepasar={(l) => { setModoRepaso(true); setLeccionAbierta(l); }} />
       )}
-      {juego.toast && !leccionAbierta && <AvisoJuego aviso={juego.toast} />}
 
       {certificado && (
         <Certificado
